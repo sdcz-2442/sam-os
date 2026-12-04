@@ -28,7 +28,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: a push to main builds and publishes `out/`; deploys queue instead of cancelling.
 
 ## f-005 · Repo templates
-- Status: todo
+- Status: done
 - Story: As a contributor, I want PR and issue templates, so changes are described the same way.
 - Acceptance: PR template with What, Why, How to verify; bug and feature issue templates.
 
