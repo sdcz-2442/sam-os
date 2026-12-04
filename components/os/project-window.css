@@ -1134,3 +1134,32 @@
   background: #ff3b30;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
+
+/* "Available on request" state for documents that are not online yet. */
+.on-request {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 48px 24px;
+  text-align: center;
+  color: #3c3c43;
+}
+
+.on-request p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.on-request a {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #0a84ff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}

@@ -58,7 +58,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: one file per project in `content/projects/`; images, stack, links and write up.
 
 ## f-011 · CV and references
-- Status: todo
+- Status: done
 - Story: As a recruiter, I want to open the CV and the reference letters without downloading them.
 - Acceptance: CV in Preview (German or English by language); References folder.
 
