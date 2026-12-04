@@ -71,6 +71,7 @@ import {
   trackProjectClick,
 } from "@/lib/analytics";
 import ProjectDocument from "./project-window";
+import OnRequest from "./on-request";
 import MoviePlayer, { INTRO_MOVIE } from "./movie-window";
 import Terminal, { type TerminalTarget } from "./terminal";
 import { AboutThisMac, ActivityMonitor, FreeformBoard } from "./system-apps";
@@ -1887,7 +1888,9 @@ function FolderWindow({
               </div>
             ))}
           </aside>
-          {hasItems ? (
+          {hasItems && items.length === 0 && (folder === "references" || folder === "certifications") ? (
+            <OnRequest what={folder === "references" ? "references" : "certificates"} />
+          ) : hasItems ? (
             <div className="finder-files finder-grid">
               {items.map((item) => (
                 <button
@@ -1944,6 +1947,11 @@ function FolderWindow({
         onOpenIntro={onOpenIntro}
         introLabel={introLabel}
         items={hasItems ? items : undefined}
+        empty={
+          folder === "references" || folder === "certifications" ? (
+            <OnRequest what={folder === "references" ? "references" : "certificates"} />
+          ) : undefined
+        }
       />
     </WindowShell>
   );
@@ -2013,9 +2021,11 @@ type FilesAppProps = {
   onOpenIntro: () => void;
   introLabel: string;
   items?: FolderItem[];
+  // Shown instead of the grid when items is empty.
+  empty?: ReactNode;
 };
 
-const FilesApp = ({ title, onBack, onOpenVideo, onOpenIntro, introLabel, items }: FilesAppProps) => {
+const FilesApp = ({ title, onBack, onOpenVideo, onOpenIntro, introLabel, items, empty }: FilesAppProps) => {
   const filesLanguage = useOsLanguage();
   return (
   <div className="files-app">
@@ -2055,6 +2065,7 @@ const FilesApp = ({ title, onBack, onOpenVideo, onOpenIntro, introLabel, items }
       </div>
     </header>
     <div className="files-content">
+      {items && items.length === 0 && empty ? empty : null}
       <div className="files-grid">
         {items ? (
           items.map((item) => (
