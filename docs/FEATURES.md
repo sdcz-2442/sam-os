@@ -48,7 +48,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: shown once per session; respects reduced motion.
 
 ## f-009 · Notes
-- Status: todo
+- Status: done
 - Story: As a recruiter, I want About, Experience, Education, Hobbies and "Why product?" in Notes.
 - Acceptance: each note reads from `content/`; all four languages.
 

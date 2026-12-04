@@ -69,11 +69,16 @@ export const experienceNoteId = (experience: { company: string; period: string }
 export const educationNoteId = (entry: { school: string; period: string }) =>
   `education-${slugify(`${entry.school}-${entry.period}`)}`;
 
+// Content still marked TODO stays off the site until it is written.
+const isUnwritten = (text: string) => text.trim() === "" || text.trim().startsWith("TODO");
+const isPlaceholder = (note: Note) =>
+  isUnwritten(note.title) || note.paragraphs.length === 0 || note.paragraphs.every(isUnwritten);
+
 export const buildNoteFolders = (language: Language): NoteFolder[] => {
   const titles = FOLDER_TITLES[language];
   const whyTitle = tr(whyProduct.title, language);
 
-  return [
+  const folders: NoteFolder[] = [
     {
       id: "about",
       title: titles.about,
@@ -141,6 +146,15 @@ export const buildNoteFolders = (language: Language): NoteFolder[] => {
       })),
     },
   ];
+
+  return folders
+    .map((folder) => ({
+      ...folder,
+      notes: folder.notes
+        .filter((note) => !isPlaceholder(note))
+        .map((note) => ({ ...note, bullets: note.bullets?.filter((bullet) => !bullet.endsWith(": TODO")) })),
+    }))
+    .filter((folder) => folder.notes.length > 0);
 };
 
 export const FIRST_EXPERIENCE_NOTE_ID = experiences[0]
