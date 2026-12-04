@@ -33,7 +33,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: PR template with What, Why, How to verify; bug and feature issue templates.
 
 ## f-006 · Content model and four languages
-- Status: todo
+- Status: done
 - Story: As Sam, I want all my texts in one `content/` folder, in German, English, Spanish and Catalan, so I can edit them without touching components.
 - Acceptance: typed `Localized<T>`; TypeScript fails on a missing language; the first visit picks the browser language, German otherwise.
 
