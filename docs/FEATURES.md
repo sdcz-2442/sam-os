@@ -53,7 +53,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: each note reads from `content/`; all four languages.
 
 ## f-010 · Projects
-- Status: todo
+- Status: done
 - Story: As a recruiter, I want a Projects folder where each project opens as a document.
 - Acceptance: one file per project in `content/projects/`; images, stack, links and write up.
 

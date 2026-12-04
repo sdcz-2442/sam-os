@@ -63,7 +63,7 @@ import {
   type PlaybackGate,
   type YouTubeSession,
 } from "./media";
-import { profile, projects as portfolioProjects } from "@/content";
+import { profile, projectCover, projects as portfolioProjects } from "@/content";
 import {
   trackCvDownload,
   trackEvent,
@@ -1785,7 +1785,7 @@ function FolderWindow({
           id: project.slug,
           label: tr(project.title, folderLanguage),
           meta: projectTypeLabel(project.type, folderLanguage),
-          thumbnail: project.images[0],
+          thumbnail: projectCover(project),
           onOpen: () => onOpenProject(project.slug),
         }))
       : folder === "certifications" || folder === "references"
@@ -6605,7 +6605,7 @@ const describeMinimizedWindow = (
     return {
       id,
       label: project ? tr(project.title, language) : "Project",
-      preview: project?.images[0],
+      preview: project ? projectCover(project) : undefined,
       variant: "paper",
     };
   }

@@ -4,7 +4,7 @@ import parse from "html-react-parser";
 import { marked } from "marked";
 import { CustomImage } from "@/components/hoc/CustomImage";
 import { CustomVideo } from "@/components/hoc/CustomVideo";
-import type { Project } from "@/content";
+import { projectCover, type Project } from "@/content";
 import { HTML_LANG, tr, type Language } from "@/lib/i18n";
 import { formatProjectDate, projectTypeLabel, useOsLanguage } from "./os-i18n";
 
@@ -22,7 +22,8 @@ const renderMarkdown = (markdown: string) => parse(marked.parse(markdown, { asyn
 export default function ProjectDocument({ project }: { project: Project }) {
   const language = useOsLanguage();
   const labels = LABELS[language];
-  const [cover, ...gallery] = project.images;
+  const [, ...gallery] = project.images;
+  const cover = projectCover(project);
   const title = tr(project.title, language);
 
   return (

@@ -1,5 +1,6 @@
 import {
   profile,
+  projectCover,
   education,
   experiences,
   hobbies,
@@ -142,7 +143,7 @@ export const buildNoteFolders = (language: Language): NoteFolder[] => {
         meta: tx(language, "Projekt", "Project", "Proyecto", "Projecte"),
         paragraphs: [tr(project.summary, language)],
         links: [{ label: tr(project.title, language), project: project.slug }],
-        image: project.images[0],
+        image: projectCover(project),
       })),
     },
   ];
