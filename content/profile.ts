@@ -14,7 +14,7 @@ export const profile: Profile = {
   // TODO(sam): add public/sam/cv-en.pdf and public/sam/cv-de.pdf
   cv: { en: "/sam/cv-en.pdf", de: "/sam/cv-de.pdf" },
   // TODO(sam): portrait, square, at least 600x600
-  photo: "/sam/photo.webp",
+  photo: "/sam/photo.svg",
   socials: {
     github: "https://github.com/sdcz-2442",
     linkedin: "https://www.linkedin.com/in/samanthaconus",
