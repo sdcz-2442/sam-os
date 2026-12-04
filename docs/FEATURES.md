@@ -43,7 +43,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: menu bar, Dock, draggable windows, Control Center; iOS home screen with pages below 768 px.
 
 ## f-008 · Boot screen and the seal
-- Status: todo
+- Status: done
 - Story: As a visitor, I want a short boot screen with Sam's name and a seal, so I know whose OS this is.
 - Acceptance: shown once per session; respects reduced motion.
 
