@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d6a9a"/>
+      <stop offset="0.6" stop-color="#6fa9cf"/>
+      <stop offset="1" stop-color="#c9dfe9"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa7cf"/>
+      <stop offset="1" stop-color="#1f5f8b"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfe6f2"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b6f78"/>
+      <stop offset="1" stop-color="#3e424b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1200" fill="url(#sky)"/>
+  <circle cx="1180" cy="250" r="80" fill="#fff6e6" opacity="0.55"/>
+  <path d="M0 640 L180 560 L330 610 L520 520 L700 600 L880 540 L1040 610 L1240 530 L1420 600 L1600 540 L1780 590 L1920 550 L1920 700 L0 700 Z" fill="#8fb4c9"/>
+  <rect y="690" width="1920" height="510" fill="url(#sea)"/>
+  <g fill="#ffffff" opacity="0.18">
+    <rect x="120" y="760" width="260" height="4" rx="2"/>
+    <rect x="1340" y="820" width="320" height="4" rx="2"/>
+    <rect x="420" y="1010" width="380" height="5" rx="2"/>
+    <rect x="1500" y="1080" width="240" height="4" rx="2"/>
+  </g>
+  <path d="M640 840 L760 800 L1180 806 L1320 850 L1250 900 L720 906 Z" fill="url(#ice)"/>
+  <path d="M720 906 L1250 900 L1230 930 L760 934 Z" fill="#9cc9df"/>
+  <path d="M1480 960 L1560 940 L1700 950 L1730 980 L1500 990 Z" fill="url(#ice)"/>
+  <path d="M220 900 L300 884 L400 896 L380 920 L240 922 Z" fill="url(#ice)"/>
+  <g transform="translate(900 742)">
+    <ellipse cx="90" cy="70" rx="120" ry="36" fill="url(#seal)"/>
+    <ellipse cx="-14" cy="44" rx="44" ry="36" fill="url(#seal)"/>
+    <path d="M196 72 C226 50 250 52 258 60 C240 66 226 76 212 88 Z" fill="#3e424b"/>
+    <path d="M196 80 C222 92 240 104 244 116 C226 112 206 100 194 90 Z" fill="#3e424b"/>
+    <ellipse cx="44" cy="100" rx="26" ry="9" transform="rotate(18 44 100)" fill="#3e424b"/>
+    <circle cx="-30" cy="36" r="5" fill="#111"/>
+    <circle cx="-28" cy="34" r="1.6" fill="#fff"/>
+    <ellipse cx="-56" cy="50" rx="6" ry="4.5" fill="#111"/>
+    <g stroke="#2a2d33" stroke-width="2" stroke-linecap="round" opacity="0.8">
+      <path d="M-50 56 L-80 52"/>
+      <path d="M-50 60 L-80 64"/>
+      <path d="M-46 62 L-72 74"/>
+    </g>
+  </g>
+</svg>

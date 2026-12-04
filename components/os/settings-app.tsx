@@ -7,10 +7,13 @@ import { useLanguageStore } from "@/stores/useLanguageStore";
 import { LANGUAGE_OPTIONS , useOsLanguage } from "./os-i18n";
 import { AboutThisMac } from "./system-apps";
 
-export type WallpaperId = "default" | "sequoia" | "graphite";
+export type WallpaperId = "default" | "liftoff" | "sequoia" | "graphite";
+
+export const DEFAULT_WALLPAPER_SRC = "/os/wallpapers/ice-floe.svg";
 
 export const WALLPAPERS: ReadonlyArray<{ id: WallpaperId; label: string; css: string }> = [
-  { id: "default", label: "Liftoff", css: `url("${asset("/os/wallpaper.jpg")}")` },
+  { id: "default", label: "Ice Floe", css: `url("${asset(DEFAULT_WALLPAPER_SRC)}")` },
+  { id: "liftoff", label: "Liftoff", css: `url("${asset("/os/wallpaper.jpg")}")` },
   {
     id: "sequoia",
     label: "Sequoia",
