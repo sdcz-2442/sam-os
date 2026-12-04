@@ -63,7 +63,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: CV in Preview (German or English by language); References folder.
 
 ## f-012 · Mail
-- Status: todo
+- Status: done
 - Story: As a recruiter, I want to write to Sam from the site.
 - Acceptance: Mail opens the visitor's email app with subject and text filled in.
 

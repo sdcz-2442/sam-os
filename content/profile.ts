@@ -11,8 +11,9 @@ export const profile: Profile = {
   },
   location: "Zürich",
   email: "samanthaconus@gmail.com",
-  // TODO(sam): add public/sam/cv-en.pdf and public/sam/cv-de.pdf
-  cv: { en: "/sam/cv-en.pdf", de: "/sam/cv-de.pdf" },
+  // TODO(sam): add public/sam/cv-en.pdf and public/sam/cv-de.pdf, then:
+  // cv: { en: "/sam/cv-en.pdf", de: "/sam/cv-de.pdf" },
+  cv: undefined,
   // TODO(sam): portrait, square, at least 600x600
   photo: "/sam/photo.svg",
   socials: {
