@@ -1105,11 +1105,14 @@ const NotesBackButton = ({
   </button>
 );
 
+type NoteTargetOpener = (target: "cv" | "mail") => void;
+
 const NotesApp = ({
   noteId,
   view = "note",
   onOpenProject,
-}: NotesTarget & { onOpenProject: (slug: string) => void }) => {
+  onOpenTarget,
+}: NotesTarget & { onOpenProject: (slug: string) => void; onOpenTarget: NoteTargetOpener }) => {
   const language = useOsLanguage();
   const noteFolders = buildNoteFolders(language);
   const [activeFolderId, setActiveFolderId] = useState(
@@ -1265,6 +1268,10 @@ const NotesApp = ({
                 >
                   {link.label} ›
                 </button>
+              ) : link.open ? (
+                <button key={link.label} type="button" onClick={() => onOpenTarget(link.open as "cv" | "mail")}>
+                  {link.label} ›
+                </button>
               ) : (
                 <a key={link.label} href={link.url} target="_blank" rel="noreferrer">
                   {link.url ? formatProjectUrl(link.url) : link.label}
@@ -1284,10 +1291,12 @@ const NotesWindow = ({
   view,
   onClose,
   onOpenProject,
+  onOpenTarget,
   ...stackProps
 }: NotesTarget & {
   onClose: () => void;
   onOpenProject: (slug: string) => void;
+  onOpenTarget: NoteTargetOpener;
 } & WindowStackProps) => (
   <WindowShell title={appName("notes", "Notes", useOsLanguage())} onClose={onClose} {...stackProps}>
     <NotesApp
@@ -1295,6 +1304,7 @@ const NotesWindow = ({
       noteId={noteId}
       view={view}
       onOpenProject={onOpenProject}
+      onOpenTarget={onOpenTarget}
     />
   </WindowShell>
 );
@@ -7541,6 +7551,9 @@ export default function Home({ open }: { open?: DeepLinkTarget } = {}) {
             <NotesWindow
               key={window.id}
               onOpenProject={openProject}
+              onOpenTarget={(target) =>
+                target === "cv" ? openPreview({ kind: "cv" }) : addWindow({ kind: "app", app: "mail" })
+              }
               noteId={window.content.noteId}
               view={window.content.view}
               onClose={onClose}
