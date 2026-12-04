@@ -6,6 +6,7 @@ import { trackCvDownload, trackEvent } from "@/lib/analytics";
 import { asset } from "@/lib/asset";
 import { tr, type Language } from "@/lib/i18n";
 import { useOsLanguage } from "./os-i18n";
+import OnRequest from "./on-request";
 
 export const CV_LABEL = "CV.pdf";
 export const CV_DOWNLOAD_NAME = `CV ${profile.fullName}.pdf`;
@@ -33,7 +34,7 @@ const LABELS: Record<Language, Labels> = {
 
 // Renders every page of a PDF to canvases with pdf.js, so documents look the same
 // in every browser (iOS Safari only shows the first page of an embedded PDF).
-function PdfPages({ src, labels }: { src: string; labels: Labels }) {
+function PdfPages({ src, labels, fallback }: { src: string; labels: Labels; fallback?: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
@@ -80,9 +81,10 @@ function PdfPages({ src, labels }: { src: string; labels: Labels }) {
 
   return (
     <>
-      {status !== "ready" && (
+      {status === "failed" && fallback ? fallback : null}
+      {status === "loading" || (status === "failed" && !fallback) ? (
         <p className="preview-status">{status === "failed" ? labels.failed : labels.loading}</p>
-      )}
+      ) : null}
       <div ref={containerRef} className="preview-pages" />
     </>
   );
@@ -103,7 +105,7 @@ export default function PreviewDocument({ doc }: { doc: PreviewDoc }) {
           </a>
         </div>
         <div className="preview-scroll">
-          <PdfPages key={src} src={src} labels={labels} />
+          <PdfPages key={src} src={src} labels={labels} fallback={<OnRequest what="cv" />} />
         </div>
       </div>
     );
