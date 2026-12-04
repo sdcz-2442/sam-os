@@ -5,7 +5,7 @@ export { experiences } from "./experience";
 export { education } from "./education";
 export { documents } from "./documents";
 export { hobbies } from "./hobbies";
-export { projects } from "./projects";
+export { projects, projectCover } from "./projects";
 export { technologies, spokenLanguages, codingSince } from "./skills";
 export { lighthouse } from "./metrics";
 export { boardCards, type BoardCard } from "./freeform";

@@ -1,4 +1,4 @@
-import { profile, projects } from "@/content";
+import { profile, projectCover, projects } from "@/content";
 import { asset } from "@/lib/asset";
 import { INTRO_MOVIE } from "./movie-window";
 
@@ -269,7 +269,7 @@ const ownerProjectDemos: YouTubePlaylist = {
             artist: OWNER_CHANNEL,
             cover: OWNER_AVATAR,
             localSrc: withBasePath(project.video),
-            thumbnail: withBasePath(project.images[0] ?? INTRO_MOVIE.poster),
+            thumbnail: withBasePath(projectCover(project)),
           },
         ]
       : [],
