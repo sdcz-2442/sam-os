@@ -23,7 +23,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: this file exists; CLAUDE.md lists commands, structure and writing rules.
 
 ## f-004 · Deploy to GitHub Pages
-- Status: todo
+- Status: done
 - Story: As Sam, I want every merge to main to go live, so I never deploy by hand.
 - Acceptance: a push to main builds and publishes `out/`; deploys queue instead of cancelling.
 
