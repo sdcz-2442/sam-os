@@ -1,0 +1,130 @@
+# Backlog
+
+Every change starts as a ticket here. One ticket, one branch (`f-XXX-short-name`), one pull request.
+The Reminders app on the site reads this file, so keep the format.
+
+Status: `todo` · `doing` · `review` · `done`
+
+---
+
+## f-001 · Scaffold the project
+- Status: done
+- Story: As a developer, I want a static Next.js project, so the site runs on free hosting without a server.
+- Acceptance: `npm run build` writes static HTML to `out/`.
+
+## f-002 · README, license and credits
+- Status: done
+- Story: As a visitor of the repo, I want to understand the project at a glance.
+- Acceptance: README explains the idea and the stack; MIT license; asierbayonOS credited.
+
+## f-003 · Backlog and conventions
+- Status: done
+- Story: As the product owner, I want one backlog and written conventions, so every change has a scope and looks the same.
+- Acceptance: this file exists; CLAUDE.md lists commands, structure and writing rules.
+
+## f-004 · Deploy to GitHub Pages
+- Status: todo
+- Story: As Sam, I want every merge to main to go live, so I never deploy by hand.
+- Acceptance: a push to main builds and publishes `out/`; deploys queue instead of cancelling.
+
+## f-005 · Repo templates
+- Status: todo
+- Story: As a contributor, I want PR and issue templates, so changes are described the same way.
+- Acceptance: PR template with What, Why, How to verify; bug and feature issue templates.
+
+## f-006 · Content model and four languages
+- Status: todo
+- Story: As Sam, I want all my texts in one `content/` folder, in German, English, Spanish and Catalan, so I can edit them without touching components.
+- Acceptance: typed `Localized<T>`; TypeScript fails on a missing language; the first visit picks the browser language, German otherwise.
+
+## f-007 · OS shell
+- Status: todo
+- Story: As a visitor, I want a desktop on my laptop and a home screen on my phone, so the portfolio feels like a place to explore.
+- Acceptance: menu bar, Dock, draggable windows, Control Center; iOS home screen with pages below 768 px.
+
+## f-008 · Boot screen and the seal
+- Status: todo
+- Story: As a visitor, I want a short boot screen with Sam's name and a seal, so I know whose OS this is.
+- Acceptance: shown once per session; respects reduced motion.
+
+## f-009 · Notes
+- Status: todo
+- Story: As a recruiter, I want About, Experience, Education, Hobbies and "Why product?" in Notes.
+- Acceptance: each note reads from `content/`; all four languages.
+
+## f-010 · Projects
+- Status: todo
+- Story: As a recruiter, I want a Projects folder where each project opens as a document.
+- Acceptance: one file per project in `content/projects/`; images, stack, links and write up.
+
+## f-011 · CV and references
+- Status: todo
+- Story: As a recruiter, I want to open the CV and the reference letters without downloading them.
+- Acceptance: CV in Preview (German or English by language); References folder.
+
+## f-012 · Mail
+- Status: todo
+- Story: As a recruiter, I want to write to Sam from the site.
+- Acceptance: Mail opens the visitor's email app with subject and text filled in.
+
+## f-013 · Settings, wallpapers and privacy notice
+- Status: todo
+- Acceptance: language and wallpaper in Settings and Control Center; privacy notice page.
+
+## f-014 · Weather for Sam's cities
+- Status: todo
+- Acceptance: Quito, Lleida, Barcelona and Dürnten.
+
+## f-015 · Terminal
+- Status: todo
+- Acceptance: `whoami`, `neofetch`, `seal`, `woof`, `capybara`, `hire sam`, `standup`, `backlog`, `git blame`, `lang`.
+
+## f-016 · Photos and Lily's Instagram
+- Status: todo
+- Acceptance: albums Lily and Maya; the fake Instagram is Lily's account.
+
+## f-017 · Fake ChatGPT about Sam
+- Status: todo
+
+## f-018 · Secret folder and memes
+- Status: todo
+
+## f-019 · Activity Monitor with Lighthouse scores
+- Status: todo
+
+## f-020 · Freeform: architecture and product board
+- Status: todo
+
+## f-021 · Reminders: this backlog as user stories
+- Status: todo
+
+## f-022 · Deep links
+- Status: todo
+- Acceptance: `/about`, `/experience`, `/portfolio/<slug>`, `/contact` open their window; the address bar follows the window in front.
+
+## f-023 · SEO
+- Status: todo
+- Acceptance: crawlable text per route, metadata, hreflang, sitemap, Open Graph image.
+
+## f-024 · Privacy friendly analytics
+- Status: todo
+- Acceptance: cookieless Umami; events for CV, projects, references, contact; per application `?ref=` links; anonymous returning visitor counter.
+
+## f-025 · Content tools
+- Status: todo
+- Acceptance: `npm run todo` lists blanks; `npm run new:project`; a check fails on em dashes and on ß in German.
+
+## f-026 · Review the fake Facebook
+- Status: todo
+
+## f-027 · README screenshots and repo metadata
+- Status: todo
+
+## f-028 · Spotify playlists
+- Status: todo
+
+## f-029 · Real content
+- Status: todo
+
+## f-030 · Custom domain
+- Status: todo
