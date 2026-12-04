@@ -1,3 +1,5 @@
-export default function Home() {
-  return <main style={{ fontFamily: "system-ui", padding: 32 }}>SamOS is booting…</main>;
+import Desktop from "@/components/os/desktop";
+
+export default function DesktopPage() {
+  return <Desktop />;
 }

@@ -38,7 +38,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: typed `Localized<T>`; TypeScript fails on a missing language; the first visit picks the browser language, German otherwise.
 
 ## f-007 · OS shell
-- Status: todo
+- Status: done
 - Story: As a visitor, I want a desktop on my laptop and a home screen on my phone, so the portfolio feels like a place to explore.
 - Acceptance: menu bar, Dock, draggable windows, Control Center; iOS home screen with pages below 768 px.
 
@@ -71,9 +71,10 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: todo
 - Acceptance: language and wallpaper in Settings and Control Center; privacy notice page.
 
-## f-014 · Weather for Sam's cities
+## f-014 · Local time in the weather widget
 - Status: todo
-- Acceptance: Quito, Lleida, Barcelona and Dürnten.
+- Story: As a visitor, I want to see the local time next to Quito, Lleida, Barcelona and Dürnten, so the cities tell Sam's story.
+- Acceptance: each city in the widget and the app shows its local time.
 
 ## f-015 · Terminal
 - Status: todo

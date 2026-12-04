@@ -1,0 +1,140 @@
+import {
+  education,
+  experiences,
+  hobbies,
+  personal,
+  professional,
+  projects,
+  whyProduct,
+  type AboutNote,
+  type SkillGroup,
+} from "@/content";
+import { tr, tx, type Language } from "@/lib/i18n";
+
+export type NoteLink = { label: string; url?: string; project?: string };
+export type Note = {
+  id: string;
+  title: string;
+  meta: string;
+  section?: string;
+  paragraphs: string[];
+  bullets?: string[];
+  links?: NoteLink[];
+  image?: string;
+};
+export type NoteFolder = { id: string; title: string; notes: Note[] };
+
+export const DEFAULT_NOTE_ID = "professional";
+
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const FOLDER_TITLES: Record<Language, Record<string, string>> = {
+  de: { about: "Über mich", experience: "Erfahrung", education: "Ausbildung", hobbies: "Hobbys", projects: "Projekte", professional: "Beruflich", personal: "Persönlich" },
+  en: { about: "About me", experience: "Experience", education: "Education", hobbies: "Hobbies", projects: "Projects", professional: "Professional", personal: "Personal" },
+  es: { about: "Sobre mí", experience: "Experiencia", education: "Formación", hobbies: "Aficiones", projects: "Proyectos", professional: "Profesional", personal: "Personal" },
+  ca: { about: "Sobre mi", experience: "Experiència", education: "Formació", hobbies: "Aficions", projects: "Projectes", professional: "Professional", personal: "Personal" },
+};
+
+const skillBullets = (skills: SkillGroup[]) =>
+  skills.map((skill) => `${skill.title}: ${skill.description}`);
+
+const aboutNote = (id: string, title: string, note: AboutNote, language: Language): Note => ({
+  id,
+  title,
+  meta: tr(note.title, language),
+  paragraphs: tr(note.paragraphs, language),
+  bullets: skillBullets(tr(note.skills, language)),
+});
+
+export const experienceNoteId = (experience: { company: string; period: string }) =>
+  `experience-${slugify(`${experience.company}-${experience.period}`)}`;
+
+export const educationNoteId = (entry: { school: string; period: string }) =>
+  `education-${slugify(`${entry.school}-${entry.period}`)}`;
+
+export const buildNoteFolders = (language: Language): NoteFolder[] => {
+  const titles = FOLDER_TITLES[language];
+  const whyTitle = tr(whyProduct.title, language);
+
+  return [
+    {
+      id: "about",
+      title: titles.about,
+      notes: [
+        aboutNote("professional", titles.professional, professional, language),
+        aboutNote("personal", titles.personal, personal, language),
+        aboutNote("why-product", whyTitle, whyProduct, language),
+      ],
+    },
+    {
+      id: "experience",
+      title: titles.experience,
+      notes: experiences.map((experience) => ({
+        id: experienceNoteId(experience),
+        title: experience.company,
+        meta: experience.period,
+        paragraphs: [tr(experience.role, language), tr(experience.description, language)],
+        bullets: tr(experience.achievements, language),
+        links: [
+          ...(experience.companyLink ? [{ label: experience.company, url: experience.companyLink }] : []),
+          ...(experience.projects ?? [])
+            .map((slug) => projects.find((project) => project.slug === slug))
+            .filter((project) => project !== undefined)
+            .map((project) => ({ label: tr(project.title, language), project: project.slug })),
+        ],
+      })),
+    },
+    {
+      id: "education",
+      title: titles.education,
+      notes: education.map((entry) => ({
+        id: educationNoteId(entry),
+        title: entry.school,
+        meta: entry.period,
+        paragraphs: [
+          tr(entry.degree, language),
+          ...(entry.description ? [tr(entry.description, language)] : []),
+        ],
+        links: entry.link ? [{ label: entry.school, url: entry.link }] : [],
+      })),
+    },
+    {
+      id: "hobbies",
+      title: titles.hobbies,
+      notes: [
+        {
+          id: "hobbies",
+          title: tr(hobbies.title, language),
+          meta: tr(hobbies.meta, language),
+          paragraphs: tr(hobbies.paragraphs, language),
+          bullets: tr(hobbies.bullets, language),
+        },
+      ],
+    },
+    {
+      id: "projects",
+      title: titles.projects,
+      notes: projects.map((project) => ({
+        id: `project-${project.slug}`,
+        title: tr(project.title, language),
+        meta: tx(language, "Projekt", "Project", "Proyecto", "Projecte"),
+        paragraphs: [tr(project.summary, language)],
+        links: [{ label: tr(project.title, language), project: project.slug }],
+        image: project.images[0],
+      })),
+    },
+  ];
+};
+
+export const FIRST_EXPERIENCE_NOTE_ID = experiences[0]
+  ? experienceNoteId(experiences[0])
+  : DEFAULT_NOTE_ID;
+
+export const findFolderByNoteId = (folders: NoteFolder[], noteId: string) =>
+  folders.find((folder) => folder.notes.some((note) => note.id === noteId)) ?? folders[0];
