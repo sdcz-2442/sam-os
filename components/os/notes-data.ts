@@ -1,4 +1,5 @@
 import {
+  profile,
   education,
   experiences,
   hobbies,
@@ -11,7 +12,8 @@ import {
 } from "@/content";
 import { tr, tx, type Language } from "@/lib/i18n";
 
-export type NoteLink = { label: string; url?: string; project?: string };
+// A link opens a URL, a project window, or another window of the OS.
+export type NoteLink = { label: string; url?: string; project?: string; open?: "cv" | "mail" };
 export type Note = {
   id: string;
   title: string;
@@ -44,13 +46,22 @@ const FOLDER_TITLES: Record<Language, Record<string, string>> = {
 const skillBullets = (skills: SkillGroup[]) =>
   skills.map((skill) => `${skill.title}: ${skill.description}`);
 
-const aboutNote = (id: string, title: string, note: AboutNote, language: Language): Note => ({
+const aboutNote = (id: string, title: string, note: AboutNote, language: Language, links: NoteLink[] = []): Note => ({
   id,
   title,
   meta: tr(note.title, language),
   paragraphs: tr(note.paragraphs, language),
   bullets: skillBullets(tr(note.skills, language)),
+  links,
 });
+
+// CV, Mail and profiles under the professional note: the next step after reading.
+const contactLinks = (language: Language): NoteLink[] => [
+  { label: tx(language, "Lebenslauf öffnen", "Open my CV", "Abrir mi CV", "Obrir el meu CV"), open: "cv" },
+  { label: tx(language, "Schreib mir", "Write to me", "Escríbeme", "Escriu-me"), open: "mail" },
+  ...(profile.socials.linkedin ? [{ label: "LinkedIn", url: profile.socials.linkedin }] : []),
+  ...(profile.socials.github ? [{ label: "GitHub", url: profile.socials.github }] : []),
+];
 
 export const experienceNoteId = (experience: { company: string; period: string }) =>
   `experience-${slugify(`${experience.company}-${experience.period}`)}`;
@@ -67,7 +78,7 @@ export const buildNoteFolders = (language: Language): NoteFolder[] => {
       id: "about",
       title: titles.about,
       notes: [
-        aboutNote("professional", titles.professional, professional, language),
+        aboutNote("professional", titles.professional, professional, language, contactLinks(language)),
         aboutNote("personal", titles.personal, personal, language),
         aboutNote("why-product", whyTitle, whyProduct, language),
       ],
