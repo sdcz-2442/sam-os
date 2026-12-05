@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { documents, profile, type Document } from "@/content";
 import { trackCvDownload, trackEvent } from "@/lib/analytics";
 import { asset } from "@/lib/asset";
-import { tr, type Language } from "@/lib/i18n";
+import parse from "html-react-parser";
+import { marked } from "marked";
+import { HTML_LANG, tr, type Language } from "@/lib/i18n";
 import { useOsLanguage } from "./os-i18n";
 
 export const CV_LABEL = "CV.pdf";
@@ -24,14 +26,22 @@ export const findCertificate = (id: string) => documents.find((doc) => doc.id ==
 
 export const certificateLabel = (doc: Document, language: Language) => `${tr(doc.title, language)}.pdf`;
 
-type Labels = { download: string; loading: string; failed: string; page: string };
+type Labels = {
+  download: string;
+  loading: string;
+  failed: string;
+  page: string;
+  showTranslation: string;
+  showOriginal: string;
+  unofficial: string;
+};
 
 const LABELS: Record<Language, Labels> = {
-  en: { download: "Download", loading: "Loading…", failed: "The preview could not load.", page: "Page" },
-  de: { download: "Herunterladen", loading: "Wird geladen…", failed: "Die Vorschau konnte nicht geladen werden.", page: "Seite" },
-  es: { download: "Descargar", loading: "Cargando…", failed: "No se ha podido cargar la vista previa.", page: "Página" },
-  ca: { download: "Baixar", loading: "Carregant…", failed: "No s'ha pogut carregar la previsualització.", page: "Pàgina" },
-  it: { download: "Scarica", loading: "Caricamento…", failed: "Impossibile caricare l'anteprima.", page: "Pagina" },
+  en: { download: "Download", loading: "Loading…", failed: "The preview could not load.", page: "Page", showTranslation: "Show translation", showOriginal: "Show original", unofficial: "Unofficial translation by Sam. The original is the signed document." },
+  de: { download: "Herunterladen", loading: "Wird geladen…", failed: "Die Vorschau konnte nicht geladen werden.", page: "Seite", showTranslation: "Übersetzung zeigen", showOriginal: "Original zeigen", unofficial: "Inoffizielle Übersetzung von Sam. Massgebend ist das unterschriebene Original." },
+  es: { download: "Descargar", loading: "Cargando…", failed: "No se ha podido cargar la vista previa.", page: "Página", showTranslation: "Ver traducción", showOriginal: "Ver original", unofficial: "Traducción no oficial de Sam. El documento válido es el original firmado." },
+  ca: { download: "Baixar", loading: "Carregant…", failed: "No s'ha pogut carregar la previsualització.", page: "Pàgina", showTranslation: "Veure la traducció", showOriginal: "Veure l'original", unofficial: "Traducció no oficial de la Sam. El document vàlid és l'original signat." },
+  it: { download: "Scarica", loading: "Caricamento…", failed: "Impossibile caricare l'anteprima.", page: "Pagina", showTranslation: "Mostra traduzione", showOriginal: "Mostra originale", unofficial: "Traduzione non ufficiale di Sam. Fa fede l'originale firmato." },
 };
 
 // Renders every page of a PDF to canvases with pdf.js, so documents look the same
@@ -112,25 +122,46 @@ export default function PreviewDocument({ doc }: { doc: PreviewDoc }) {
 
   const certificate = findCertificate(doc.id);
   if (!certificate) return null;
-  const src = asset(certificate.file);
+  return <DocumentView key={certificate.id} document={certificate} labels={labels} language={language} />;
+}
+
+// A reference letter or certificate: the original PDF, and our translation on request
+// when the visitor's language differs from the original.
+function DocumentView({ document, labels, language }: { document: Document; labels: Labels; language: Language }) {
+  const [showTranslation, setShowTranslation] = useState(false);
+  const src = asset(document.file);
+  const translation = document.language !== language ? document.translation?.[language] : undefined;
+  const isTranslated = showTranslation && Boolean(translation);
+
   return (
     <div className="preview-doc">
       <div className="preview-toolbar">
         <span>
-          {certificate.issuer}
-          {certificate.date ? ` · ${certificate.date}` : ""}
+          {document.issuer}
+          {document.date ? ` · ${document.date}` : ""}
         </span>
-        <a
-          href={src}
-          download
-          onClick={() => trackEvent("document_download", { document: certificate.id })}
-        >
-          {labels.download}
-        </a>
+        <span className="preview-actions">
+          {translation ? (
+            <button type="button" onClick={() => setShowTranslation((current) => !current)}>
+              {isTranslated ? labels.showOriginal : labels.showTranslation}
+            </button>
+          ) : null}
+          <a href={src} download onClick={() => trackEvent("document_download", { document: document.id })}>
+            {labels.download}
+          </a>
+        </span>
       </div>
       <div className="preview-scroll">
-        <PdfPages key={src} src={src} labels={labels} />
+        {isTranslated && translation ? (
+          <article className="preview-translation" lang={HTML_LANG[language]}>
+            <p className="preview-unofficial">{labels.unofficial}</p>
+            {parse(marked.parse(translation, { async: false }))}
+          </article>
+        ) : (
+          <PdfPages key={src} src={src} labels={labels} />
+        )}
       </div>
     </div>
   );
 }
+
