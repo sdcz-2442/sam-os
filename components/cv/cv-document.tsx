@@ -1,5 +1,9 @@
 import {
   education,
+  focusProfiles,
+  orderForFocus,
+  skillsForFocus,
+  type Focus,
   experiences,
   professional,
   profile,
@@ -17,11 +21,11 @@ const isWritten = (text: string | undefined) => Boolean(text && text.trim() && !
 
 const stripProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-export default function CvDocument({ language }: { language: Language }) {
+export default function CvDocument({ language, focus = "balanced" }: { language: Language; focus?: Focus }) {
   const t = (de: string, en: string, es: string, ca: string, it: string) => tx(language, de, en, es, ca, it);
   const jobs = experiences.filter((job) => isWritten(job.company) && isWritten(tr(job.description, language)));
   const schools = education.filter((entry) => isWritten(entry.school) && isWritten(tr(entry.degree, language)));
-  const skills = tr(professional.skills, language).filter((skill) => isWritten(skill.description));
+  const skills = skillsForFocus(tr(professional.skills, language), focus).filter((skill) => isWritten(skill.description));
   const summary = tr(professional.paragraphs, language).filter(isWritten);
 
   return (
@@ -67,7 +71,7 @@ export default function CvDocument({ language }: { language: Language }) {
       <main className="cv-main">
         <header className="cv-header">
           <h1>{profile.fullName}</h1>
-          <p>{tr(profile.headline, language)}</p>
+          <p>{tr(focusProfiles[focus].headline, language)}</p>
         </header>
 
         {summary.length > 0 ? (
@@ -134,7 +138,7 @@ export default function CvDocument({ language }: { language: Language }) {
         {projects.length > 0 ? (
           <section>
             <h2>{t("Projekte", "Projects", "Proyectos", "Projectes", "Progetti")}</h2>
-            {projects.map((project) => (
+            {orderForFocus(projects, focus).map((project) => (
               <div key={project.slug} className="cv-entry">
                 <h3>{tr(project.title, language)}</h3>
                 <p>{tr(project.summary, language)}</p>
