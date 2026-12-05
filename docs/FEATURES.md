@@ -77,8 +77,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: the widget shows city, country and local time; the app lists "City, Country".
 
 ## f-015 · Terminal
-- Status: todo
-- Acceptance: `whoami`, `neofetch`, `seal`, `woof`, `capybara`, `hire sam`, `standup`, `backlog`, `git blame`, `lang`.
+- Status: done
+- Acceptance: `whoami`, `neofetch`, `seal`, `woof`, `capybara`, `hire sam`, `standup`, `git blame`, `lang`.
 
 ## f-016 · Photos and Lily's Instagram
 - Status: todo
@@ -98,6 +98,7 @@ Status: `todo` · `doing` · `review` · `done`
 
 ## f-021 · Reminders: this backlog as user stories
 - Status: todo
+- Acceptance: Reminders lists the tickets of this file with status; Terminal `backlog` opens it.
 
 ## f-022 · Deep links
 - Status: todo
