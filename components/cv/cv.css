@@ -1,0 +1,160 @@
+/* The CV page: an A4 sheet on screen, one clean page in print. */
+html:has(.cv-root),
+html:has(.cv-root) body {
+  overflow: auto;
+  height: auto;
+  background: #e9e7e1;
+  touch-action: auto;
+}
+
+.cv-root {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.cv-sheet {
+  display: grid;
+  grid-template-columns: 62mm 1fr;
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  color: #1d1d1f;
+  font-size: 9.6pt;
+  line-height: 1.45;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
+  transform-origin: top center;
+}
+
+.cv-side {
+  padding: 14mm 7mm 12mm 9mm;
+  background: #eef4f8;
+}
+
+.cv-main {
+  padding: 14mm 12mm 12mm 10mm;
+}
+
+.cv-photo {
+  display: block;
+  width: 36mm;
+  height: 36mm;
+  margin: 0 auto 8mm;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cv-sheet h1 {
+  margin: 0;
+  font-size: 22pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.cv-header p {
+  margin: 2mm 0 6mm;
+  font-size: 11pt;
+  color: #2f6f9f;
+}
+
+.cv-sheet h2 {
+  margin: 0 0 2.5mm;
+  padding-bottom: 1mm;
+  border-bottom: 0.4mm solid #2f6f9f;
+  font-size: 9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2f6f9f;
+}
+
+.cv-sheet section {
+  margin-bottom: 6mm;
+  break-inside: avoid;
+}
+
+.cv-sheet h3 {
+  margin: 0;
+  font-size: 10pt;
+  font-weight: 600;
+}
+
+.cv-sheet p {
+  margin: 0 0 2mm;
+}
+
+.cv-sheet ul {
+  margin: 1mm 0 0;
+  padding-left: 4mm;
+}
+
+.cv-sheet a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv-contact,
+.cv-tags {
+  padding: 0 !important;
+  list-style: none;
+}
+
+.cv-contact li {
+  margin-bottom: 1.2mm;
+  overflow-wrap: anywhere;
+}
+
+.cv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm;
+}
+
+.cv-tags li {
+  padding: 0.6mm 2mm;
+  border-radius: 2mm;
+  background: #fff;
+  font-size: 8.5pt;
+}
+
+.cv-entry {
+  margin-bottom: 3.5mm;
+  break-inside: avoid;
+}
+
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+}
+
+.cv-entry-head span {
+  flex: none;
+  color: #6e6e73;
+}
+
+.cv-skills {
+  margin-top: 2mm !important;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html:has(.cv-root),
+  html:has(.cv-root) body {
+    background: #fff;
+  }
+
+  .cv-root {
+    padding: 0;
+  }
+
+  .cv-sheet {
+    box-shadow: none;
+    transform: none !important;
+  }
+}
