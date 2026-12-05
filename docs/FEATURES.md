@@ -142,3 +142,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter, I want Sam's CV in my language, on screen and as a PDF I can forward.
 - Acceptance: /cv/<lang> renders the CV from content/; the build prints cv-<lang>.pdf for every language; the CV window, Download and Mail use them.
+
+## f-033 · Reference letters with an unofficial translation
+- Status: done
+- Story: As a recruiter reading in my language, I want to understand an English reference letter, while the signed original stays the reference.
+- Acceptance: letters show the original PDF; when the visitor's language differs and a translation exists, a switch shows it, marked as unofficial.

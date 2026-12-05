@@ -7,9 +7,12 @@ export const documents: Document[] = [];
 // Example:
 // {
 //   id: "reference-acme",
-//   title: { de: "Arbeitszeugnis Acme", en: "Reference letter Acme", es: "Carta de referencia Acme", ca: "Carta de referència Acme" },
+//   title: { de: "Arbeitszeugnis Acme (EN)", en: "Work reference Acme (EN)", es: "Carta de referencia Acme (EN)", ca: "Carta de referència Acme (EN)", it: "Referenza Acme (EN)" },
 //   issuer: "Acme AG",
 //   date: "2025",
 //   folder: "references",
 //   file: "/sam/documents/reference-acme.pdf",
+//   language: "en",
+//   // Our translations of the letter, Markdown. Sam checks each one.
+//   translation: { de: "...", es: "...", ca: "...", it: "..." },
 // },

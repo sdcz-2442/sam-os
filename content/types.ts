@@ -1,4 +1,4 @@
-import type { Localized } from "@/lib/i18n";
+import type { Language, Localized } from "@/lib/i18n";
 
 export type { Localized };
 
@@ -72,6 +72,10 @@ export interface Document {
   folder: "references" | "certificates";
   // A PDF under public/sam/documents/.
   file: string;
+  // The language the original is written in.
+  language: Language;
+  // Optional translations (Markdown), shown on request and marked as unofficial.
+  translation?: Partial<Localized>;
 }
 
 export interface Hobbies {
