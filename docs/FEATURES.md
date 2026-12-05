@@ -84,8 +84,10 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: todo
 - Acceptance: albums Lily and Maya; the fake Instagram is Lily's account.
 
-## f-017 · Fake ChatGPT about Sam
-- Status: todo
+## f-017 · Claude chat about Sam
+- Status: done
+- Story: As a recruiter, I want to ask a few questions about Sam in a familiar chat, so I get quick answers in my language.
+- Acceptance: Claude replaces the fake ChatGPT; suggested questions get prepared answers in five languages; free typing keeps the greeting, agent and Matrix easter eggs; thinking shows the spark and rotating words.
 
 ## f-018 · Secret folder and memes
 - Status: todo

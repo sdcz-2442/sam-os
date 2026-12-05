@@ -1198,3 +1198,41 @@
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
+
+/* Claude app: the spark breathes and turns while thinking; the status shimmers. */
+.claude-spark-thinking {
+  animation: claude-spark-think 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: center;
+}
+
+@keyframes claude-spark-think {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(90deg) scale(0.82);
+  }
+  100% {
+    transform: rotate(180deg) scale(1);
+  }
+}
+
+.claude-shimmer {
+  background: linear-gradient(90deg, #8a8880 0%, #8a8880 40%, #141413 50%, #8a8880 60%, #8a8880 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: claude-shimmer 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .claude-spark-thinking,
+  .claude-shimmer {
+    animation: none;
+  }
+
+  .claude-shimmer {
+    color: #8a8880;
+  }
+}
