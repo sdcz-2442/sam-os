@@ -152,3 +152,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As Sam, I want to send developer and Technical Product Owner applications to the same site with the right emphasis.
 - Acceptance: /dev and /tpo set the focus (headline, role, skill and project order, CV variant, greeting window); the focus is remembered for later visits; / stays balanced.
+
+## f-035 · Language names with their region
+- Status: done
+- Story: As a visitor, I want to see which variant of each language the site uses, like macOS shows it.
+- Acceptance: switchers show "Deutsch (Schweiz)", "English (UK)", "Español (España)", "Català (Espanya)", "Italiano (Italia)"; Settings adds the name in the current language below; html lang and hreflang use the same regions.

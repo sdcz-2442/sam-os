@@ -5,7 +5,7 @@ import { privacySections, privacyTitle, privacyUpdated, profile } from "@/conten
 import { tr } from "@/lib/i18n";
 import { asset } from "@/lib/asset";
 import { useLanguageStore } from "@/stores/useLanguageStore";
-import { LANGUAGE_OPTIONS , useOsLanguage } from "./os-i18n";
+import { LANGUAGE_OPTIONS, languageNameIn, useOsLanguage } from "./os-i18n";
 import { AboutThisMac } from "./system-apps";
 
 export type WallpaperId = "default" | "liftoff" | "sequoia" | "graphite";
@@ -162,7 +162,7 @@ export default function SettingsApp({
             <p className="settings-lead">{copy.languageLead}</p>
             <div className="settings-group" role="radiogroup" aria-label={copy.preferred}>
               <small>{copy.preferred}</small>
-              {LANGUAGE_OPTIONS.map(({ id, native: label, code }) => (
+              {LANGUAGE_OPTIONS.map(({ id, native: label, code, locale }) => (
                 <button
                   key={id}
                   type="button"
@@ -172,7 +172,10 @@ export default function SettingsApp({
                   onClick={() => setLanguage(id)}
                 >
                   <span className="settings-code">{code}</span>
-                  <span className="settings-option-label">{label}</span>
+                  <span className="settings-option-label">
+                    {label}
+                    {id !== language ? <small className="settings-option-sub">{languageNameIn(locale, language)}</small> : null}
+                  </span>
                   {language === id ? <span className="settings-check">✓ {copy.current}</span> : null}
                 </button>
               ))}

@@ -14,7 +14,7 @@ export const tx = <T>(language: Language, de: T, en: T, es: T, ca: T, it: T): T 
   ({ de, en, es, ca, it })[language];
 
 // BCP 47 tags for <html lang> and hreflang.
-export const HTML_LANG: Record<Language, string> = { de: "de-CH", en: "en", es: "es", ca: "ca", it: "it" };
+export const HTML_LANG: Record<Language, string> = { de: "de-CH", en: "en-GB", es: "es-ES", ca: "ca-ES", it: "it-IT" };
 
 export const DATE_LOCALE: Record<Language, string> = {
   de: "de-CH",

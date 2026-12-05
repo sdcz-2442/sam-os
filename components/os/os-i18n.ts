@@ -1,26 +1,39 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DATE_LOCALE, DEFAULT_LANGUAGE, detectLanguage, type Language } from "@/lib/i18n";
+import { DATE_LOCALE, DEFAULT_LANGUAGE, detectLanguage, HTML_LANG, type Language } from "@/lib/i18n";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import type { ProjectType } from "@/content";
 
 export type OsLanguage = Language;
 
 // Every language switcher (menu bar, Settings, Control Center, Terminal) lists these.
+// Names follow macOS and iOS: the language in itself, with the region in brackets.
 export const LANGUAGE_OPTIONS: ReadonlyArray<{
   id: Language;
   code: string;
   native: string;
+  // Language and region, for the name in the visitor's current language.
+  locale: string;
   // "Language" written in that language, for titles while it is active.
   title: string;
 }> = [
-  { id: "de", code: "DE", native: "Deutsch", title: "Sprache" },
-  { id: "en", code: "EN", native: "English", title: "Language" },
-  { id: "es", code: "ES", native: "Español", title: "Idioma" },
-  { id: "ca", code: "CA", native: "Català", title: "Idioma" },
-  { id: "it", code: "IT", native: "Italiano", title: "Lingua" },
+  { id: "de", code: "DE", native: "Deutsch (Schweiz)", locale: "de-CH", title: "Sprache" },
+  { id: "en", code: "EN", native: "English (UK)", locale: "en-GB", title: "Language" },
+  { id: "es", code: "ES", native: "Español (España)", locale: "es-ES", title: "Idioma" },
+  { id: "ca", code: "CA", native: "Català (Espanya)", locale: "ca-ES", title: "Idioma" },
+  { id: "it", code: "IT", native: "Italiano (Italia)", locale: "it-IT", title: "Lingua" },
 ];
+
+// "German (Switzerland)" in the visitor's language, like the second line in
+// macOS Language & Region.
+export const languageNameIn = (locale: string, viewer: OsLanguage) => {
+  try {
+    return new Intl.DisplayNames([HTML_LANG[viewer]], { type: "language", languageDisplay: "standard" }).of(locale) ?? locale;
+  } catch {
+    return locale;
+  }
+};
 
 export const languageOption = (language: Language) =>
   LANGUAGE_OPTIONS.find((option) => option.id === language) ?? LANGUAGE_OPTIONS[0];
