@@ -1,5 +1,5 @@
-// The four site languages. German (Swiss) is the default.
-export const LANGUAGES = ["de", "en", "es", "ca"] as const;
+// The site languages. German (Swiss) is the default.
+export const LANGUAGES = ["de", "en", "es", "ca", "it"] as const;
 export type Language = (typeof LANGUAGES)[number];
 export const DEFAULT_LANGUAGE: Language = "de";
 
@@ -9,18 +9,19 @@ export type Localized<T = string> = Record<Language, T>;
 // Picks the value for a language.
 export const tr = <T>(value: Localized<T>, language: Language): T => value[language];
 
-// Inline copy in components: tx(language, de, en, es, ca).
-export const tx = <T>(language: Language, de: T, en: T, es: T, ca: T): T =>
-  ({ de, en, es, ca })[language];
+// Inline copy in components: tx(language, de, en, es, ca, it).
+export const tx = <T>(language: Language, de: T, en: T, es: T, ca: T, it: T): T =>
+  ({ de, en, es, ca, it })[language];
 
 // BCP 47 tags for <html lang> and hreflang.
-export const HTML_LANG: Record<Language, string> = { de: "de-CH", en: "en", es: "es", ca: "ca" };
+export const HTML_LANG: Record<Language, string> = { de: "de-CH", en: "en", es: "es", ca: "ca", it: "it" };
 
 export const DATE_LOCALE: Record<Language, string> = {
   de: "de-CH",
   en: "en-GB",
   es: "es-ES",
   ca: "ca-ES",
+  it: "it-IT",
 };
 
 export const isLanguage = (value: unknown): value is Language =>

@@ -16,6 +16,7 @@ export default function OnRequest({ what }: { what: "cv" | "references" | "certi
       "My CV is being updated. Write to me and I will send it to you.",
       "Estoy actualizando mi CV. Escríbeme y te lo envío.",
       "Estic actualitzant el meu CV. Escriu-me i te l'envio.",
+      "Sto aggiornando il mio CV. Scrivimi e te lo mando.",
     ),
     references: tx(
       language,
@@ -23,6 +24,7 @@ export default function OnRequest({ what }: { what: "cv" | "references" | "certi
       "References are available on request.",
       "Referencias disponibles bajo petición.",
       "Referències disponibles a petició.",
+      "Referenze disponibili su richiesta.",
     ),
     certificates: tx(
       language,
@@ -30,12 +32,13 @@ export default function OnRequest({ what }: { what: "cv" | "references" | "certi
       "Certificates are available on request.",
       "Certificados disponibles bajo petición.",
       "Certificats disponibles a petició.",
+      "Certificati disponibili su richiesta.",
     ),
   }[what];
   const subject = {
     cv: "CV",
-    references: tx(language, "Referenzen", "References", "Referencias", "Referències"),
-    certificates: tx(language, "Zertifikate", "Certificates", "Certificados", "Certificats"),
+    references: tx(language, "Referenzen", "References", "Referencias", "Referències", "Referenze"),
+    certificates: tx(language, "Zertifikate", "Certificates", "Certificados", "Certificats", "Certificati"),
   }[what];
 
   return (
@@ -45,7 +48,7 @@ export default function OnRequest({ what }: { what: "cv" | "references" | "certi
         href={`mailto:${profile.email}?subject=${encodeURIComponent(subject)}`}
         onClick={() => trackEvent("document_request", { what })}
       >
-        {tx(language, "E-Mail schreiben", "Write an email", "Escribir un email", "Escriure un correu")}
+        {tx(language, "E-Mail schreiben", "Write an email", "Escribir un email", "Escriure un correu", "Scrivi un'email")}
       </a>
     </div>
   );

@@ -42,6 +42,7 @@ const FOLDER_TITLES: Record<Language, Record<string, string>> = {
   en: { about: "About me", experience: "Experience", education: "Education", hobbies: "Hobbies", projects: "Projects", professional: "Professional", personal: "Personal" },
   es: { about: "Sobre mí", experience: "Experiencia", education: "Formación", hobbies: "Aficiones", projects: "Proyectos", professional: "Profesional", personal: "Personal" },
   ca: { about: "Sobre mi", experience: "Experiència", education: "Formació", hobbies: "Aficions", projects: "Projectes", professional: "Professional", personal: "Personal" },
+  it: { about: "Chi sono", experience: "Esperienza", education: "Formazione", hobbies: "Hobby", projects: "Progetti", professional: "Professionale", personal: "Personale" },
 };
 
 const skillBullets = (skills: SkillGroup[]) =>
@@ -58,8 +59,8 @@ const aboutNote = (id: string, title: string, note: AboutNote, language: Languag
 
 // CV, Mail and profiles under the professional note: the next step after reading.
 const contactLinks = (language: Language): NoteLink[] => [
-  { label: tx(language, "Lebenslauf öffnen", "Open my CV", "Abrir mi CV", "Obrir el meu CV"), open: "cv" },
-  { label: tx(language, "Schreib mir", "Write to me", "Escríbeme", "Escriu-me"), open: "mail" },
+  { label: tx(language, "Lebenslauf öffnen", "Open my CV", "Abrir mi CV", "Obrir el meu CV", "Apri il mio CV"), open: "cv" },
+  { label: tx(language, "Schreib mir", "Write to me", "Escríbeme", "Escriu-me", "Scrivimi"), open: "mail" },
   ...(profile.socials.linkedin ? [{ label: "LinkedIn", url: profile.socials.linkedin }] : []),
   ...(profile.socials.github ? [{ label: "GitHub", url: profile.socials.github }] : []),
 ];
@@ -140,7 +141,7 @@ export const buildNoteFolders = (language: Language): NoteFolder[] => {
       notes: projects.map((project) => ({
         id: `project-${project.slug}`,
         title: tr(project.title, language),
-        meta: tx(language, "Projekt", "Project", "Proyecto", "Projecte"),
+        meta: tx(language, "Projekt", "Project", "Proyecto", "Projecte", "Progetto"),
         paragraphs: [tr(project.summary, language)],
         links: [{ label: tr(project.title, language), project: project.slug }],
         image: projectCover(project),

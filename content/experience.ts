@@ -10,8 +10,9 @@ export const experiences: Experience[] = [
       en: "Full stack developer",
       es: "Desarrolladora full stack",
       ca: "Desenvolupadora full stack",
+      it: "Sviluppatrice full stack",
     },
-    description: { de: "TODO", en: "TODO", es: "TODO", ca: "TODO" },
-    achievements: { de: [], en: [], es: [], ca: [] },
+    description: { de: "TODO", en: "TODO", es: "TODO", ca: "TODO", it: "TODO" },
+    achievements: { de: [], en: [], es: [], ca: [], it: [] },
   },
 ];

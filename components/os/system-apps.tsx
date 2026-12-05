@@ -29,11 +29,11 @@ const sparkline = (seed: number) => {
 
 export function ActivityMonitor() {
   const language = useOsLanguage();
-  const t = (de: string, en: string, es: string, ca: string) => tx(language, de, en, es, ca);
+  const t = (de: string, en: string, es: string, ca: string, it: string) => tx(language, de, en, es, ca, it);
   const rows = [
-    { id: "performance", name: t("Leistung", "Performance", "Rendimiento", "Rendiment"), score: lighthouse.performance, pid: 401 },
-    { id: "accessibility", name: t("Barrierefreiheit", "Accessibility", "Accesibilidad", "Accessibilitat"), score: lighthouse.accessibility, pid: 402 },
-    { id: "best-practices", name: t("Best Practices", "Best practices", "Buenas prácticas", "Bones pràctiques"), score: lighthouse.bestPractices, pid: 403 },
+    { id: "performance", name: t("Leistung", "Performance", "Rendimiento", "Rendiment", "Prestazioni"), score: lighthouse.performance, pid: 401 },
+    { id: "accessibility", name: t("Barrierefreiheit", "Accessibility", "Accesibilidad", "Accessibilitat", "Accessibilità"), score: lighthouse.accessibility, pid: 402 },
+    { id: "best-practices", name: t("Best Practices", "Best practices", "Buenas prácticas", "Bones pràctiques", "Best practice"), score: lighthouse.bestPractices, pid: 403 },
     { id: "seo", name: "SEO", score: lighthouse.seo, pid: 404 },
   ];
 
@@ -41,23 +41,23 @@ export function ActivityMonitor() {
     <div className="activity-monitor">
       <div className="am-toolbar">
         <div>
-          <b>{t("Wie schnell ist diese Website?", "How fast is this site?", "¿Qué tan rápida es esta web?", "Com de ràpid és aquest web?")}</b>
-          <small>{t("Lighthouse · alle Prozesse", "Lighthouse · all processes", "Lighthouse · todos los procesos", "Lighthouse · tots els processos")}</small>
+          <b>{t("Wie schnell ist diese Website?", "How fast is this site?", "¿Qué tan rápida es esta web?", "Com de ràpid és aquest web?", "Quanto è veloce questo sito?")}</b>
+          <small>{t("Lighthouse · alle Prozesse", "Lighthouse · all processes", "Lighthouse · todos los procesos", "Lighthouse · tots els processos", "Lighthouse · tutti i processi")}</small>
         </div>
         <span className="am-tabs" aria-hidden="true">
           <span className="active">CPU</span>
-          <span>{t("Speicher", "Memory", "Memoria", "Memòria")}</span>
-          <span>{t("Energie", "Energy", "Energía", "Energia")}</span>
-          <span>{t("Festplatte", "Disk", "Disco", "Disc")}</span>
-          <span>{t("Netzwerk", "Network", "Red", "Xarxa")}</span>
+          <span>{t("Speicher", "Memory", "Memoria", "Memòria", "Memoria")}</span>
+          <span>{t("Energie", "Energy", "Energía", "Energia", "Energia")}</span>
+          <span>{t("Festplatte", "Disk", "Disco", "Disc", "Disco")}</span>
+          <span>{t("Netzwerk", "Network", "Red", "Xarxa", "Rete")}</span>
         </span>
       </div>
       <div className="am-table" role="table" aria-label="Lighthouse scores">
         <div className="am-row am-head" role="row">
-          <span role="columnheader">{t("Prozessname", "Process Name", "Nombre del proceso", "Nom del procés")}</span>
+          <span role="columnheader">{t("Prozessname", "Process Name", "Nombre del proceso", "Nom del procés", "Nome processo")}</span>
           <span role="columnheader">% Score</span>
           <span role="columnheader">PID</span>
-          <span role="columnheader">{t("Benutzer", "User", "Usuario", "Usuari")}</span>
+          <span role="columnheader">{t("Benutzer", "User", "Usuario", "Usuari", "Utente")}</span>
         </div>
         {rows.map((row) => (
           <div key={row.id} className="am-row" role="row">
@@ -87,13 +87,14 @@ export function ActivityMonitor() {
       </div>
       <div className="am-footer">
         <div>
-          <b>{t("Selbst messen", "Measure it yourself", "Mídelo tú", "Mesura-ho tu")}</b>
+          <b>{t("Selbst messen", "Measure it yourself", "Mídelo tú", "Mesura-ho tu", "Misuralo tu")}</b>
           <p>
             {t(
               "Die Werte stammen von Google Lighthouse. Prüf sie live mit PageSpeed Insights.",
               "The scores come from Google Lighthouse. Check them live with PageSpeed Insights.",
               "Las puntuaciones vienen de Google Lighthouse. Compruébalas en directo con PageSpeed Insights.",
               "Les puntuacions vénen de Google Lighthouse. Comprova-les en directe amb PageSpeed Insights.",
+              "I punteggi vengono da Google Lighthouse. Verificali dal vivo con PageSpeed Insights.",
             )}
           </p>
         </div>
@@ -118,7 +119,7 @@ export function FreeformBoard() {
   return (
     <div className="freeform-board">
       <div className="ff-sticky" style={{ rotate: "-2deg" }}>
-        <b>{tx(language, "Architektur und Produkt", "Architecture and product", "Arquitectura y producto", "Arquitectura i producte")}</b>
+        <b>{tx(language, "Architektur und Produkt", "Architecture and product", "Arquitectura y producto", "Arquitectura i producte", "Architettura e prodotto")}</b>
         <p>
           {tx(
             language,
@@ -126,6 +127,7 @@ export function FreeformBoard() {
             "How this site is built, and how I plan it as a product.",
             "Cómo está construida esta web y cómo la planifico como producto.",
             "Com està construït aquest web i com el planifico com a producte.",
+            "Come è costruito questo sito e come lo pianifico come prodotto.",
           )}
         </p>
       </div>
@@ -177,6 +179,14 @@ export function AboutThisMac() {
       ["Idiomes", languages],
       ["macOS", "SamOS 26"],
     ],
+    [
+      ["Chip", technologies.slice(0, 4).join(" · ")],
+      ["Memoria", `${years}+ anni di esperienza`],
+      ["Disco di avvio", `${projects.length} progetti`],
+      ["Numero di serie", `${experiences.length} ruoli`],
+      ["Lingue", languages],
+      ["macOS", "SamOS 26"],
+    ],
   );
 
   return (
@@ -194,7 +204,7 @@ export function AboutThisMac() {
       </dl>
       <div
         className="about-mac-stack"
-        aria-label={tx(language, "Technologien", "Technologies", "Tecnologías", "Tecnologies")}
+        aria-label={tx(language, "Technologien", "Technologies", "Tecnologías", "Tecnologies", "Tecnologie")}
       >
         {technologies.map((technology) => (
           <span key={technology}>{technology}</span>

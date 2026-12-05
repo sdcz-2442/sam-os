@@ -8,6 +8,7 @@ export const professional: AboutNote = {
     en: "Full stack developer",
     es: "Desarrolladora full stack",
     ca: "Desenvolupadora full stack",
+    it: "Sviluppatrice full stack",
   },
   paragraphs: {
     de: [
@@ -25,6 +26,10 @@ export const professional: AboutNote = {
     ca: [
       "Construeixo aplicacions web des de la base de dades fins a la interfície, i m'importa que funcionin per a qui les fa servir.",
       "M'agrada treballar a prop de l'equip i dels usuaris: aclarir què cal, prioritzar i després construir-ho bé.",
+    ],
+    it: [
+      "Costruisco applicazioni web dal database all'interfaccia, e mi importa che funzionino per chi le usa.",
+      "Mi piace lavorare vicino al team e agli utenti: chiarire cosa serve, stabilire le priorità e poi costruirlo bene.",
     ],
   },
   skills: {
@@ -48,40 +53,56 @@ export const professional: AboutNote = {
       { title: "Backend", description: "TODO" },
       { title: "Producte", description: "Històries d'usuari, priorització, treball amb stakeholders" },
     ],
+    it: [
+      { title: "Frontend", description: "TODO" },
+      { title: "Backend", description: "TODO" },
+      { title: "Prodotto", description: "User story, priorità, lavoro con gli stakeholder" },
+    ],
   },
 };
 
 export const personal: AboutNote = {
-  title: { de: "Persönlich", en: "Personal", es: "Personal", ca: "Personal" },
+  title: { de: "Persönlich", en: "Personal", es: "Personal", ca: "Personal", it: "Personale" },
   paragraphs: {
     de: [
-      "Aufgewachsen zwischen Quito, Lleida und Barcelona, heute zu Hause im Zürcher Oberland.",
+      "Zwischen Lleida und Barcelona zu Hause, heute im Zürcher Oberland.",
       "Ich liebe Tiere, vor allem Robben, Hunde und Capybaras.",
     ],
     en: [
-      "Grew up between Quito, Lleida and Barcelona, now at home near Zurich.",
+      "At home between Lleida and Barcelona, now living near Zurich.",
       "I love animals, especially seals, dogs and capybaras.",
     ],
     es: [
-      "Crecí entre Quito, Lleida y Barcelona, y ahora vivo cerca de Zúrich.",
+      "De Lleida y Barcelona, y ahora vivo cerca de Zúrich.",
       "Me encantan los animales, sobre todo las focas, los perros y los capibaras.",
     ],
     ca: [
-      "Vaig créixer entre Quito, Lleida i Barcelona, i ara visc a prop de Zuric.",
+      "De Lleida i Barcelona, i ara visc a prop de Zuric.",
       "M'encanten els animals, sobretot les foques, els gossos i els capibares.",
     ],
+    it: [
+      "Di casa tra Lleida e Barcellona, ora vivo vicino a Zurigo.",
+      "Adoro gli animali, soprattutto le foche, i cani e i capibara.",
+    ],
   },
-  skills: { de: [], en: [], es: [], ca: [] },
+  skills: { de: [], en: [], es: [], ca: [], it: [] },
 };
 
 export const whyProduct: AboutNote = {
-  title: { de: "Warum Produkt?", en: "Why product?", es: "¿Por qué producto?", ca: "Per què producte?" },
+  title: {
+    de: "Warum Produkt?",
+    en: "Why product?",
+    es: "¿Por qué producto?",
+    ca: "Per què producte?",
+    it: "Perché il prodotto?",
+  },
   paragraphs: {
     // TODO(sam): in your own words, why Product Owner
     de: ["TODO"],
     en: ["TODO"],
     es: ["TODO"],
     ca: ["TODO"],
+    it: ["TODO"],
   },
-  skills: { de: [], en: [], es: [], ca: [] },
+  skills: { de: [], en: [], es: [], ca: [], it: [] },
 };

@@ -8,6 +8,7 @@ export const profile: Profile = {
     en: "Full stack developer in Zurich, with an eye for product",
     es: "Desarrolladora full stack en Zúrich, con ojo de producto",
     ca: "Desenvolupadora full stack a Zuric, amb ull de producte",
+    it: "Sviluppatrice full stack a Zurigo, con occhio per il prodotto",
   },
   location: "Zürich",
   email: "samanthaconus@gmail.com",
