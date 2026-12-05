@@ -21,7 +21,7 @@ There is no test framework. Verification is typecheck, lint, build and a look in
 
 - **Static export only.** No server code, route handlers at request time, server actions, middleware, cookies() or headers(). Anything live is fetched by the browser.
 - **Content lives in `content/`.** Components never hard code personal text.
-- **Four languages:** German (Swiss, default), English, Spanish, Catalan. Every translatable field is `{ de, en, es, ca }`.
+- **Five languages:** German (Swiss, default), English, Spanish, Catalan, Italian. Every translatable field is `{ de, en, es, ca, it }`.
 - **Writing style for all copy, docs, commits and PRs:** never use em dashes; keep hyphens and dashes to a minimum. Swiss German never uses ß (write ss).
 - **Assets** under `public/` go through `asset()` so a base path works.
 - **Animation:** `motion/react`; respect `prefers-reduced-motion`.

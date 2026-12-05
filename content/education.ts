@@ -5,6 +5,6 @@ export const education: Education[] = [
   {
     school: "TODO School",
     period: "TODO",
-    degree: { de: "TODO", en: "TODO", es: "TODO", ca: "TODO" },
+    degree: { de: "TODO", en: "TODO", es: "TODO", ca: "TODO", it: "TODO" },
   },
 ];

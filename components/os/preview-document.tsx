@@ -31,6 +31,7 @@ const LABELS: Record<Language, Labels> = {
   de: { download: "Herunterladen", loading: "Wird geladen…", failed: "Die Vorschau konnte nicht geladen werden.", page: "Seite" },
   es: { download: "Descargar", loading: "Cargando…", failed: "No se ha podido cargar la vista previa.", page: "Página" },
   ca: { download: "Baixar", loading: "Carregant…", failed: "No s'ha pogut carregar la previsualització.", page: "Pàgina" },
+  it: { download: "Scarica", loading: "Caricamento…", failed: "Impossibile caricare l'anteprima.", page: "Pagina" },
 };
 
 // Renders every page of a PDF to canvases with pdf.js, so documents look the same

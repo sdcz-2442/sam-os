@@ -19,6 +19,7 @@ export const LANGUAGE_OPTIONS: ReadonlyArray<{
   { id: "en", code: "EN", native: "English", title: "Language" },
   { id: "es", code: "ES", native: "Español", title: "Idioma" },
   { id: "ca", code: "CA", native: "Català", title: "Idioma" },
+  { id: "it", code: "IT", native: "Italiano", title: "Lingua" },
 ];
 
 export const languageOption = (language: Language) =>
@@ -63,6 +64,15 @@ const APP_NAMES: Record<Exclude<OsLanguage, "en">, Record<string, string>> = {
     weather: "Temps",
     trash: "Paperera",
     reminders: "Recordatoris",
+  },
+  it: {
+    notes: "Note",
+    photos: "Foto",
+    "activity-monitor": "Monitoraggio Attività",
+    settings: "Impostazioni di Sistema",
+    weather: "Meteo",
+    trash: "Cestino",
+    reminders: "Promemoria",
   },
 };
 
@@ -162,6 +172,29 @@ const CHROME = {
     items: (count: number) => `${count} ${count === 1 ? "element" : "elements"}`,
     close: "Tancar",
   },
+  it: {
+    file: "File",
+    edit: "Modifica",
+    view: "Vista",
+    window: "Finestra",
+    help: "Aiuto",
+    projects: "Progetti",
+    certifications: "Certificati",
+    certificationsShort: "Certificati",
+    references: "Referenze",
+    aboutMe: "Chi sono",
+    watchFirst: "Guarda prima questo",
+    introInSecret: "Il video che dovresti vedere",
+    secret: "Non aprire",
+    newMessage: "Nuovo messaggio",
+    trash: "Cestino",
+    trashEmpty: "Il Cestino è vuoto",
+    trashHint: "Qui non c'è niente da vedere.",
+    aboutThisMac: "Informazioni su questo Mac",
+    systemSettings: "Impostazioni di Sistema",
+    items: (count: number) => `${count} ${count === 1 ? "elemento" : "elementi"}`,
+    close: "Chiudi",
+  },
 } as const;
 
 export type OsChrome = (typeof CHROME)[OsLanguage];
@@ -174,6 +207,7 @@ const PROJECT_TYPES: Record<OsLanguage, Record<ProjectType, string>> = {
   de: { professional: "Beruflich", academic: "Studium", personal: "Persönlich" },
   es: { professional: "Profesional", academic: "Académico", personal: "Personal" },
   ca: { professional: "Professional", academic: "Acadèmic", personal: "Personal" },
+  it: { professional: "Professionale", academic: "Accademico", personal: "Personale" },
 };
 
 export const projectTypeLabel = (type: ProjectType, language: OsLanguage) =>

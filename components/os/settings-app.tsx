@@ -83,6 +83,18 @@ const COPY = {
     wallpaperLead: "Tria una imatge d'escriptori.",
     account: "Compte d'Apple",
   },
+  it: {
+    search: "Cerca",
+    back: "Impostazioni",
+    language: "Lingua e zona",
+    wallpaper: "Sfondo",
+    about: "Info",
+    languageLead: "Scegli la lingua di questo sito. Tutte le finestre, le note e i progetti cambiano subito.",
+    preferred: "Lingua preferita",
+    current: "Attuale",
+    wallpaperLead: "Scegli un'immagine per la scrivania.",
+    account: "Account Apple",
+  },
 } as const;
 
 const PANE_ICONS: Record<Pane, { color: string; glyph: string }> = {

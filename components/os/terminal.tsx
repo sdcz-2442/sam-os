@@ -66,7 +66,7 @@ const HELP: Array<[string, string]> = [
   ["open <name>", "open projects, cv, notes, mail, photos, youtube, intro or a project slug"],
   ["git log", "latest public GitHub activity"],
   ["github", "contribution graph"],
-  ["lang de|en|es|ca", "switch the site language"],
+  ["lang de|en|es|ca|it", "switch the site language"],
   ...FUN_HELP,
   ["date", "print the date"],
   ["echo <text>", "print text"],
@@ -156,7 +156,7 @@ const Neofetch = () => {
     ["Host", profile.siteUrl.replace(/^https?:\/\//, "")],
     ["Role", profile.headline.en],
     ["Shell", "zsh 5.9"],
-    ["Languages", "German, English, Spanish, Catalan"],
+    ["Languages", "German, English, Spanish, Catalan, Italian"],
     ["Projects", String(projects.length)],
     ["Jobs", String(experiences.length)],
     ["Location", profile.location],
@@ -296,6 +296,7 @@ export default function Terminal({
             de: ["de", "Sprache auf Deutsch gestellt."],
             es: ["es", "Idioma cambiado a español."],
             ca: ["ca", "Idioma canviat a català."],
+            it: ["it", "Lingua impostata su italiano."],
           } as const;
           const match = argument in confirmations ? confirmations[argument as keyof typeof confirmations] : null;
           if (match) {
@@ -304,7 +305,7 @@ export default function Terminal({
             return;
           }
         }
-        print("usage: lang de|en|es|ca");
+        print("usage: lang de|en|es|ca|it");
         return;
       case "date":
         print(new Date().toString());

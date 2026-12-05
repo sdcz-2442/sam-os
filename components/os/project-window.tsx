@@ -13,6 +13,7 @@ const LABELS: Record<Language, Record<"type" | "released" | "stack" | "visit" | 
   de: { type: "Typ", released: "Datum", stack: "Stack", visit: "Website öffnen", code: "Quellcode", gallery: "Galerie" },
   es: { type: "Tipo", released: "Fecha", stack: "Stack", visit: "Visitar web", code: "Código fuente", gallery: "Galería" },
   ca: { type: "Tipus", released: "Data", stack: "Stack", visit: "Visitar el web", code: "Codi font", gallery: "Galeria" },
+  it: { type: "Tipo", released: "Data", stack: "Stack", visit: "Visita il sito", code: "Codice sorgente", gallery: "Galleria" },
 };
 
 // Project bodies are Markdown in content/projects.
