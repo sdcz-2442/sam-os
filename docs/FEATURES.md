@@ -147,3 +147,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter reading in my language, I want to understand an English reference letter, while the signed original stays the reference.
 - Acceptance: letters show the original PDF; when the visitor's language differs and a translation exists, a switch shows it, marked as unofficial.
+
+## f-034 · Developer and TPO focus routes
+- Status: todo
+- Story: As Sam, I want to send developer and Technical Product Owner applications to the same site with the right emphasis.
+- Acceptance: /dev and /tpo set the focus (headline, role, skill and project order, CV variant, greeting window); the focus is remembered for later visits; / stays balanced.
