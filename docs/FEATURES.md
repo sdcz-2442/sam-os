@@ -71,10 +71,10 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Acceptance: language and wallpaper in Settings and Control Center; privacy notice page.
 
-## f-014 · Local time in the weather widget
-- Status: todo
-- Story: As a visitor, I want to see the local time next to Quito, Lleida, Barcelona and Dürnten, so the cities tell Sam's story.
-- Acceptance: each city in the widget and the app shows its local time.
+## f-014 · City, country and local time in the weather
+- Status: done
+- Story: As a visitor, I want to see the country and local time of Lleida, Barcelona, Zürich and Tann, so the cities tell Sam's story.
+- Acceptance: the widget shows city, country and local time; the app lists "City, Country".
 
 ## f-015 · Terminal
 - Status: todo
