@@ -1183,3 +1183,18 @@
   margin-top: 18px;
   color: #8e8e93;
 }
+
+/* Weather widget: country under the city, local time next to it. */
+.wx-country {
+  margin: -2px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.wx-local-time {
+  margin-left: 6px;
+  font-weight: 500;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}

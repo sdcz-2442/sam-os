@@ -2,6 +2,9 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { places } from "@/content";
+import { useLocalTime } from "./use-local-time";
+import { useOsLanguage } from "./os-i18n";
+import { tr } from "@/lib/i18n";
 
 // The widget cycles through the places in content/places.ts.
 const PLACES = places;
@@ -607,6 +610,8 @@ type WidgetBodyProps = {
   hours: HourSlot[];
 };
 
+const placeOf = (name: string) => PLACES.find((entry) => entry.name === name);
+
 const WidgetBody = ({
   place,
   variant,
@@ -617,11 +622,19 @@ const WidgetBody = ({
   code,
   isDay,
   hours,
-}: WidgetBodyProps) => (
+}: WidgetBodyProps) => {
+  const language = useOsLanguage();
+  const placeInfo = placeOf(place);
+  const localTime = useLocalTime(placeInfo?.timeZone);
+  return (
   <div className="wx-body">
     <div className="wx-top">
       <div className="wx-copy">
-        <p className="wx-place">{place}</p>
+        <p className="wx-place">
+          {place}
+          {localTime ? <span className="wx-local-time">{localTime}</span> : null}
+        </p>
+        {placeInfo ? <p className="wx-country">{tr(placeInfo.country, language)}</p> : null}
         <p className="wx-temp">{tempText}</p>
       </div>
       <div className="wx-summary">
@@ -632,7 +645,8 @@ const WidgetBody = ({
     </div>
     <HourlyForecast hours={variant === "desktop" ? hours : hours.slice(0, MOBILE_HOUR_COUNT)} />
   </div>
-);
+  );
+};
 
 const WeatherWidget = ({ variant, weather, status, onOpen }: WeatherWidgetProps) => {
   const scene = weather ? sceneFor(skyFromCode(weather.code), weather.isDay) : "cloud";

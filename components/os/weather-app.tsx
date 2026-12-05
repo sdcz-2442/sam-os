@@ -1,6 +1,8 @@
 "use client";
 
 import { places } from "@/content";
+import { tr, type Language } from "@/lib/i18n";
+import { useOsLanguage } from "./os-i18n";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -454,13 +456,14 @@ const describeVisibility = (kilometers: number) => {
   return "Low visibility right now.";
 };
 
-const buildEntries = (forecasts: Record<string, Forecast>, now: number): LocationEntry[] =>
-  SAVED_PLACES.map((place): LocationEntry => {
+const buildEntries = (forecasts: Record<string, Forecast>, now: number, language: Language): LocationEntry[] =>
+  places.map((place): LocationEntry => {
     const forecast = forecasts[place.id] ?? null;
+    const name = `${place.name}, ${tr(place.country, language)}`;
     return {
       id: place.id,
-      title: place.name,
-      listTitle: place.name,
+      title: name,
+      listTitle: name,
       listSubtitle: forecast ? formatLocalTime(forecast.utcOffsetSeconds, now) : null,
       forecast,
     };
@@ -1143,7 +1146,8 @@ const WeatherApp = ({ isOffline }: WeatherAppProps) => {
   const [isListOpen, setIsListOpen] = useState(false);
   const swipeRef = useRef<{ x: number; y: number } | null>(null);
 
-  const entries = buildEntries(forecasts, now);
+  const language = useOsLanguage();
+  const entries = buildEntries(forecasts, now, language);
   const selectedIndex = Math.max(
     0,
     entries.findIndex((entry) => entry.id === (chosenId ?? FALLBACK_PLACE_ID)),
