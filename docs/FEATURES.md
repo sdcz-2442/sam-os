@@ -157,3 +157,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a visitor, I want to see which variant of each language the site uses, like macOS shows it.
 - Acceptance: switchers show "Deutsch (Schweiz)", "English (UK)", "Español (España)", "Català (Espanya)", "Italiano (Italia)"; Settings adds the name in the current language below; html lang and hreflang use the same regions.
+
+## f-036 · Claude speaks the visitor's language, live
+- Status: done
+- Story: As a visitor, I want the Claude app, its easter eggs and its thinking words in my language, and to follow a language switch at once.
+- Acceptance: replies, the Matrix lines, thinking words, disclaimer and wake up hint in five languages; switching language mid answer changes the text without restarting.
