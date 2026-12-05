@@ -13,7 +13,8 @@ export type NowPlayingTrack = {
   thumbnail?: string;
 };
 
-export const YOUTUBE_ORIGIN = "https://www.youtube.com";
+// Privacy enhanced mode: YouTube does not store cookies before playback.
+export const YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com";
 
 export const YOUTUBE_STATE = {
   unstarted: -1,
