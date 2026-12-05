@@ -8,7 +8,11 @@ import {
   professional,
   projects,
   whyProduct,
+  focusProfiles,
+  orderForFocus,
+  skillsForFocus,
   type AboutNote,
+  type Focus,
   type SkillGroup,
 } from "@/content";
 import { tr, tx, type Language } from "@/lib/i18n";
@@ -76,16 +80,22 @@ const isUnwritten = (text: string) => text.trim() === "" || text.trim().startsWi
 const isPlaceholder = (note: Note) =>
   isUnwritten(note.title) || note.paragraphs.length === 0 || note.paragraphs.every(isUnwritten);
 
-export const buildNoteFolders = (language: Language): NoteFolder[] => {
+export const buildNoteFolders = (language: Language, focus: Focus = "balanced"): NoteFolder[] => {
   const titles = FOLDER_TITLES[language];
   const whyTitle = tr(whyProduct.title, language);
+  // The professional note follows the focus: its role and the order of the skills.
+  const professionalNote = {
+    ...aboutNote("professional", titles.professional, professional, language, contactLinks(language)),
+    meta: tr(focusProfiles[focus].role, language),
+    bullets: skillBullets(skillsForFocus(tr(professional.skills, language), focus)),
+  };
 
   const folders: NoteFolder[] = [
     {
       id: "about",
       title: titles.about,
       notes: [
-        aboutNote("professional", titles.professional, professional, language, contactLinks(language)),
+        professionalNote,
         aboutNote("personal", titles.personal, personal, language),
         aboutNote("why-product", whyTitle, whyProduct, language),
       ],
@@ -138,7 +148,7 @@ export const buildNoteFolders = (language: Language): NoteFolder[] => {
     {
       id: "projects",
       title: titles.projects,
-      notes: projects.map((project) => ({
+      notes: orderForFocus(projects, focus).map((project) => ({
         id: `project-${project.slug}`,
         title: tr(project.title, language),
         meta: tx(language, "Projekt", "Project", "Proyecto", "Projecte", "Progetto"),

@@ -63,7 +63,7 @@ import {
   type PlaybackGate,
   type YouTubeSession,
 } from "./media";
-import { profile, projectCover, projects as portfolioProjects } from "@/content";
+import { orderForFocus, profile, projectCover, projects as portfolioProjects, type Focus } from "@/content";
 import {
   trackCvDownload,
   trackEvent,
@@ -72,6 +72,7 @@ import {
 } from "@/lib/analytics";
 import ProjectDocument from "./project-window";
 import OnRequest from "./on-request";
+import { FocusProvider, useFocus, useRememberedFocus } from "./focus";
 import MoviePlayer, { INTRO_MOVIE } from "./movie-window";
 import Terminal, { type TerminalTarget } from "./terminal";
 import { AboutThisMac, ActivityMonitor, FreeformBoard } from "./system-apps";
@@ -1115,7 +1116,7 @@ const NotesApp = ({
   onOpenTarget,
 }: NotesTarget & { onOpenProject: (slug: string) => void; onOpenTarget: NoteTargetOpener }) => {
   const language = useOsLanguage();
-  const noteFolders = buildNoteFolders(language);
+  const noteFolders = buildNoteFolders(language, useFocus());
   const [activeFolderId, setActiveFolderId] = useState(
     findFolderByNoteId(noteFolders, noteId).id,
   );
@@ -1601,7 +1602,7 @@ const MAIL_LABELS = {
 const MailComposeForm = () => {
   const language = useOsLanguage();
   const labels = MAIL_LABELS[language];
-  const cvUrl = cvPath(language);
+  const cvUrl = cvPath(language, useFocus());
   const cvName = cvDownloadName(language);
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -1794,10 +1795,11 @@ function FolderWindow({
   onOpenPreview: (doc: PreviewDoc) => void;
 } & WindowStackProps) {
   const folderLanguage = useOsLanguage();
+  const focus = useFocus();
   const title = folderTitle(folder, folderLanguage);
   const items: FolderItem[] =
     folder === "projects"
-      ? portfolioProjects.map((project) => ({
+      ? orderForFocus(portfolioProjects, focus).map((project) => ({
           id: project.slug,
           label: tr(project.title, folderLanguage),
           meta: projectTypeLabel(project.type, folderLanguage),
@@ -6860,7 +6862,8 @@ const useTypingViewport = () => {
   }, []);
 };
 
-export default function Home({ open }: { open?: DeepLinkTarget } = {}) {
+export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarget; focus?: Focus } = {}) {
+  const focus = useRememberedFocus(routeFocus);
   usePreventBrowserZoom();
   useTypingViewport();
   const [openWindows, setOpenWindows] = useState<OpenWindow[]>([]);
@@ -6940,7 +6943,10 @@ export default function Home({ open }: { open?: DeepLinkTarget } = {}) {
   const foregroundWindow = findForegroundWindow(openWindows);
   // Keep the address bar on the route of the window in front, so the URL can be
   // shared. Replace, not push: windows are not pages, Back leaves the site.
-  const foregroundPath = foregroundWindow ? routeForWindow(foregroundWindow.content) : "/";
+  // With a focus, the desktop's own address is /dev or /tpo instead of /.
+  const homePath = focus === "balanced" ? "/" : `/${focus}`;
+  const windowPath = foregroundWindow ? routeForWindow(foregroundWindow.content) : "/";
+  const foregroundPath = windowPath === "/" ? homePath : windowPath;
   useEffect(() => {
     if (!handledDeepLink.current) return;
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -7105,7 +7111,12 @@ export default function Home({ open }: { open?: DeepLinkTarget } = {}) {
     if (handledDeepLink.current) return;
     handledDeepLink.current = true;
     const target = open ?? readDeepLink(window.location.search);
-    if (!target) return;
+    if (!target) {
+      // /dev greets with Terminal, /tpo with the professional note.
+      if (routeFocus === "dev") addWindow({ kind: "terminal" });
+      if (routeFocus === "tpo") openNotes({ noteId: DEFAULT_NOTE_ID });
+      return;
+    }
     if (target.kind === "project") openProject(target.slug);
     else if (target.kind === "folder") addWindow({ kind: "folder", folder: target.folder });
     else if (target.kind === "notes") openNotes({ noteId: target.noteId });
@@ -7311,6 +7322,7 @@ export default function Home({ open }: { open?: DeepLinkTarget } = {}) {
   );
 
   return (
+    <FocusProvider focus={focus}>
     <StartupScreen ready={iconPositionsReady && weatherStatus !== "loading"}>
     <main
       className={desktopClassName}
@@ -7790,5 +7802,6 @@ export default function Home({ open }: { open?: DeepLinkTarget } = {}) {
       />
     </main>
     </StartupScreen>
+    </FocusProvider>
   );
 }

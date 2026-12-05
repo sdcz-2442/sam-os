@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { experiences, profile, projects } from "@/content";
+import { experiences, focusProfiles, profile, projects } from "@/content";
+import { useFocus } from "./focus";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import MatrixRain from "./matrix-rain";
 import { FUN_HELP, runFunCommand, SEAL_ART } from "./terminal-fun";
@@ -151,10 +152,11 @@ const GitLog = () => {
 };
 
 const Neofetch = () => {
+  const focus = useFocus();
   const rows: Array<[string, string]> = [
     ["OS", "SamOS on Next.js"],
     ["Host", profile.siteUrl.replace(/^https?:\/\//, "")],
-    ["Role", profile.headline.en],
+    ["Role", focusProfiles[focus].headline.en],
     ["Shell", "zsh 5.9"],
     ["Languages", "German, English, Spanish, Catalan, Italian"],
     ["Projects", String(projects.length)],
@@ -187,6 +189,7 @@ export default function Terminal({
   onExit: () => void;
 }) {
   const setLanguage = useLanguageStore((state) => state.setLanguage);
+  const focus = useFocus();
   const [lines, setLines] = useState<Line[]>(() => [
     {
       id: 0,
@@ -230,7 +233,7 @@ export default function Terminal({
         );
         return;
       case "whoami":
-        print(`${profile.fullName} (${profile.name}). ${profile.headline.en}.`);
+        print(`${profile.fullName} (${profile.name}). ${focusProfiles[focus].headline.en}.`);
         return;
       case "neofetch":
         print(<Neofetch />);

@@ -4,6 +4,7 @@ import {
   boardCards,
   codingSince,
   experiences,
+  focusProfiles,
   lighthouse,
   profile,
   projects,
@@ -14,6 +15,7 @@ import { trackExternalClick } from "@/lib/analytics";
 import { tr, tx } from "@/lib/i18n";
 import { CustomImage } from "@/components/hoc/CustomImage";
 import { useOsLanguage } from "./os-i18n";
+import { useFocus } from "./focus";
 
 const pageSpeedUrl = () => `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(profile.siteUrl)}`;
 
@@ -143,6 +145,7 @@ export function FreeformBoard() {
 
 export function AboutThisMac() {
   const language = useOsLanguage();
+  const focus = useFocus();
   const years = Math.max(1, new Date().getFullYear() - codingSince);
   const languages = tr(spokenLanguages, language);
   const specs: Array<[string, string]> = tx(
@@ -193,7 +196,7 @@ export function AboutThisMac() {
     <div className="about-mac">
       <CustomImage className="about-mac-avatar" src={profile.photo} alt="" />
       <h2>{profile.name}</h2>
-      <p className="about-mac-sub">{tr(profile.headline, language)}</p>
+      <p className="about-mac-sub">{tr(focusProfiles[focus].headline, language)}</p>
       <dl>
         {specs.map(([label, value]) => (
           <div key={label}>

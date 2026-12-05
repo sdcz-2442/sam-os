@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { documents, profile, type Document } from "@/content";
+import { documents, profile, type Document, type Focus } from "@/content";
+import { useFocus } from "./focus";
 import { trackCvDownload, trackEvent } from "@/lib/analytics";
 import { asset } from "@/lib/asset";
 import parse from "html-react-parser";
@@ -14,8 +15,11 @@ export const cvDownloadName = (language: Language) => `CV ${profile.fullName} ${
 
 // The CV is built from content/: /cv/<lang> shows it, and the build prints it to
 // /sam/cv/cv-<lang>.pdf (scripts/cv-pdf.mjs).
-export const cvPath = (language: Language) => asset(`/sam/cv/cv-${language}.pdf`);
-export const cvPagePath = (language: Language) => asset(`/cv/${language}`);
+// Variants: "de" (balanced), "dev-de", "tpo-de".
+export const cvVariant = (language: Language, focus: Focus = "balanced") =>
+  focus === "balanced" ? language : `${focus}-${language}`;
+export const cvPath = (language: Language, focus?: Focus) => asset(`/sam/cv/cv-${cvVariant(language, focus)}.pdf`);
+export const cvPagePath = (language: Language, focus?: Focus) => asset(`/cv/${cvVariant(language, focus)}`);
 
 export type PreviewDoc = { kind: "cv" } | { kind: "certificate"; id: string };
 
@@ -104,6 +108,7 @@ function PdfPages({ src, labels, fallback }: { src: string; labels: Labels; fall
 
 export default function PreviewDocument({ doc }: { doc: PreviewDoc }) {
   const language = useOsLanguage();
+  const focus = useFocus();
   const labels = LABELS[language];
 
   if (doc.kind === "cv") {
@@ -111,11 +116,11 @@ export default function PreviewDocument({ doc }: { doc: PreviewDoc }) {
       <div className="preview-doc">
         <div className="preview-toolbar">
           <span>{CV_LABEL}</span>
-          <a href={cvPath(language)} download={cvDownloadName(language)} onClick={() => trackCvDownload(language)}>
+          <a href={cvPath(language, focus)} download={cvDownloadName(language)} onClick={() => trackCvDownload(language)}>
             {labels.download}
           </a>
         </div>
-        <iframe className="preview-frame" key={language} src={cvPagePath(language)} title={CV_LABEL} />
+        <iframe className="preview-frame" key={cvVariant(language, focus)} src={cvPagePath(language, focus)} title={CV_LABEL} />
       </div>
     );
   }

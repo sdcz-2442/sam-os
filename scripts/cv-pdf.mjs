@@ -1,5 +1,5 @@
-// Prints the static CV pages (out/cv/<lang>.html) to PDF after `next build`:
-// out/sam/cv/cv-<lang>.pdf. Uses the Chrome that is already installed (GitHub's
+// Prints the static CV pages (out/cv/<variant>.html) to PDF after `next build`:
+// out/sam/cv/cv-<variant>.pdf, for every language and focus. Uses the Chrome that is already installed (GitHub's
 // Ubuntu runners have one), so nothing is downloaded.
 //
 // Locally without Chrome the step is skipped with a warning; in CI it fails.
@@ -10,6 +10,8 @@ import { chromium } from "playwright-core";
 
 const OUT = "out";
 const LANGUAGES = ["de", "en", "es", "ca", "it"];
+// Balanced CVs ("de") and one per focus ("dev-de", "tpo-de").
+const VARIANTS = [...LANGUAGES, ...["dev", "tpo"].flatMap((focus) => LANGUAGES.map((language) => `${focus}-${language}`))];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -65,10 +67,10 @@ try {
 
 mkdirSync(join(OUT, "sam", "cv"), { recursive: true });
 const page = await browser.newPage();
-for (const language of LANGUAGES) {
-  await page.goto(`http://127.0.0.1:${port}${BASE_PATH}/cv/${language}`, { waitUntil: "networkidle" });
+for (const variant of VARIANTS) {
+  await page.goto(`http://127.0.0.1:${port}${BASE_PATH}/cv/${variant}`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  const file = join(OUT, "sam", "cv", `cv-${language}.pdf`);
+  const file = join(OUT, "sam", "cv", `cv-${variant}.pdf`);
   await page.pdf({ path: file, format: "A4", printBackground: true, preferCSSPageSize: true });
   console.log(`cv-pdf: ${file}`);
 }
