@@ -11,8 +11,9 @@ import OnRequest from "./on-request";
 export const CV_LABEL = "CV.pdf";
 export const CV_DOWNLOAD_NAME = `CV ${profile.fullName}.pdf`;
 
-// One CV per language when available, English otherwise.
-export const cvPath = (language: Language) => asset(profile.cv[language] ?? profile.cv.en);
+// One CV per language when available, English otherwise; null while no CV is online.
+export const cvPath = (language: Language) =>
+  profile.cv ? asset(profile.cv[language] ?? profile.cv.en) : null;
 
 export type PreviewDoc = { kind: "cv" } | { kind: "certificate"; id: string };
 
@@ -100,12 +101,18 @@ export default function PreviewDocument({ doc }: { doc: PreviewDoc }) {
       <div className="preview-doc">
         <div className="preview-toolbar">
           <span>{CV_LABEL}</span>
-          <a href={src} download={CV_DOWNLOAD_NAME} onClick={() => trackCvDownload(language)}>
-            {labels.download}
-          </a>
+          {src ? (
+            <a href={src} download={CV_DOWNLOAD_NAME} onClick={() => trackCvDownload(language)}>
+              {labels.download}
+            </a>
+          ) : null}
         </div>
         <div className="preview-scroll">
-          <PdfPages key={src} src={src} labels={labels} fallback={<OnRequest what="cv" />} />
+          {src ? (
+            <PdfPages key={src} src={src} labels={labels} fallback={<OnRequest what="cv" />} />
+          ) : (
+            <OnRequest what="cv" />
+          )}
         </div>
       </div>
     );

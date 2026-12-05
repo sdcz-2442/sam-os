@@ -10,7 +10,8 @@ export interface Profile {
   location: string;
   email: string;
   // Paths under public/, one CV per language; missing languages fall back to `en`.
-  cv: { en: string } & Partial<Localized>;
+  // Leave it out while there is no CV online: the site then offers it by email.
+  cv?: { en: string } & Partial<Localized>;
   photo: string;
   socials: { linkedin?: string; github?: string };
   siteUrl: string;

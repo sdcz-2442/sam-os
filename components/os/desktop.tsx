@@ -1592,6 +1592,7 @@ const MAIL_LABELS = {
 const MailComposeForm = () => {
   const language = useOsLanguage();
   const labels = MAIL_LABELS[language];
+  const cvUrl = cvPath(language);
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -1625,19 +1626,23 @@ const MailComposeForm = () => {
         defaultValue={`${labels.greeting}\n\n`}
       />
       <div className="mail-footer">
-        <a
-          className="mail-attachment"
-          href={cvPath(language)}
-          download={CV_DOWNLOAD_NAME}
-          title={labels.attachmentHint}
-          onClick={() => trackCvDownload(language)}
-        >
-          <img src={PDF_ICON} alt="" />
-          <span>
-            <b>{CV_DOWNLOAD_NAME}</b>
-            <small>{labels.attachment}</small>
-          </span>
-        </a>
+        {cvUrl ? (
+          <a
+            className="mail-attachment"
+            href={cvUrl}
+            download={CV_DOWNLOAD_NAME}
+            title={labels.attachmentHint}
+            onClick={() => trackCvDownload(language)}
+          >
+            <img src={PDF_ICON} alt="" />
+            <span>
+              <b>{CV_DOWNLOAD_NAME}</b>
+              <small>{labels.attachment}</small>
+            </span>
+          </a>
+        ) : (
+          <span />
+        )}
         <button type="submit">{labels.send}</button>
       </div>
     </form>
