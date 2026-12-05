@@ -3032,35 +3032,35 @@ body {
   }
 }
 
-.window-shell:has(.chatgpt-app) {
+.window-shell:has(.claude-app) {
   transition:
     background-color 1.4s,
     border-color 1.4s;
 }
-.window-shell:has(.chatgpt-app) .window-body {
+.window-shell:has(.claude-app) .window-body {
   overflow: hidden;
-  background: #fff;
+  background: #faf9f5;
   transition: background-color 1.4s;
 }
-.window-shell:has(.chatgpt-app) .titlebar {
+.window-shell:has(.claude-app) .titlebar {
   transition:
     background-color 1.4s,
     border-color 1.4s,
     color 1.4s;
 }
-.window-shell:has(.chatgpt-app[data-theme="matrix"]) {
+.window-shell:has(.claude-app[data-theme="matrix"]) {
   background: #000;
   border-color: #000;
 }
-.window-shell:has(.chatgpt-app[data-theme="matrix"]) .window-body {
+.window-shell:has(.claude-app[data-theme="matrix"]) .window-body {
   background: #000;
 }
-.window-shell:has(.chatgpt-app[data-theme="matrix"]) .titlebar {
+.window-shell:has(.claude-app[data-theme="matrix"]) .titlebar {
   color: #3dff7a;
   background: #000;
   border-color: #000;
 }
-@keyframes chatgpt-shimmer {
+@keyframes claude-shimmer {
   from {
     background-position: 100% 0;
   }

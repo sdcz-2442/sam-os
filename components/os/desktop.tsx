@@ -32,7 +32,7 @@ import WeatherWidget, { usePlacesWeather } from "./weather";
 import WeatherApp from "./weather-app";
 import YouTubeApp from "./youtube";
 import { useYouTubeConnection, YouTubeStartupError } from "./use-youtube-connection";
-import ChatGPTApp from "./chatgpt";
+import ClaudeApp from "./claude";
 import InstagramProfile from "./instagram";
 import FacebookFeed from "./facebook";
 import StartupScreen from "./startup-screen";
@@ -126,7 +126,7 @@ const apps = [
   { id: "freeform", name: "Freeform", icon: "/os/doc-icons/freeform.svg" },
   { id: "settings", name: "Settings", icon: "/os/doc-icons/settings.svg" },
   { id: "weather", name: "Weather", icon: "/os/doc-icons/weather.svg" },
-  { id: "chatgpt", name: "ChatGPT", icon: "/os/doc-icons/chatgpt.svg" },
+  { id: "claude", name: "Claude", icon: "/os/doc-icons/claude.svg" },
   { id: "instagram", name: "Instagram", icon: "/os/doc-icons/instagram.svg" },
   { id: "facebook", name: "Facebook", icon: "/os/doc-icons/facebook.svg" },
   {
@@ -156,7 +156,7 @@ const MOBILE_HOME_APP_ORDER: readonly AppId[] = [
   "activity-monitor",
   "settings",
   "freeform",
-  "chatgpt",
+  "claude",
   "instagram",
   "facebook",
 ];
@@ -1317,7 +1317,7 @@ const ICON_PLATE: Record<AppId, number> = {
   weather: 1,
   spotify: 1,
   youtube: 1,
-  chatgpt: 1,
+  claude: 1,
   mail: 840 / 1024,
   linkedin: 1,
   github: 1,
@@ -1739,10 +1739,10 @@ function AppWindow({
       </WindowShell>
     );
   }
-  if (app === "chatgpt") {
+  if (app === "claude") {
     return (
-      <WindowShell title="ChatGPT" onClose={onClose} {...stackProps}>
-        <ChatGPTApp />
+      <WindowShell title="Claude" onClose={onClose} {...stackProps}>
+        <ClaudeApp />
       </WindowShell>
     );
   }

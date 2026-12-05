@@ -242,7 +242,7 @@ const GREETING_LEAD = `(?:${STRETCHED_GREETINGS.join("|")}|${literalGroup([
 ])})`;
 
 const GREETING_TAIL =
-  "(?:\\s+(?:there|chatgpt|gpt|friend|mate|buddy|folks|everyone|all|you|team|pal|dude|man|bro|sis|sir|madam|madame|monsieur|amigo|amiga|senor|senora))*" +
+  "(?:\\s+(?:there|claude|chatgpt|gpt|friend|mate|buddy|folks|everyone|all|you|team|pal|dude|man|bro|sis|sir|madam|madame|monsieur|amigo|amiga|senor|senora))*" +
   "(?:\\s+(?:how are you(?: doing)?(?: today)?|hows it going|how are ya|how you doing|whats up|what is up|how do you do|que tal|como estas|ca va|wie gehts|come stai|tudo bem|hoe gaat het|apa kabar))?";
 
 const GREETING_PATTERN = new RegExp(
@@ -252,10 +252,10 @@ const GREETING_PATTERN = new RegExp(
 
 const AGENT_QUESTIONS = [
   "(?:are you|r u|r you|are ya|are u|you|ya|u) (?:actually |really )?(?:real|for real|a real one|fake|a fake|true|live)",
-  "(?:are you|r u|r you|are ya|are u|you|ya|u) (?:actually |really )?(?:a |an )?(?:real |actual |genuine |true |live )?(?:human being|agent|person|human|bot|robot|ai|assistant|chatgpt)",
+  "(?:are you|r u|r you|are ya|are u|you|ya|u) (?:actually |really )?(?:a |an )?(?:real |actual |genuine |true |live )?(?:human being|agent|person|human|bot|robot|ai|assistant|claude|chatgpt)",
   "(?:youre|you are|ur|u r) (?:actually |really )?(?:a |an )?(?:real |actual |genuine |true )?(?:human being|agent|person|human|bot|robot|ai|assistant|chatgpt|one|real)",
-  "(?:is this|is it) (?:actually |really )?(?:real|for real|a real (?:human being|agent|person|human|bot|ai|one)|(?:a |an )(?:real |actual )?(?:human being|agent|person|human|bot|robot|ai|chatgpt))",
-  "am i (?:talking|speaking|chatting) (?:to|with) (?:a |an )?(?:real |actual |live )?(?:human being|agent|person|human|bot|ai|chatgpt|one)",
+  "(?:is this|is it) (?:actually |really )?(?:real|for real|a real (?:human being|agent|person|human|bot|ai|one)|(?:a |an )(?:real |actual )?(?:human being|agent|person|human|bot|robot|ai|claude|chatgpt))",
+  "am i (?:talking|speaking|chatting) (?:to|with) (?:a |an )?(?:real |actual |live )?(?:human being|agent|person|human|bot|ai|claude|chatgpt|one)",
   "(?:youre|you are|ur|u r) not (?:a |an )?(?:real |actual )?(?:agent|person|human|bot|ai|one|real)",
   "(?:this|it) isnt real",
   "not a real (?:agent|person|human|one)",
