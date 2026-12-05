@@ -6,14 +6,14 @@ import { trackCvDownload, trackEvent } from "@/lib/analytics";
 import { asset } from "@/lib/asset";
 import { tr, type Language } from "@/lib/i18n";
 import { useOsLanguage } from "./os-i18n";
-import OnRequest from "./on-request";
 
 export const CV_LABEL = "CV.pdf";
-export const CV_DOWNLOAD_NAME = `CV ${profile.fullName}.pdf`;
+export const cvDownloadName = (language: Language) => `CV ${profile.fullName} ${language.toUpperCase()}.pdf`;
 
-// One CV per language when available, English otherwise; null while no CV is online.
-export const cvPath = (language: Language) =>
-  profile.cv ? asset(profile.cv[language] ?? profile.cv.en) : null;
+// The CV is built from content/: /cv/<lang> shows it, and the build prints it to
+// /sam/cv/cv-<lang>.pdf (scripts/cv-pdf.mjs).
+export const cvPath = (language: Language) => asset(`/sam/cv/cv-${language}.pdf`);
+export const cvPagePath = (language: Language) => asset(`/cv/${language}`);
 
 export type PreviewDoc = { kind: "cv" } | { kind: "certificate"; id: string };
 
@@ -97,24 +97,15 @@ export default function PreviewDocument({ doc }: { doc: PreviewDoc }) {
   const labels = LABELS[language];
 
   if (doc.kind === "cv") {
-    const src = cvPath(language);
     return (
       <div className="preview-doc">
         <div className="preview-toolbar">
           <span>{CV_LABEL}</span>
-          {src ? (
-            <a href={src} download={CV_DOWNLOAD_NAME} onClick={() => trackCvDownload(language)}>
-              {labels.download}
-            </a>
-          ) : null}
+          <a href={cvPath(language)} download={cvDownloadName(language)} onClick={() => trackCvDownload(language)}>
+            {labels.download}
+          </a>
         </div>
-        <div className="preview-scroll">
-          {src ? (
-            <PdfPages key={src} src={src} labels={labels} fallback={<OnRequest what="cv" />} />
-          ) : (
-            <OnRequest what="cv" />
-          )}
-        </div>
+        <iframe className="preview-frame" key={language} src={cvPagePath(language)} title={CV_LABEL} />
       </div>
     );
   }

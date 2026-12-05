@@ -139,6 +139,6 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: Italian everywhere the other four languages are; `it` browsers get it automatically; switchers and Terminal `lang it`.
 
 ## f-032 · CV built from content, PDFs ready made
-- Status: todo
+- Status: done
 - Story: As a recruiter, I want Sam's CV in my language, on screen and as a PDF I can forward.
 - Acceptance: /cv/<lang> renders the CV from content/; the build prints cv-<lang>.pdf for every language; the CV window, Download and Mail use them.
