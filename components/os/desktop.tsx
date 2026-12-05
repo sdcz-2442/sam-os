@@ -2475,6 +2475,9 @@ const useSpotifyPlayer = ({
   }
   const progressStore = progressStoreRef.current;
   const [isReady, setIsReady] = useState(false);
+  // The YouTube iframe is only created on the first play, so visiting the site
+  // never contacts YouTube by itself.
+  const [isLoaded, setIsLoaded] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const [playerState, setPlayerState] = useState<number>(YOUTUBE_STATE.unstarted);
 
@@ -2526,7 +2529,8 @@ const useSpotifyPlayer = ({
     sendPlayerCommand(iframeRef.current, command, [videoId]);
   }, [trackIndex]);
 
-  const { hasStartupError, retry } = useYouTubeConnection(iframeRef, SPOTIFY_PLAYER_ID, () => {
+  const { hasStartupError, retry } = useYouTubeConnection(iframeRef, SPOTIFY_PLAYER_ID, isLoadedReady, isLoaded);
+  function isLoadedReady() {
     if (isReadyRef.current) {
       return;
     }
@@ -2540,7 +2544,7 @@ const useSpotifyPlayer = ({
     loadedVideoIdRef.current = videoId;
     const shouldPlay = wantsPlaybackRef.current && !isInterruptedRef.current;
     sendPlayerCommand(iframeRef.current, shouldPlay ? "loadVideoById" : "cueVideoById", [videoId]);
-  });
+  }
 
   useEffect(() => {
     const rememberProgress = (currentTime: number | null, duration: number | null) => {
@@ -2634,8 +2638,19 @@ const useSpotifyPlayer = ({
     rememberPlayback(true);
   };
 
+  // First play: create the iframe; the ready handshake then starts the track.
+  const loadAndPlay = () => {
+    onClaimPlayback();
+    requestPlayback();
+    setIsLoaded(true);
+  };
+
   const play = () => {
-    if (isOffline || !isReadyRef.current) return;
+    if (isOffline) return;
+    if (!isReadyRef.current) {
+      if (!isLoaded) loadAndPlay();
+      return;
+    }
     onClaimPlayback();
     requestPlayback();
     sendPlayerCommand(iframeRef.current, "playVideo");
@@ -2656,7 +2671,12 @@ const useSpotifyPlayer = ({
   };
 
   const showTrack = (index: number) => {
-    if (isOffline || !isReadyRef.current) return;
+    if (isOffline) return;
+    if (!isReadyRef.current) {
+      setTrackIndex(wrapTrackIndex(index));
+      if (!isLoaded) loadAndPlay();
+      return;
+    }
     onClaimPlayback();
     requestPlayback();
     awaitingTrackRef.current = true;
@@ -2692,9 +2712,9 @@ const useSpotifyPlayer = ({
     showTrack(trackIndex + 1);
   };
 
-  // Prepare the iframe before interaction so the first mobile tap can send
-  // playVideo immediately, without losing user activation while it loads.
-  const audioFrame = (
+  // Created on the first play (see isLoaded). On phones the first tap may only
+  // load the player; the next tap plays.
+  const audioFrame = isLoaded ? (
     <iframe
       ref={iframeRef}
       className="spotify-audio-frame"
@@ -2705,11 +2725,12 @@ const useSpotifyPlayer = ({
       aria-hidden="true"
       referrerPolicy="strict-origin-when-cross-origin"
     />
-  );
+  ) : null;
 
   return {
     audioFrame,
-    isReady,
+    // Controls work before the iframe exists: the first press loads it.
+    isReady: isReady || !isLoaded,
     isOffline,
     hasPlaybackError: hasPlaybackError || playerError,
     hasStartupError: hasStartupError || playerError,

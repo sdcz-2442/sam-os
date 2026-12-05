@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { profile } from "@/content";
+import { privacySections, privacyTitle, privacyUpdated, profile } from "@/content";
+import { tr } from "@/lib/i18n";
 import { asset } from "@/lib/asset";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import { LANGUAGE_OPTIONS , useOsLanguage } from "./os-i18n";
@@ -31,7 +32,7 @@ export const WALLPAPER_STORAGE_KEY = "samos-wallpaper";
 export const isWallpaperId = (value: unknown): value is WallpaperId =>
   WALLPAPERS.some((wallpaper) => wallpaper.id === value);
 
-type Pane = "language" | "wallpaper" | "about";
+type Pane = "language" | "wallpaper" | "privacy" | "about";
 
 const COPY = {
   en: {
@@ -87,6 +88,7 @@ const COPY = {
 const PANE_ICONS: Record<Pane, { color: string; glyph: string }> = {
   language: { color: "#0a84ff", glyph: "🌐" },
   wallpaper: { color: "#32ade6", glyph: "🖼" },
+  privacy: { color: "#34c759", glyph: "🔒" },
   about: { color: "#8e8e93", glyph: "ⓘ" },
 };
 
@@ -122,7 +124,7 @@ export default function SettingsApp({
           </span>
         </button>
         <nav aria-label="Settings">
-          {(["language", "wallpaper", "about"] as const).map((id) => (
+          {(["language", "wallpaper", "privacy", "about"] as const).map((id) => (
             <button
               key={id}
               type="button"
@@ -133,7 +135,7 @@ export default function SettingsApp({
               <span className="settings-icon" style={{ background: PANE_ICONS[id].color }} aria-hidden="true">
                 {PANE_ICONS[id].glyph}
               </span>
-              {copy[id]}
+              {id === "privacy" ? tr(privacyTitle, language) : copy[id]}
             </button>
           ))}
         </nav>
@@ -184,6 +186,18 @@ export default function SettingsApp({
               ))}
             </div>
           </>
+        )}
+        {pane === "privacy" && (
+          <article className="settings-privacy">
+            <h2>{tr(privacyTitle, language)}</h2>
+            {privacySections.map((section) => (
+              <section key={section.heading.en}>
+                <h3>{tr(section.heading, language)}</h3>
+                <p>{tr(section.text, language)}</p>
+              </section>
+            ))}
+            <small>{privacyUpdated}</small>
+          </article>
         )}
         {pane === "about" && <AboutThisMac />}
       </section>

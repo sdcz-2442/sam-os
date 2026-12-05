@@ -7,6 +7,8 @@ export function useYouTubeConnection(
   iframeRef: RefObject<HTMLIFrameElement | null>,
   id: string,
   onReady: () => void,
+  // False until the iframe exists; the connection starts when it turns true.
+  enabled = true,
 ) {
   const onReadyRef = useRef(onReady);
   const retryRef = useRef<() => void>(() => {});
@@ -16,7 +18,7 @@ export function useYouTubeConnection(
 
   useEffect(() => {
     const iframe = iframeRef.current;
-    if (!iframe) return;
+    if (!enabled || !iframe) return;
     let disconnect: (() => void) | undefined;
     const connect = () => {
       disconnect = connectYouTubePlayer(
@@ -34,7 +36,7 @@ export function useYouTubeConnection(
       disconnect?.();
       retryRef.current = () => {};
     };
-  }, [iframeRef, id]);
+  }, [iframeRef, id, enabled]);
 
   return { hasStartupError, retry: () => retryRef.current() };
 }
