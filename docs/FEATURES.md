@@ -68,7 +68,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: Mail opens the visitor's email app with subject and text filled in.
 
 ## f-013 · Settings, wallpapers and privacy notice
-- Status: todo
+- Status: done
 - Acceptance: language and wallpaper in Settings and Control Center; privacy notice page.
 
 ## f-014 · Local time in the weather widget
