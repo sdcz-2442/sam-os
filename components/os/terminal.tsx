@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type R
 import { experiences, profile, projects } from "@/content";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import MatrixRain from "./matrix-rain";
+import { FUN_HELP, runFunCommand, SEAL_ART } from "./terminal-fun";
 
 export const GITHUB_USER = profile.socials.github?.split("/").pop() ?? "";
 const GITHUB_PROFILE = `https://github.com/${GITHUB_USER}`;
@@ -66,6 +67,7 @@ const HELP: Array<[string, string]> = [
   ["git log", "latest public GitHub activity"],
   ["github", "contribution graph"],
   ["lang de|en|es|ca", "switch the site language"],
+  ...FUN_HELP,
   ["date", "print the date"],
   ["echo <text>", "print text"],
   ["clear", "clear the screen"],
@@ -162,7 +164,7 @@ const Neofetch = () => {
   return (
     <span className="term-neofetch">
       <span className="term-logo" aria-hidden="true">
-        {"       .:'\n    __ :'__\n .'`  `-'  ``.\n:          .-'\n:         :\n :         `-;\n  `.__.-.__.'"}
+        {SEAL_ART.slice(1)}
       </span>
       <span className="term-pre">
         <span className="term-green">sam</span>@<span className="term-green">SamOS</span>
@@ -267,11 +269,15 @@ export default function Terminal({
         return;
       }
       case "git":
+        if (args[0] === "blame") {
+          print(runFunCommand("blame", [], () => {}));
+          return;
+        }
         if (args[0] === "log") {
           print(<GitLog />);
           return;
         }
-        print(`git: '${args[0] ?? ""}' is not supported here. Try "git log".`);
+        print(`git: '${args[0] ?? ""}' is not supported here. Try "git log" or "git blame".`);
         return;
       case "github":
         print(
@@ -322,8 +328,10 @@ export default function Terminal({
       case "exit":
         onExit();
         return;
-      default:
-        print(`zsh: command not found: ${command}`);
+      default: {
+        const fun = runFunCommand(command.toLowerCase(), args, () => onOpen("mail"));
+        print(fun ?? `zsh: command not found: ${command}`);
+      }
     }
   };
 
