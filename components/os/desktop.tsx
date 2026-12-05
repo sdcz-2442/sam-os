@@ -86,7 +86,7 @@ import PreviewDocument, {
   certificateLabel,
   referenceDocs,
   CV_LABEL,
-  CV_DOWNLOAD_NAME,
+  cvDownloadName,
   cvPath,
   findCertificate,
   type PreviewDoc,
@@ -1602,6 +1602,7 @@ const MailComposeForm = () => {
   const language = useOsLanguage();
   const labels = MAIL_LABELS[language];
   const cvUrl = cvPath(language);
+  const cvName = cvDownloadName(language);
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -1639,13 +1640,13 @@ const MailComposeForm = () => {
           <a
             className="mail-attachment"
             href={cvUrl}
-            download={CV_DOWNLOAD_NAME}
+            download={cvName}
             title={labels.attachmentHint}
             onClick={() => trackCvDownload(language)}
           >
             <img src={PDF_ICON} alt="" />
             <span>
-              <b>{CV_DOWNLOAD_NAME}</b>
+              <b>{cvName}</b>
               <small>{labels.attachment}</small>
             </span>
           </a>
