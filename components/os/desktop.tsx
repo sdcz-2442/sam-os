@@ -1586,6 +1586,15 @@ const MAIL_LABELS = {
     attachment: "Adjunt",
     attachmentHint: "Baixar el meu CV",
   },
+  it: {
+    to: "A:",
+    subject: "Oggetto:",
+    subjectDefault: "Offerta di lavoro",
+    greeting: `Ciao ${profile.name},`,
+    send: "Invia",
+    attachment: "Allegato",
+    attachmentHint: "Scarica il mio CV",
+  },
 };
 
 // Contact form. No backend: Send hands the draft to the visitor's mail client.

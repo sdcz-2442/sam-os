@@ -130,3 +130,8 @@ Status: `todo` · `doing` · `review` · `done`
 
 ## f-030 · Custom domain
 - Status: todo
+
+## f-031 · Italian as a fifth language
+- Status: done
+- Story: As an Italian speaking visitor, I want the site in Italian, so I see every language Sam speaks.
+- Acceptance: Italian everywhere the other four languages are; `it` browsers get it automatically; switchers and Terminal `lang it`.

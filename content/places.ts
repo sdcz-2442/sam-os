@@ -11,8 +11,8 @@ export interface Place {
   timeZone: string;
 }
 
-const spain: Localized = { de: "Spanien", en: "Spain", es: "España", ca: "Espanya" };
-const switzerland: Localized = { de: "Schweiz", en: "Switzerland", es: "Suiza", ca: "Suïssa" };
+const spain: Localized = { de: "Spanien", en: "Spain", es: "España", ca: "Espanya", it: "Spagna" };
+const switzerland: Localized = { de: "Schweiz", en: "Switzerland", es: "Suiza", ca: "Suïssa", it: "Svizzera" };
 
 export const places: Place[] = [
   { id: "lleida", name: "Lleida", country: spain, latitude: 41.6176, longitude: 0.62, timeZone: "Europe/Madrid" },
