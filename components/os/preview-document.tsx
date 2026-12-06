@@ -160,7 +160,7 @@ function DocumentView({ document, labels, language }: { document: Document; labe
         {isTranslated && translation ? (
           <article className="preview-translation" lang={HTML_LANG[language]}>
             <p className="preview-unofficial">{labels.unofficial}</p>
-            {parse(marked.parse(translation, { async: false }))}
+            {parse(marked.parse(translation, { async: false, breaks: true }))}
           </article>
         ) : (
           <PdfPages key={src} src={src} labels={labels} />

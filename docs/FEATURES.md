@@ -162,3 +162,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a visitor, I want the Claude app, its easter eggs and its thinking words in my language, and to follow a language switch at once.
 - Acceptance: replies, the Matrix lines, thinking words, disclaimer and wake up hint in five languages; switching language mid answer changes the text without restarting.
+
+## f-037 · Sam's reference letters
+- Status: done
+- Story: As a recruiter, I want to read Sam's reference letters on the site, in my language if possible.
+- Acceptance: EF reference letter (birth date removed), the EF Engineering Lead's recommendation and the NTT Data recommendation as separate PDFs in References, each with unofficial translations in DE, ES, CA and IT.
