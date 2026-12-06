@@ -13,6 +13,9 @@ npm run dev        # dev server on :3000
 npm run build      # static export to ./out
 npm run lint       # eslint
 npm run typecheck  # tsc --noEmit
+npm run todo       # open TODOs in content/
+npm run new:project "Name"  # new project file from the template
+npm run check:style  # em dashes and ß; also runs before build
 ```
 
 There is no test framework. Verification is typecheck, lint, build and a look in the browser at 1280×800 and 375×812.

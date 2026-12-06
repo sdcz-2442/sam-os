@@ -115,7 +115,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: cookieless Umami; events for CV, projects, references, contact; per application `?ref=` links; anonymous returning visitor counter.
 
 ## f-025 · Content tools
-- Status: todo
+- Status: done
 - Acceptance: `npm run todo` lists blanks; `npm run new:project`; a check fails on em dashes and on ß in German.
 
 ## f-026 · Review the fake Facebook

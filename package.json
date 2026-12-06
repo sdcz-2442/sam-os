@@ -9,8 +9,11 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "predev": "node scripts/backlog.mjs",
-    "prebuild": "node scripts/backlog.mjs",
-    "pretypecheck": "node scripts/backlog.mjs"
+    "prebuild": "node scripts/backlog.mjs && node scripts/check-style.mjs",
+    "pretypecheck": "node scripts/backlog.mjs",
+    "todo": "node scripts/todo.mjs",
+    "new:project": "node scripts/new-project.mjs",
+    "check:style": "node scripts/check-style.mjs"
   },
   "engines": {
     "node": ">=22"
