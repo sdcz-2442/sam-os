@@ -187,3 +187,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As Sam, I want the generated PDF to match the CV I send by email.
 - Acceptance: bullet lists, 10.5 pt body, band, photo, icon and title positions as measured in her template; still two A4 pages in every language and focus.
+
+## f-042 · Letter translations laid over the letter
+- Status: done
+- Story: As a recruiter, I want to read a letter in my language as if it were written in it, while it stays clear that it is a translation.
+- Acceptance: "Show translation" lays the translated paragraphs over the original page, one block per paragraph, one font size per page, with an "unofficial" badge; signatures stay original.
