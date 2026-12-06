@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Desktop from "@/components/os/desktop";
+import RouteContent from "@/components/seo/route-content";
 
 export const metadata: Metadata = {
   title: "About · Samantha Conus",
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 
 // Opens the desktop with this window in front.
 export default function Page() {
-  return <Desktop open={{ kind: "notes", noteId: "professional" }} />;
+  return (
+    <>
+      <Desktop open={{ kind: "notes", noteId: "professional" }} />
+      <RouteContent />
+    </>
+  );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Desktop from "@/components/os/desktop";
+import RouteContent from "@/components/seo/route-content";
 import { focusProfiles } from "@/content";
 
 const focus = focusProfiles.tpo;
@@ -12,5 +13,10 @@ export const metadata: Metadata = {
 
 // The desktop with the tpo focus: headline, skills, projects and CV follow it.
 export default function FocusPage() {
-  return <Desktop focus="tpo" />;
+  return (
+    <>
+      <Desktop focus="tpo" />
+      <RouteContent focus="tpo" />
+    </>
+  );
 }
