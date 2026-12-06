@@ -33,6 +33,8 @@ npm run dev          # http://localhost:3000
 
 The OS shell is based on [asierbayon/asierbayonOS](https://github.com/asierbayon/asierbayonOS) by Asier Bayón, released under the WTFPL. My content, apps, languages and changes are layered on top.
 
+The seal is the [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) seal by Microsoft, MIT licensed (see `public/os/seal/LICENSE.txt`).
+
 ## 📄 License
 
 Code: [MIT](LICENSE). My personal content (texts in `content/`, photos, CV and documents in `public/sam/`) is not covered by the license and stays mine.
