@@ -74,7 +74,7 @@ export default function CvDocument({ language, focus = "balanced" }: { language:
             {cv.location} | {cv.permit}
           </p>
           <p className="cv-contact">
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={`mailto:${profile.email}`} target="_blank" rel="noreferrer">{profile.email}</a>
             {links.map((url) => (
               <Fragment key={url}>
                 {" | "}

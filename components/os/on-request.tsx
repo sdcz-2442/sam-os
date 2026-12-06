@@ -2,6 +2,7 @@
 
 import { profile } from "@/content";
 import { trackEvent } from "@/lib/analytics";
+import { openMail } from "@/lib/mail";
 import { tx } from "@/lib/i18n";
 import { useOsLanguage } from "./os-i18n";
 
@@ -41,12 +42,18 @@ export default function OnRequest({ what }: { what: "cv" | "references" | "certi
     certificates: tx(language, "Zertifikate", "Certificates", "Certificados", "Certificats", "Certificati"),
   }[what];
 
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
+
   return (
     <div className="on-request">
       <p>{text}</p>
       <a
-        href={`mailto:${profile.email}?subject=${encodeURIComponent(subject)}`}
-        onClick={() => trackEvent("document_request", { what })}
+        href={mailto}
+        onClick={(event) => {
+          event.preventDefault();
+          trackEvent("document_request", { what });
+          openMail(mailto);
+        }}
       >
         {tx(language, "E-Mail schreiben", "Write an email", "Escribir un email", "Escriure un correu", "Scrivi un'email")}
       </a>
