@@ -6647,6 +6647,7 @@ const DARK_SURFACE_IDS = new Set<string>([
 const routeForWindow = (content: WindowState): string => {
   if (content.kind === "project") return `/portfolio/${content.slug}`;
   if (content.kind === "folder" && content.folder === "projects") return "/portfolio";
+  if (content.kind === "folder" && content.folder === "references") return "/references";
   if (content.kind === "notes") {
     if (content.noteId.startsWith("experience-")) return "/experience";
     if (content.noteId === "professional" || content.noteId === "personal") return "/about";
