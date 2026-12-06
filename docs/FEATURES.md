@@ -182,3 +182,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a visitor, I want one recognisable seal across SamOS.
 - Acceptance: the Fluent emoji seal is on the wallpaper, the favicon, the Intro.mov cover and the default project cover; the boot screen shows a light version of it; same look on every device.
+
+## f-041 · CV closer to Sam's template
+- Status: done
+- Story: As Sam, I want the generated PDF to match the CV I send by email.
+- Acceptance: bullet lists, 10.5 pt body, band, photo, icon and title positions as measured in her template; still two A4 pages in every language and focus.
