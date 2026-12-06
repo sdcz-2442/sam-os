@@ -1,21 +1,26 @@
 "use client";
 
-import {
-  useEffect,
-  useEffectEvent,
-  useState,
-  type ChangeEvent,
-  type FormEvent,
-} from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useReducedMotion } from "motion/react";
 import { claudeSuggestions } from "@/content";
-import { tr, tx } from "@/lib/i18n";
+import { tr, tx, type Language } from "@/lib/i18n";
 import { classifyPrompt, type ChatIntent } from "./chat-intent";
+import {
+  AGENT_REPLY,
+  DISCLAIMER,
+  FREE_ANSWER,
+  GREETING_REPLY,
+  MATRIX_LINES,
+  THINKING_WORDS,
+  WAKE_UP,
+} from "./claude-copy";
 import MatrixRain from "./matrix-rain";
 import { useOsLanguage } from "./os-i18n";
 
 // A parody of the Claude app. Suggested questions get prepared answers about Sam;
 // anything typed freely plays the easter eggs (greeting, agent, the Matrix).
+// Every text comes from the current language at render time, so switching the
+// language mid answer changes the words without restarting the animation.
 
 type Phase =
   | "idle"
@@ -27,51 +32,8 @@ type Phase =
   | "matrix"
   | "rain";
 
-type ScriptLine = {
-  text: string;
-  reveal: "type" | "instant";
-  holdMs: number;
-};
-
-// What a run plays: a suggested answer, a short direct reply, or the Matrix.
-type Run = { kind: "suggestion"; answer: string } | { kind: "free"; intent: ChatIntent };
-
-const ANSWER = `Here's a simple framework that works for almost anything:
-
-1. Define the outcome. Write down, in one sentence, what "done" looks like.
-2. Break it down. Split the work into steps you can finish in under an hour.
-3. Start with the smallest step. Momentum beats motivation.
-4. Review and adjust. After each step, ask what you learned and what to change.`;
-
-// The answer is cut off mid sentence before it gets erased.
-const ANSWER_CUTOFF = ANSWER.indexOf("Momentum");
-if (ANSWER_CUTOFF < 0) {
-  throw new Error('The Claude answer must include the word "Momentum".');
-}
-
-const MATRIX_SCRIPT: readonly ScriptLine[] = [
-  { text: "Wake up, Neo...", reveal: "type", holdMs: 2600 },
-  { text: "The Matrix has you...", reveal: "type", holdMs: 2600 },
-  { text: "Follow the white rabbit.", reveal: "type", holdMs: 2400 },
-  { text: "Knock, knock, Neo.", reveal: "instant", holdMs: 3200 },
-];
-
-const GREETING_REPLY = "Hi! I'm Sam's assistant. Pick a question below, or open Notes to meet her.";
-const AGENT_REPLY = "Yes, I am.";
-
-// The words that rotate while Claude "thinks".
-const THINKING_WORDS = [
-  "Pondering",
-  "Flippering",
-  "Basking on the ice floe",
-  "Consulting Lily",
-  "Sealing the deal",
-  "Noodling",
-  "Herding capybaras",
-  "Splashing",
-  "Clauding",
-  "Synthesizing",
-];
+// What a run plays: a suggested answer, or something typed freely.
+type Run = { kind: "suggestion"; id: string } | { kind: "free"; intent: ChatIntent; prompt: string };
 
 const THINKING_MS = 3600;
 const SUGGESTION_THINKING_MS = 2200;
@@ -83,23 +45,32 @@ const ERASE_TICK_MS = 10;
 const ERASE_CHUNK = 3;
 const RETHINKING_MS = 2600;
 const THEME_SHIFT_MS = 1600;
+const MATRIX_HOLD_MS = [2600, 2600, 2400, 3200];
 const MATRIX_LINE_GAP_MS = 500;
 
 const BUSY_PHASES: readonly Phase[] = ["thinking", "answering", "erasing", "rethinking", "matrix"];
 const MATRIX_PHASES: readonly Phase[] = ["matrix", "rain"];
 
-const directReplyFor = (intent: ChatIntent) => {
-  if (intent === "greeting") return GREETING_REPLY;
-  if (intent === "agent") return AGENT_REPLY;
-  return "";
-};
-
-const keystrokeDelay = (character: string) => {
+const keystrokeDelay = (character: string | undefined) => {
   const jitter = 60 + Math.random() * 120;
   return character === "," || character === "." ? jitter + 220 : jitter;
 };
 
 const streamChunkSize = () => 2 + Math.floor(Math.random() * 4);
+
+// The answer text of a run in a language. The free Matrix run streams only up
+// to its cutoff before it gets erased.
+const answerFor = (run: Run, language: Language) => {
+  if (run.kind === "suggestion") {
+    const suggestion = claudeSuggestions.find((entry) => entry.id === run.id);
+    return { text: suggestion ? tr(suggestion.answer, language) : "", limit: Infinity, typed: false };
+  }
+  if (run.intent === "greeting") return { text: tr(GREETING_REPLY, language), limit: Infinity, typed: true };
+  if (run.intent === "agent") return { text: tr(AGENT_REPLY, language), limit: Infinity, typed: true };
+  const { text, cutoff } = tr(FREE_ANSWER, language);
+  const index = text.indexOf(cutoff);
+  return { text, limit: index > 0 ? index : text.length, typed: false };
+};
 
 // The Claude spark: rays of slightly different length around a centre.
 const SPARK_RAYS: ReadonlyArray<[number, number]> = [
@@ -134,20 +105,19 @@ const NewChatIcon = () => (
   </svg>
 );
 
-const ThinkingStatus = ({ animate }: { animate: boolean }) => {
-  const [index, setIndex] = useState(() => Math.floor(Math.random() * THINKING_WORDS.length));
+
+const ThinkingStatus = ({ animate, language }: { animate: boolean; language: Language }) => {
+  const words = tr(THINKING_WORDS, language);
+  const [index, setIndex] = useState(() => Math.floor(Math.random() * 10));
   useEffect(() => {
     if (!animate) return;
-    const timer = window.setInterval(
-      () => setIndex((current) => (current + 1) % THINKING_WORDS.length),
-      THINKING_WORD_MS,
-    );
+    const timer = window.setInterval(() => setIndex((current) => current + 1), THINKING_WORD_MS);
     return () => window.clearInterval(timer);
   }, [animate]);
   return (
     <div role="status" className="flex items-center gap-2.5">
       <ClaudeSpark className="size-6 shrink-0" thinking={animate} />
-      <span className="claude-shimmer text-[15px]">{THINKING_WORDS[index]}…</span>
+      <span className="claude-shimmer text-[15px]">{words[index % words.length]}…</span>
     </div>
   );
 };
@@ -159,16 +129,23 @@ const ClaudeApp = () => {
   const reduceMotion = useReducedMotion() ?? false;
   const [phase, setPhase] = useState<Phase>("idle");
   const [draft, setDraft] = useState("");
-  const [prompt, setPrompt] = useState("");
-  const [run, setRun] = useState<Run>({ kind: "free", intent: "matrix" });
-  const [answer, setAnswer] = useState("");
-  const [matrixLine, setMatrixLine] = useState("");
+  const [run, setRun] = useState<Run | null>(null);
+  // How much of the answer and of the current Matrix line is visible.
+  const [answerLength, setAnswerLength] = useState(0);
+  const [matrixLine, setMatrixLine] = useState(-1);
+  const [matrixLength, setMatrixLength] = useState(0);
   const [runId, setRunId] = useState(0);
   const [daytime] = useState(() => greetingFor(new Date().getHours()));
   const readReduceMotion = useEffectEvent(() => reduceMotion);
 
+  // The animation loop reads the texts of the current language through this ref.
+  const languageRef = useRef(language);
   useEffect(() => {
-    if (runId === 0) return;
+    languageRef.current = language;
+  }, [language]);
+
+  useEffect(() => {
+    if (runId === 0 || !run) return;
     const timers = new Set<number>();
     const wait = (milliseconds: number) =>
       new Promise<void>((resolve) => {
@@ -179,105 +156,113 @@ const ClaudeApp = () => {
         timers.add(timer);
       });
     const isInstant = readReduceMotion();
+    const target = () => {
+      const { text, limit } = answerFor(run, languageRef.current);
+      return Math.min(text.length, limit);
+    };
 
-    const stream = async (text: string, until = text.length) => {
+    const stream = async (typed: boolean) => {
       if (isInstant) {
-        setAnswer(text.slice(0, until));
+        setAnswerLength(target());
         return;
       }
-      for (let length = 0; length < until; ) {
-        length = Math.min(until, length + streamChunkSize());
-        setAnswer(text.slice(0, length));
-        await wait(STREAM_TICK_MS);
+      for (let length = 0; length < target(); ) {
+        length = Math.min(target(), length + (typed ? 1 : streamChunkSize()));
+        setAnswerLength(length);
+        await wait(typed ? REPLY_TICK_MS : STREAM_TICK_MS);
       }
     };
 
-    const eraseAnswer = async () => {
+    const erase = async () => {
       if (isInstant) {
-        setAnswer("");
+        setAnswerLength(0);
         return;
       }
-      for (let length = ANSWER_CUTOFF; length > 0; ) {
+      for (let length = target(); length > 0; ) {
         length = Math.max(0, length - ERASE_CHUNK);
-        setAnswer(ANSWER.slice(0, length));
+        setAnswerLength(length);
         await wait(ERASE_TICK_MS);
       }
     };
 
-    const typeMatrixLine = async (line: ScriptLine) => {
-      if (isInstant || line.reveal === "instant") {
-        setMatrixLine(line.text);
+    const typeMatrixLine = async (index: number) => {
+      setMatrixLine(index);
+      const line = () => tr(MATRIX_LINES, languageRef.current)[index] ?? "";
+      const isLast = index === tr(MATRIX_LINES, languageRef.current).length - 1;
+      if (isInstant || isLast) {
+        setMatrixLength(Infinity);
         return;
       }
-      for (let length = 1; length <= line.text.length; length += 1) {
-        await wait(keystrokeDelay(line.text[length - 1]));
-        setMatrixLine(line.text.slice(0, length));
+      for (let length = 1; length <= line().length; length += 1) {
+        await wait(keystrokeDelay(line()[length - 1]));
+        setMatrixLength(length);
       }
     };
 
-    const typeReply = async (reply: string) => {
-      setPhase("answering");
-      if (isInstant) {
-        setAnswer(reply);
-      } else {
-        for (let length = 1; length <= reply.length; length += 1) {
-          setAnswer(reply.slice(0, length));
-          await wait(REPLY_TICK_MS);
-        }
-      }
-      setPhase("replied");
-    };
-
-    const playConversation = async () => {
+    const play = async () => {
       if (run.kind === "suggestion") {
         await wait(SUGGESTION_THINKING_MS);
         setPhase("answering");
-        await stream(run.answer);
+        await stream(false);
         setPhase("replied");
         return;
       }
       await wait(THINKING_MS);
-      const reply = directReplyFor(run.intent);
-      if (reply !== "") {
-        await typeReply(reply);
+      const { typed } = answerFor(run, languageRef.current);
+      if (run.intent !== "matrix") {
+        setPhase("answering");
+        await stream(typed);
+        setPhase("replied");
         return;
       }
       setPhase("answering");
-      await stream(ANSWER, ANSWER_CUTOFF);
+      await stream(false);
       await wait(ANSWER_HOLD_MS);
       setPhase("erasing");
-      await eraseAnswer();
+      await erase();
       setPhase("rethinking");
       await wait(RETHINKING_MS);
       setPhase("matrix");
       await wait(THEME_SHIFT_MS);
-      for (const line of MATRIX_SCRIPT) {
-        await typeMatrixLine(line);
-        await wait(line.holdMs);
-        setMatrixLine("");
+      for (let index = 0; index < MATRIX_HOLD_MS.length; index += 1) {
+        await typeMatrixLine(index);
+        await wait(MATRIX_HOLD_MS[index]);
+        setMatrixLine(-1);
+        setMatrixLength(0);
         await wait(MATRIX_LINE_GAP_MS);
       }
       setPhase("rain");
     };
 
-    playConversation();
+    play();
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [run, runId]);
 
   const isBusy = BUSY_PHASES.includes(phase);
   const isMatrix = MATRIX_PHASES.includes(phase);
-  const hasConversation = prompt !== "";
+  const hasConversation = run !== null;
   const isThinking = phase === "thinking" || phase === "rethinking";
   const isStreaming = phase === "answering" || phase === "erasing";
   const showAnswer = isStreaming || phase === "replied";
   const canSend = !isBusy && draft.trim() !== "";
 
-  const start = (nextPrompt: string, nextRun: Run) => {
-    setPrompt(nextPrompt);
+  // What is on screen, always in the current language.
+  const prompt = !run
+    ? ""
+    : run.kind === "free"
+      ? run.prompt
+      : tr(claudeSuggestions.find((entry) => entry.id === run.id)?.question ?? GREETING_REPLY, language);
+  // A finished answer shows in full, even if the language changed to a longer one.
+  const answer = run ? answerFor(run, language).text.slice(0, phase === "replied" ? undefined : answerLength) : "";
+  const matrixText =
+    matrixLine >= 0 ? (tr(MATRIX_LINES, language)[matrixLine] ?? "").slice(0, matrixLength) : "";
+
+  const start = (nextRun: Run) => {
     setRun(nextRun);
     setDraft("");
-    setAnswer("");
-    setMatrixLine("");
+    setAnswerLength(0);
+    setMatrixLine(-1);
+    setMatrixLength(0);
     setPhase("thinking");
     setRunId((current) => current + 1);
   };
@@ -286,22 +271,20 @@ const ClaudeApp = () => {
     event.preventDefault();
     if (!canSend) return;
     const nextPrompt = draft.trim();
-    start(nextPrompt, { kind: "free", intent: classifyPrompt(nextPrompt) });
+    start({ kind: "free", intent: classifyPrompt(nextPrompt), prompt: nextPrompt });
   };
 
   const askSuggestion = (id: string) => {
     if (isBusy) return;
-    const suggestion = claudeSuggestions.find((entry) => entry.id === id);
-    if (!suggestion) return;
-    start(tr(suggestion.question, language), { kind: "suggestion", answer: tr(suggestion.answer, language) });
+    start({ kind: "suggestion", id });
   };
 
   const handleNewChat = () => {
-    setPrompt("");
+    setRun(null);
     setDraft("");
-    setRun({ kind: "free", intent: "matrix" });
-    setAnswer("");
-    setMatrixLine("");
+    setAnswerLength(0);
+    setMatrixLine(-1);
+    setMatrixLength(0);
     setPhase("idle");
     setRunId(0);
   };
@@ -363,7 +346,7 @@ const ClaudeApp = () => {
               {prompt}
             </p>
             <div aria-live="polite" className="min-h-7">
-              {isThinking && <ThinkingStatus animate={!reduceMotion} />}
+              {isThinking && <ThinkingStatus animate={!reduceMotion} language={language} />}
               {showAnswer && (
                 <div className="flex items-start gap-3">
                   {!isMatrix && <ClaudeSpark className="mt-1 size-5 shrink-0" thinking={isStreaming && !reduceMotion} />}
@@ -372,10 +355,10 @@ const ClaudeApp = () => {
                   </p>
                 </div>
               )}
-              {phase === "replied" && run.kind === "suggestion" && <div className="mt-5">{chips}</div>}
+              {phase === "replied" && run?.kind === "suggestion" && <div className="mt-5">{chips}</div>}
               {phase === "matrix" && (
                 <p className="[text-shadow:0_0_6px_rgba(61,255,122,0.55)]">
-                  <span>{matrixLine}</span>
+                  <span>{matrixText}</span>
                   <span
                     aria-hidden="true"
                     className="ml-px inline-block h-[1.1em] w-[0.6em] translate-y-[0.2em] animate-[matrix-cursor-blink_1.05s_steps(1)_infinite] bg-[#3dff7a] shadow-[0_0_8px_rgba(61,255,122,0.7)]"
@@ -427,7 +410,7 @@ const ClaudeApp = () => {
           </button>
         </div>
         <p className="py-2 text-center text-xs text-[#73726c] group-data-[theme=matrix]:text-[#3dff7a]/50">
-          Claude can make mistakes. Please double-check responses.
+          {tr(DISCLAIMER, language)}
         </p>
       </form>
 
@@ -441,8 +424,8 @@ const ClaudeApp = () => {
         >
           <MatrixRain isAnimated={!reduceMotion} />
           <span className="absolute right-4 bottom-3 left-4 text-right font-mono text-xs text-[#3dff7a]/50">
-            <span className="pointer-coarse:hidden">press enter to wake up again</span>
-            <span className="hidden pointer-coarse:inline">tap to wake up again</span>
+            <span className="pointer-coarse:hidden">{tr(WAKE_UP, language).key}</span>
+            <span className="hidden pointer-coarse:inline">{tr(WAKE_UP, language).tap}</span>
           </span>
         </button>
       )}
