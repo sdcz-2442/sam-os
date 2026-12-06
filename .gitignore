@@ -5,3 +5,4 @@ tsconfig.tsbuildinfo
 next-env.d.ts
 .env*.local
 .claude/
+content/backlog.json
