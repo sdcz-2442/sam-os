@@ -2310,7 +2310,7 @@ function VideoWindow({
         <iframe
           ref={iframeRef}
           src={`${YOUTUBE_ORIGIN}/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`}
-          title={`${VIDEO_ARTIST} — ${VIDEO_TITLE}`}
+          title={`${VIDEO_ARTIST}: ${VIDEO_TITLE}`}
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
@@ -5457,7 +5457,7 @@ const ImageWindow = ({
   const [isConfirmingClose, setIsConfirmingClose] = useState(false);
   const isEdited =
     JSON.stringify(withoutEmptyText(marks)) !== JSON.stringify(savedMarks);
-  const title = isEdited ? `${meme.label} — Edited` : meme.label;
+  const title = isEdited ? `${meme.label} (edited)` : meme.label;
 
   const handleRequestClose = () => {
     if (!isEdited) {

@@ -28,6 +28,9 @@ npm run dev          # http://localhost:3000
 | `npm run build` | Static export to `./out` |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript check |
+| `npm run todo` | List what is still to fill in under `content/` |
+| `npm run new:project "Name"` | Create a project file from the template |
+| `npm run check:style` | Writing rules: no em dashes, no ß in Swiss German (also runs before every build) |
 
 ## 🙏 Credits
 

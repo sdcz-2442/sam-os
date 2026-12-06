@@ -431,7 +431,7 @@ const VideoPlayer = ({
       <iframe
         ref={iframeRef}
         src={videoPlayerSrc(video)}
-        title={`${video.artist} — ${video.title}`}
+        title={`${video.artist}: ${video.title}`}
         allow="autoplay; encrypted-media; picture-in-picture"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"

@@ -324,7 +324,7 @@ export const PostImage = ({
       <img
         ref={fullImageRef}
         src={fullSrc(post.id)}
-        alt={`${post.caption} — ${post.location}`}
+        alt={`${post.caption}, ${post.location}`}
         width={post.width}
         height={post.height}
         decoding="async"
