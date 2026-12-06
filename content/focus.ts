@@ -1,4 +1,5 @@
 import type { Localized } from "./types";
+import { fromCv } from "./cv";
 import { profile } from "./profile";
 
 // The same site with two emphases: /dev for developer roles, /tpo for
@@ -23,57 +24,27 @@ export interface FocusProfile {
 export const focusProfiles: Record<Focus, FocusProfile> = {
   balanced: {
     headline: profile.headline,
-    role: {
-      de: "Full Stack Entwicklerin",
-      en: "Full stack developer",
-      es: "Desarrolladora full stack",
-      ca: "Desenvolupadora full stack",
-      it: "Sviluppatrice full stack",
-    },
+    role: fromCv((cv) => cv.headline),
     productFirst: false,
     projectOrder: [],
-    metaTitle: `${profile.fullName} · Full stack developer`,
-    metaDescription: "Full stack developer in Zurich with an eye for product. Portfolio built as a small operating system.",
+    metaTitle: `${profile.fullName} · Full-stack software engineer`,
+    metaDescription: "Full-stack software engineer in Zürich with an eye for product. Portfolio built as a small operating system.",
   },
   dev: {
-    headline: {
-      de: "Full Stack Entwicklerin in Zürich",
-      en: "Full stack developer in Zurich",
-      es: "Desarrolladora full stack en Zúrich",
-      ca: "Desenvolupadora full stack a Zuric",
-      it: "Sviluppatrice full stack a Zurigo",
-    },
-    role: {
-      de: "Full Stack Entwicklerin",
-      en: "Full stack developer",
-      es: "Desarrolladora full stack",
-      ca: "Desenvolupadora full stack",
-      it: "Sviluppatrice full stack",
-    },
+    headline: fromCv((cv) => cv.headline),
+    role: fromCv((cv) => cv.headline),
     productFirst: false,
     projectOrder: [],
-    metaTitle: `${profile.fullName} · Full stack developer`,
-    metaDescription: "Full stack developer in Zurich: web applications from the database to the interface.",
+    metaTitle: `${profile.fullName} · Full-stack software engineer`,
+    metaDescription: "Full-stack software engineer in Zürich: C#/.NET, TypeScript, APIs and data pipelines.",
   },
   tpo: {
-    headline: {
-      de: "Technical Product Owner mit Full Stack Hintergrund",
-      en: "Technical Product Owner with a full stack background",
-      es: "Technical Product Owner con experiencia full stack",
-      ca: "Technical Product Owner amb experiència full stack",
-      it: "Technical Product Owner con esperienza full stack",
-    },
-    role: {
-      de: "Technical Product Owner",
-      en: "Technical Product Owner",
-      es: "Technical Product Owner",
-      ca: "Technical Product Owner",
-      it: "Technical Product Owner",
-    },
+    headline: fromCv((cv) => cv.tpo.headline),
+    role: fromCv((cv) => cv.tpo.headline),
     productFirst: true,
     projectOrder: [],
     metaTitle: `${profile.fullName} · Technical Product Owner`,
-    metaDescription: "Technical Product Owner in Zurich with a full stack developer background.",
+    metaDescription: "Technical Product Owner in Zürich with five years as a full-stack software engineer.",
   },
 };
 

@@ -26,8 +26,9 @@ export interface AboutNote {
 }
 
 export interface Experience {
-  company: string;
-  period: string;
+  id: string;
+  company: Localized;
+  period: Localized;
   role: Localized;
   description: Localized;
   achievements: Localized<string[]>;
@@ -37,8 +38,9 @@ export interface Experience {
 }
 
 export interface Education {
+  id: string;
   school: string;
-  period: string;
+  period: Localized;
   degree: Localized;
   description?: Localized;
   link?: string;

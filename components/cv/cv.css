@@ -1,4 +1,5 @@
-/* The CV page: an A4 sheet on screen, one clean page in print. */
+/* Sam's CV: her template (green palette, Calibri metrics via Carlito), as an
+   A4 sheet on screen and two clean A4 pages in print. */
 html:has(.cv-root),
 html:has(.cv-root) body {
   overflow: auto;
@@ -14,133 +15,165 @@ html:has(.cv-root) body {
 }
 
 .cv-sheet {
-  display: grid;
-  grid-template-columns: 62mm 1fr;
+  --cv-text: #274e13;
+  --cv-headline: #38761d;
+  --cv-secondary: #3d612a;
+  --cv-band: #d9ead3;
+  box-sizing: border-box;
   width: 210mm;
   min-height: 297mm;
+  padding: 9mm 17mm 12mm 12.5mm;
   background: #fff;
-  color: #1d1d1f;
-  font-size: 9.6pt;
-  line-height: 1.45;
+  color: var(--cv-text);
+  font-family: var(--font-carlito), Calibri, Carlito, "Segoe UI", sans-serif;
+  font-size: 10pt;
+  line-height: 1.22;
   box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
   transform-origin: top center;
 }
 
-.cv-side {
-  padding: 14mm 7mm 12mm 9mm;
-  background: #eef4f8;
+.cv-band {
+  position: relative;
+  min-height: 42mm;
+  margin: 4mm 0 5mm -4.7mm;
+  padding: 6.5mm 46mm 4.5mm 9.8mm;
+  border-radius: 6mm;
+  background: var(--cv-band);
 }
 
-.cv-main {
-  padding: 14mm 12mm 12mm 10mm;
-}
-
-.cv-photo {
-  display: block;
-  width: 36mm;
-  height: 36mm;
-  margin: 0 auto 8mm;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.cv-sheet h1 {
+.cv-band h1 {
   margin: 0;
-  font-size: 22pt;
+  font-size: 28pt;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
-.cv-header p {
-  margin: 2mm 0 6mm;
+.cv-headline {
+  margin: 2mm 0 2.5mm;
   font-size: 11pt;
-  color: #2f6f9f;
-}
-
-.cv-sheet h2 {
-  margin: 0 0 2.5mm;
-  padding-bottom: 1mm;
-  border-bottom: 0.4mm solid #2f6f9f;
-  font-size: 9pt;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #2f6f9f;
+  color: var(--cv-headline);
 }
 
-.cv-sheet section {
-  margin-bottom: 6mm;
-  break-inside: avoid;
-}
-
-.cv-sheet h3 {
+.cv-contact {
   margin: 0;
   font-size: 10pt;
-  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cv-secondary);
 }
 
-.cv-sheet p {
-  margin: 0 0 2mm;
-}
-
-.cv-sheet ul {
-  margin: 1mm 0 0;
-  padding-left: 4mm;
-}
-
-.cv-sheet a {
+.cv-contact a {
   color: inherit;
   text-decoration: none;
 }
 
-.cv-contact,
-.cv-tags {
-  padding: 0 !important;
-  list-style: none;
-}
-
-.cv-contact li {
-  margin-bottom: 1.2mm;
-  overflow-wrap: anywhere;
-}
-
-.cv-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5mm;
-}
-
-.cv-tags li {
-  padding: 0.6mm 2mm;
-  border-radius: 2mm;
+.cv-photo {
+  position: absolute;
+  top: -4mm;
+  right: 4mm;
+  width: 41mm;
+  height: 42mm;
+  border: 0.9mm solid var(--cv-text);
+  border-radius: 50%;
+  object-fit: cover;
   background: #fff;
-  font-size: 8.5pt;
 }
 
-.cv-entry {
-  margin-bottom: 3.5mm;
+.cv-section {
+  margin-top: 3mm;
+}
+
+.cv-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 1.2mm -4.7mm;
+  font-size: 12pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  break-after: avoid;
+}
+
+.cv-icon {
+  display: grid;
+  flex: none;
+  width: 9mm;
+  height: 9mm;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cv-band);
+}
+
+.cv-icon svg {
+  width: 6mm;
+  height: 6mm;
+  fill: none;
+  stroke: var(--cv-text);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cv-sheet ul {
+  margin: 0;
+  padding-left: 5mm;
+}
+
+.cv-sheet li {
+  margin: 0 0 0.3mm;
+  text-align: justify;
+}
+
+.cv-job {
+  margin-bottom: 1.8mm;
   break-inside: avoid;
 }
 
-.cv-entry-head {
+.cv-job-row {
   display: flex;
   justify-content: space-between;
   gap: 4mm;
 }
 
-.cv-entry-head span {
-  flex: none;
-  color: #6e6e73;
+.cv-job-sub {
+  margin-bottom: 0.5mm;
 }
 
-.cv-skills {
-  margin-top: 2mm !important;
+.cv-school {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1mm;
+  break-inside: avoid;
+}
+
+.cv-quote {
+  margin: 0;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+
+.cv-quote p {
+  margin: 0 0 1mm;
+  font-style: italic;
+  text-align: justify;
+}
+
+.cv-quote footer {
+  font-weight: 700;
 }
 
 @page {
   size: A4;
-  margin: 0;
+  margin: 9mm 0 9mm;
+}
+
+@page :first {
+  margin-top: 0;
 }
 
 @media print {
@@ -150,11 +183,14 @@ html:has(.cv-root) body {
   }
 
   .cv-root {
+    display: block;
     padding: 0;
   }
 
   .cv-sheet {
+    min-height: 0;
     box-shadow: none;
     transform: none !important;
+    margin: 0 !important;
   }
 }

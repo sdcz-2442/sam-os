@@ -167,3 +167,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter, I want to read Sam's reference letters on the site, in my language if possible.
 - Acceptance: EF reference letter (birth date removed), the EF Engineering Lead's recommendation and the NTT Data recommendation as separate PDFs in References, each with unofficial translations in DE, ES, CA and IT.
+
+## f-038 · Sam's real CV, in her template
+- Status: done
+- Story: As a recruiter, I want Sam's actual CV, developer or TPO, in my language and in the design she sends.
+- Acceptance: CV content from her CV master in five languages, with the TPO changes; the PDF follows her template (green band, round photo, section icons) on at most two A4 pages; Notes and About This Mac read the same data; birth date, address and phone stay off the public site.

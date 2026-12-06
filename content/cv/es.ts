@@ -1,0 +1,132 @@
+import type { CvData } from "./types";
+
+export const cvEs: CvData = {
+  location: "Zúrich, Suiza",
+  permit: "Permiso B (UE)",
+  headline: "Ingeniera de software full-stack",
+  sections: {
+    about: "Sobre mí",
+    highlights: "Logros destacados",
+    skills: "Competencias principales",
+    experience: "Experiencia profesional",
+    softSkills: "Habilidades personales",
+    languages: "Idiomas",
+    certifications: "Certificaciones",
+    education: "Formación",
+    quote: "Referencia",
+  },
+  about: [
+    "Ingeniera de software .NET con **más de 5 años de experiencia diseñando, implementando y manteniendo sistemas backend y full-stack** con **C# y el ecosistema .NET.**",
+    "Sólida experiencia en **modernización de sistemas heredados (de VB.NET a C#), diseño de API, pipelines ETL** y **arquitecturas orientadas a eventos.**",
+    "Capacidad demostrada para convertir **requisitos de negocio y operativos complejos en soluciones .NET escalables y mantenibles.**",
+    "Me desenvuelvo muy bien en **equipos multiculturales** con responsabilidad compartida y diálogo abierto.",
+    "Experiencia en **desarrollo seguro de sistemas**, procesos intensivos en datos e integraciones entre sistemas en entornos cloud.",
+    "**Idiomas:** inglés, español y catalán (fluidos), italiano (B2), alemán (B2, continuando hacia C1)",
+  ],
+  highlights: [
+    "Diseñé y entregué una **plataforma de propuestas de inversión en C#/.NET** que mejoró la coherencia de los datos, la trazabilidad y la toma de decisiones entre equipos.",
+    "**Reforcé la ciberseguridad de la plataforma** colaborando en **herramientas anti-phishing y motores de riesgo** que redujeron la exposición y mejoraron la fiabilidad del sistema.",
+    "**Entregué interfaces de servicio escalables y mantenibles**, convirtiendo requisitos operativos complejos en API REST utilizadas por varios equipos.",
+  ],
+  skills: [
+    { label: "Backend y arquitectura", items: "C#, .NET Framework, VB.NET, desarrollo backend, API REST, GraphQL, microservicios, arquitecturas orientadas a eventos, diseño de API e integraciones" },
+    { label: "Datos e integración", items: "SQL, MongoDB, pipelines ETL, procesamiento de datos, integración de datos, JSON, XML" },
+    { label: "Cloud e infraestructura", items: "AWS (Lambda, SQS, SNS), pipelines CI/CD, integración cloud" },
+    { label: "Frontend y scripting", items: "React, TypeScript, JavaScript, Node.js, Claude Code, Copilot" },
+    { label: "Plataformas y herramientas", items: "Salesforce (Apex, Flows, automatización, administración), Git, Azure DevOps, Jira, Confluence" },
+    { label: "Prácticas de ingeniería", items: "modernización de sistemas heredados, desarrollo seguro, depuración y optimización del rendimiento, refactorización y mantenibilidad del código, metodologías ágiles" },
+  ],
+  jobs: [
+    {
+      id: "development",
+      title: "Desarrollo profesional",
+      period: "noviembre 2025 – actualidad",
+      org: "Formación por iniciativa propia durante la búsqueda de empleo",
+      place: "Zúrich, Suiza",
+      bullets: [
+        "Cursos de alemán, de forma continuada desde principios de 2026, desde nivel inicial hasta B2, ahora continuando hacia C1.",
+        "Cursos de IA completados, incluido el uso práctico de asistentes de programación con IA en el desarrollo de software.",
+      ],
+    },
+    {
+      id: "ef",
+      title: "Ingeniera de software",
+      period: "febrero 2024 – octubre 2025",
+      org: "EF Educational Tours",
+      place: "Zúrich, Suiza",
+      bullets: [
+        "Mantuve **sistemas VB.NET**, aplicando refactorizaciones específicas para mejorar su mantenibilidad a largo plazo.",
+        "**Diseñé y mantuve procesos ETL en C#**, coordinando **flujos de datos** entre sistemas.",
+        "**Diseñé y entregué una API REST en TypeScript**, adaptando las soluciones a los **procesos de negocio**.",
+        "Contribuí al **diseño del sistema backend**, definiendo modelos de datos y patrones de integración.",
+        "**Desarrollé componentes backend orientados a eventos** con GraphQL, MongoDB y AWS.",
+        "**Di soporte al desarrollo y la administración de Salesforce**, garantizando una **experiencia de usuario fiable**.",
+      ],
+    },
+    {
+      id: "ntt-data",
+      title: "Desarrolladora de software full-stack",
+      period: "junio 2021 – diciembre 2023",
+      org: "NTT Data",
+      place: "Barcelona, España",
+      bullets: [
+        "Realicé **desarrollos full-stack** para un banco italiano especializado en fondos de inversión e inmobiliarios.",
+        "**Construí una plataforma integral de propuestas de inversión** en C# y JavaScript, conectando **objetivos de negocio y ejecución técnica**.",
+        "**Mantuve y modernicé plataformas web** mediante **refactorizaciones y migraciones.**",
+        "Participé en proyectos de **ciberseguridad**, como **herramientas anti-phishing** y **motores de riesgo** para procesos de firma.",
+      ],
+    },
+    {
+      id: "snowfactory",
+      title: "Desarrolladora de software",
+      period: "diciembre 2020 – abril 2021",
+      org: "Snowfactory",
+      place: "Barcelona, España",
+      bullets: [
+        "Desarrollé **herramientas de automatización de procesos de negocio (BPA)** para un distribuidor líder de material deportivo, mejorando la eficiencia entre departamentos.",
+        "Creé **flujos de automatización financiera** que redujeron el trabajo manual y mejoraron la precisión de procesos recurrentes.",
+        "Implementé **soluciones robustas de gestión de stock y datos** para un **control de inventario** fiable por los equipos de logística.",
+        "Diseñé y desarrollé pipelines ETL para **agilizar la integración de datos** y facilitar informes de calidad.",
+        "Creé una **aplicación web para consultar stock y hacer pedidos en tiempo real**, mejorando la experiencia de equipos internos y socios.",
+      ],
+    },
+  ],
+  softSkills: [
+    { title: "Comunicación clara y empática", text: "Alinea a perfiles técnicos y no técnicos con claridad y escucha activa." },
+    { title: "Trabajo en equipo", text: "Valora el éxito compartido, el intercambio de conocimiento y la resolución conjunta de problemas." },
+    { title: "Mediación y resolución de conflictos", text: "Afronta los retos con serenidad y un diálogo orientado a soluciones." },
+    { title: "Adaptabilidad y mentalidad de crecimiento", text: "Acoge las nuevas tecnologías y los cambios con curiosidad." },
+    { title: "Responsabilidad y fiabilidad", text: "Se responsabiliza de los resultados mientras apoya al equipo." },
+  ],
+  languages: ["Inglés, español, catalán: C2", "Alemán: B2 (continuando hacia C1)", "Italiano: B2"],
+  certifications: [
+    "Flutter Development Bootcamp with Dart | Udemy",
+    "Curso de Python | Codecademy",
+    "Resolución de conflictos y mediación | INS Maria Rúbies",
+  ],
+  education: [
+    { degree: "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma", school: "Professional School Salesians de Sarrià, España", detail: "Finalizado: 2020" },
+    { degree: "Grado en Lengua y Literatura Españolas", school: "Universidad de Lleida, España", detail: "Finalizado: 2017" },
+  ],
+  quote: {
+    text: "Samantha demostró una enorme flexibilidad al trabajar con un stack tecnológico completamente nuevo. Ya fuera completando tickets, aportando ideas o asumiendo nuevos retos, Samantha siempre actuó como parte del equipo y fue un placer trabajar con ella.",
+    author: "Brian Brennan, Staff Software Engineer @ EF Education First",
+  },
+  tpo: {
+    headline: "Technical Product Owner | Ingeniera de software",
+    about: [
+      "Ingeniera de software con más de 5 años de experiencia en sistemas backend y full-stack (C#/.NET, TypeScript), en transición hacia un rol de Technical Product Owner en el que la dirección de producto y la profundidad técnica van de la mano.",
+      "Sólida experiencia en **modernización de sistemas heredados (de VB.NET a C#), diseño de API, pipelines ETL** y **arquitecturas orientadas a eventos.**",
+      "Capacidad demostrada para convertir **requisitos de negocio y operativos complejos en prioridades claras y soluciones escalables y mantenibles, junto con los equipos de producto, negocio e ingeniería.**",
+      "Me desenvuelvo muy bien en **equipos multiculturales** con responsabilidad compartida y diálogo abierto.",
+      "Experiencia en **desarrollo seguro de sistemas**, procesos intensivos en datos e integraciones entre sistemas en entornos cloud.",
+      "**Idiomas:** inglés, español y catalán (fluidos), italiano (B2), alemán (B2, continuando hacia C1)",
+    ],
+    skills: [
+      { label: "Prácticas de ingeniería", items: "modernización de sistemas heredados, desarrollo seguro, depuración y optimización del rendimiento, refactorización y mantenibilidad del código, análisis de requisitos, metodologías ágiles" },
+    ],
+    bullets: [
+      { job: "ntt-data", index: 1, text: "**Recogí los requisitos de los stakeholders del banco y construí una plataforma integral de propuestas de inversión** en C# y JavaScript, conectando **objetivos de negocio y ejecución técnica**." },
+    ],
+  },
+};
