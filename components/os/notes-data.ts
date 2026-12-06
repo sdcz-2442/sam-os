@@ -10,7 +10,8 @@ import {
   whyProduct,
   focusProfiles,
   orderForFocus,
-  skillsForFocus,
+  cvFor,
+  stripBold,
   type AboutNote,
   type Focus,
   type SkillGroup,
@@ -69,11 +70,9 @@ const contactLinks = (language: Language): NoteLink[] => [
   ...(profile.socials.github ? [{ label: "GitHub", url: profile.socials.github }] : []),
 ];
 
-export const experienceNoteId = (experience: { company: string; period: string }) =>
-  `experience-${slugify(`${experience.company}-${experience.period}`)}`;
+export const experienceNoteId = (experience: { id: string }) => `experience-${slugify(experience.id)}`;
 
-export const educationNoteId = (entry: { school: string; period: string }) =>
-  `education-${slugify(`${entry.school}-${entry.period}`)}`;
+export const educationNoteId = (entry: { id: string }) => `education-${slugify(entry.id)}`;
 
 // Content still marked TODO stays off the site until it is written.
 const isUnwritten = (text: string) => text.trim() === "" || text.trim().startsWith("TODO");
@@ -84,10 +83,12 @@ export const buildNoteFolders = (language: Language, focus: Focus = "balanced"):
   const titles = FOLDER_TITLES[language];
   const whyTitle = tr(whyProduct.title, language);
   // The professional note follows the focus: its role and the order of the skills.
+  const cv = cvFor(language, focus);
   const professionalNote = {
     ...aboutNote("professional", titles.professional, professional, language, contactLinks(language)),
     meta: tr(focusProfiles[focus].role, language),
-    bullets: skillBullets(skillsForFocus(tr(professional.skills, language), focus)),
+    paragraphs: cv.about.map(stripBold),
+    bullets: cv.skills.map((group) => `${group.label}: ${group.items}`),
   };
 
   const folders: NoteFolder[] = [
@@ -105,12 +106,12 @@ export const buildNoteFolders = (language: Language, focus: Focus = "balanced"):
       title: titles.experience,
       notes: experiences.map((experience) => ({
         id: experienceNoteId(experience),
-        title: experience.company,
-        meta: experience.period,
+        title: tr(experience.company, language),
+        meta: tr(experience.period, language),
         paragraphs: [tr(experience.role, language), tr(experience.description, language)],
         bullets: tr(experience.achievements, language),
         links: [
-          ...(experience.companyLink ? [{ label: experience.company, url: experience.companyLink }] : []),
+          ...(experience.companyLink ? [{ label: tr(experience.company, language), url: experience.companyLink }] : []),
           ...(experience.projects ?? [])
             .map((slug) => projects.find((project) => project.slug === slug))
             .filter((project) => project !== undefined)
@@ -124,7 +125,7 @@ export const buildNoteFolders = (language: Language, focus: Focus = "balanced"):
       notes: education.map((entry) => ({
         id: educationNoteId(entry),
         title: entry.school,
-        meta: entry.period,
+        meta: tr(entry.period, language),
         paragraphs: [
           tr(entry.degree, language),
           ...(entry.description ? [tr(entry.description, language)] : []),

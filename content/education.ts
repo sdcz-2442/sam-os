@@ -1,10 +1,13 @@
+import { fromCv } from "./cv";
 import type { Education } from "./types";
 
-// Newest first. TODO(sam): degrees, bootcamps, courses.
-export const education: Education[] = [
-  {
-    school: "TODO School",
-    period: "TODO",
-    degree: { de: "TODO", en: "TODO", es: "TODO", ca: "TODO", it: "TODO" },
-  },
-];
+// Education for Notes, taken from the CV (content/cv), newest first.
+export const education: Education[] = fromCv((cv) => cv.education).en.map((entry, index) => {
+  const pick = <T>(read: (item: (typeof entry)) => T) => fromCv((cv) => read(cv.education[index]));
+  return {
+    id: `education-${index}`,
+    school: entry.school,
+    period: pick((item) => item.detail),
+    degree: pick((item) => item.degree),
+  };
+});

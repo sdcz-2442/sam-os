@@ -1,64 +1,13 @@
+import { fromCv, stripBold } from "./cv";
 import type { AboutNote } from "./types";
 
-// TODO(sam): review every language; these are drafts.
+// TODO(sam): review the personal and "why product" notes; they are drafts.
 
+// The professional note reads the CV (content/cv): its About me and core skills.
 export const professional: AboutNote = {
-  title: {
-    de: "Full Stack Entwicklerin",
-    en: "Full stack developer",
-    es: "Desarrolladora full stack",
-    ca: "Desenvolupadora full stack",
-    it: "Sviluppatrice full stack",
-  },
-  paragraphs: {
-    de: [
-      "Ich baue Webanwendungen von der Datenbank bis zur Oberfläche und achte darauf, dass sie für die Menschen funktionieren, die sie benutzen.",
-      "Am liebsten arbeite ich nah am Team und an den Nutzerinnen und Nutzern: Anforderungen klären, Prioritäten setzen und dann sauber umsetzen.",
-    ],
-    en: [
-      "I build web applications from the database to the interface, and I care that they work for the people who use them.",
-      "I like working close to the team and to users: clarify what is needed, set priorities, then build it properly.",
-    ],
-    es: [
-      "Construyo aplicaciones web desde la base de datos hasta la interfaz, y me importa que funcionen para quien las usa.",
-      "Me gusta trabajar cerca del equipo y de los usuarios: aclarar qué hace falta, priorizar y luego construirlo bien.",
-    ],
-    ca: [
-      "Construeixo aplicacions web des de la base de dades fins a la interfície, i m'importa que funcionin per a qui les fa servir.",
-      "M'agrada treballar a prop de l'equip i dels usuaris: aclarir què cal, prioritzar i després construir-ho bé.",
-    ],
-    it: [
-      "Costruisco applicazioni web dal database all'interfaccia, e mi importa che funzionino per chi le usa.",
-      "Mi piace lavorare vicino al team e agli utenti: chiarire cosa serve, stabilire le priorità e poi costruirlo bene.",
-    ],
-  },
-  skills: {
-    de: [
-      { title: "Frontend", description: "TODO" },
-      { title: "Backend", description: "TODO" },
-      { title: "Produkt", description: "User Stories, Priorisierung, Abstimmung mit Stakeholdern" },
-    ],
-    en: [
-      { title: "Frontend", description: "TODO" },
-      { title: "Backend", description: "TODO" },
-      { title: "Product", description: "User stories, prioritisation, working with stakeholders" },
-    ],
-    es: [
-      { title: "Frontend", description: "TODO" },
-      { title: "Backend", description: "TODO" },
-      { title: "Producto", description: "Historias de usuario, priorización, trabajo con stakeholders" },
-    ],
-    ca: [
-      { title: "Frontend", description: "TODO" },
-      { title: "Backend", description: "TODO" },
-      { title: "Producte", description: "Històries d'usuari, priorització, treball amb stakeholders" },
-    ],
-    it: [
-      { title: "Frontend", description: "TODO" },
-      { title: "Backend", description: "TODO" },
-      { title: "Prodotto", description: "User story, priorità, lavoro con gli stakeholder" },
-    ],
-  },
+  title: fromCv((cv) => cv.headline),
+  paragraphs: fromCv((cv) => cv.about.map(stripBold)),
+  skills: fromCv((cv) => cv.skills.map((group) => ({ title: group.label, description: group.items }))),
 };
 
 export const personal: AboutNote = {

@@ -1,15 +1,15 @@
 import type { Localized } from "./types";
 
-// Shown in About This Mac. TODO(sam): her real stack.
-export const technologies: string[] = ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "SQL", "Git"];
+// Shown in About This Mac. The full list is in the CV (content/cv).
+export const technologies: string[] = ["C#", ".NET", "TypeScript", "JavaScript", "React", "Node.js", "SQL", "MongoDB", "GraphQL", "AWS", "Salesforce"];
 
 export const spokenLanguages: Localized = {
-  de: "Spanisch, Katalanisch, Englisch, Deutsch, Italienisch",
-  en: "Spanish, Catalan, English, German, Italian",
-  es: "Español, catalán, inglés, alemán, italiano",
-  ca: "Castellà, català, anglès, alemany, italià",
-  it: "Spagnolo, catalano, inglese, tedesco, italiano",
+  de: "Englisch, Spanisch, Katalanisch (C2), Deutsch (B2), Italienisch (B2)",
+  en: "English, Spanish, Catalan (C2), German (B2), Italian (B2)",
+  es: "Inglés, español, catalán (C2), alemán (B2), italiano (B2)",
+  ca: "Anglès, castellà, català (C2), alemany (B2), italià (B2)",
+  it: "Inglese, spagnolo, catalano (C2), tedesco (B2), italiano (B2)",
 };
 
-// Year she started coding, for "years of experience". TODO(sam): confirm.
+// First developer job (Snowfactory, December 2020), for "years of experience".
 export const codingSince = 2020;

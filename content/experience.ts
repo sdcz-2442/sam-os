@@ -1,18 +1,15 @@
+import { fromCv, stripBold } from "./cv";
 import type { Experience } from "./types";
 
-// Newest first. TODO(sam): real jobs.
-export const experiences: Experience[] = [
-  {
-    company: "TODO Company",
-    period: "2024 to today",
-    role: {
-      de: "Full Stack Entwicklerin",
-      en: "Full stack developer",
-      es: "Desarrolladora full stack",
-      ca: "Desenvolupadora full stack",
-      it: "Sviluppatrice full stack",
-    },
-    description: { de: "TODO", en: "TODO", es: "TODO", ca: "TODO", it: "TODO" },
-    achievements: { de: [], en: [], es: [], ca: [], it: [] },
-  },
-];
+// Work experience for Notes, taken from the CV (content/cv), newest first.
+export const experiences: Experience[] = fromCv((cv) => cv.jobs).en.map((job, index) => {
+  const pick = <T>(read: (entry: (typeof job)) => T) => fromCv((cv) => read(cv.jobs[index]));
+  return {
+    id: job.id,
+    company: pick((entry) => entry.org),
+    period: pick((entry) => entry.period),
+    role: pick((entry) => entry.title),
+    description: pick((entry) => `${entry.org}, ${entry.place}`),
+    achievements: pick((entry) => entry.bullets.map(stripBold)),
+  };
+});
