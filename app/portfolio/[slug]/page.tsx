@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Desktop from "@/components/os/desktop";
+import RouteContent from "@/components/seo/route-content";
 import { profile, projects } from "@/content";
 
 // One static page per project; it opens the project window on the desktop.
@@ -22,5 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!projects.some((project) => project.slug === slug)) notFound();
-  return <Desktop open={{ kind: "project", slug }} />;
+  return (
+    <>
+      <Desktop open={{ kind: "project", slug }} />
+      <RouteContent />
+    </>
+  );
 }

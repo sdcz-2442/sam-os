@@ -107,8 +107,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: `/about`, `/experience`, `/portfolio/<slug>`, `/contact` open their window; the address bar follows the window in front.
 
 ## f-023 · SEO
-- Status: todo
-- Acceptance: crawlable text per route, metadata, hreflang, sitemap, Open Graph image.
+- Status: done
+- Acceptance: crawlable text per route, metadata, sitemap, robots.txt, Open Graph image. (No hreflang: every page serves all languages on the same address.)
 
 ## f-024 · Privacy friendly analytics
 - Status: todo

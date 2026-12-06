@@ -19,9 +19,20 @@ export const viewport: Viewport = {
   interactiveWidget: "overlays-content",
 };
 
+const description = `${tr(profile.headline, "en")}. Portfolio built as a small operating system.`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
   title: `${profile.name}OS · ${profile.fullName}`,
-  description: tr(profile.headline, DEFAULT_LANGUAGE),
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `${profile.fullName} · SamOS`,
+    description,
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: profile.fullName }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
