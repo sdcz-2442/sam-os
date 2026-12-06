@@ -1,4 +1,5 @@
 export * from "./types";
+export { cvData, cvFor, fromCv, stripBold, type CvData, type CvJob } from "./cv";
 export { profile } from "./profile";
 export { professional, personal, whyProduct } from "./about";
 export { experiences } from "./experience";

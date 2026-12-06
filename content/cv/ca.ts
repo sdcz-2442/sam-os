@@ -1,0 +1,132 @@
+import type { CvData } from "./types";
+
+export const cvCa: CvData = {
+  location: "Zúric, Suïssa",
+  permit: "Permís B (UE)",
+  headline: "Enginyera de programari full-stack",
+  sections: {
+    about: "Sobre mi",
+    highlights: "Fites destacades",
+    skills: "Competències principals",
+    experience: "Experiència professional",
+    softSkills: "Habilitats personals",
+    languages: "Idiomes",
+    certifications: "Certificacions",
+    education: "Formació",
+    quote: "Referència",
+  },
+  about: [
+    "Enginyera de programari .NET amb **més de 5 anys d'experiència dissenyant, implementant i mantenint sistemes backend i full-stack** amb **C# i l'ecosistema .NET.**",
+    "Sòlida experiència en **modernització de sistemes heretats (de VB.NET a C#), disseny d'API, pipelines ETL** i **arquitectures orientades a esdeveniments.**",
+    "Capacitat demostrada per convertir **requisits de negoci i operatius complexos en solucions .NET escalables i mantenibles.**",
+    "Em desenvolupo molt bé en **equips multiculturals** amb responsabilitat compartida i diàleg obert.",
+    "Experiència en **desenvolupament segur de sistemes**, processos intensius en dades i integracions entre sistemes en entorns cloud.",
+    "**Idiomes:** anglès, castellà i català (fluids), italià (B2), alemany (B2, continuant cap al C1)",
+  ],
+  highlights: [
+    "Vaig dissenyar i lliurar una **plataforma de propostes d'inversió en C#/.NET** que va millorar la coherència de les dades, la traçabilitat i la presa de decisions entre equips.",
+    "**Vaig reforçar la ciberseguretat de la plataforma** col·laborant en **eines anti-phishing i motors de risc** que van reduir l'exposició i millorar la fiabilitat del sistema.",
+    "**Vaig lliurar interfícies de servei escalables i mantenibles**, convertint requisits operatius complexos en API REST utilitzades per diversos equips.",
+  ],
+  skills: [
+    { label: "Backend i arquitectura", items: "C#, .NET Framework, VB.NET, desenvolupament backend, API REST, GraphQL, microserveis, arquitectures orientades a esdeveniments, disseny d'API i integracions" },
+    { label: "Dades i integració", items: "SQL, MongoDB, pipelines ETL, processament de dades, integració de dades, JSON, XML" },
+    { label: "Cloud i infraestructura", items: "AWS (Lambda, SQS, SNS), pipelines CI/CD, integració cloud" },
+    { label: "Frontend i scripting", items: "React, TypeScript, JavaScript, Node.js, Claude Code, Copilot" },
+    { label: "Plataformes i eines", items: "Salesforce (Apex, Flows, automatització, administració), Git, Azure DevOps, Jira, Confluence" },
+    { label: "Pràctiques d'enginyeria", items: "modernització de sistemes heretats, desenvolupament segur, depuració i optimització del rendiment, refactorització i mantenibilitat del codi, metodologies àgils" },
+  ],
+  jobs: [
+    {
+      id: "development",
+      title: "Desenvolupament professional",
+      period: "novembre 2025 – actualitat",
+      org: "Formació per iniciativa pròpia durant la cerca de feina",
+      place: "Zúric, Suïssa",
+      bullets: [
+        "Cursos d'alemany, de manera continuada des de principis del 2026, des del nivell inicial fins al B2, ara continuant cap al C1.",
+        "Cursos d'IA completats, inclòs l'ús pràctic d'assistents de programació amb IA en el desenvolupament de programari.",
+      ],
+    },
+    {
+      id: "ef",
+      title: "Enginyera de programari",
+      period: "febrer 2024 – octubre 2025",
+      org: "EF Educational Tours",
+      place: "Zúric, Suïssa",
+      bullets: [
+        "Vaig mantenir **sistemes VB.NET**, aplicant refactoritzacions específiques per millorar-ne la mantenibilitat a llarg termini.",
+        "**Vaig dissenyar i mantenir processos ETL en C#**, coordinant **fluxos de dades** entre sistemes.",
+        "**Vaig dissenyar i lliurar una API REST en TypeScript**, adaptant les solucions als **processos de negoci**.",
+        "Vaig contribuir al **disseny del sistema backend**, definint models de dades i patrons d'integració.",
+        "**Vaig desenvolupar components backend orientats a esdeveniments** amb GraphQL, MongoDB i AWS.",
+        "**Vaig donar suport al desenvolupament i l'administració de Salesforce**, garantint una **experiència d'usuari fiable**.",
+      ],
+    },
+    {
+      id: "ntt-data",
+      title: "Desenvolupadora de programari full-stack",
+      period: "juny 2021 – desembre 2023",
+      org: "NTT Data",
+      place: "Barcelona, Espanya",
+      bullets: [
+        "Vaig fer **desenvolupaments full-stack** per a un banc italià especialitzat en fons d'inversió i immobiliaris.",
+        "**Vaig construir una plataforma integral de propostes d'inversió** en C# i JavaScript, connectant **objectius de negoci i execució tècnica**.",
+        "**Vaig mantenir i modernitzar plataformes web** mitjançant **refactoritzacions i migracions.**",
+        "Vaig participar en projectes de **ciberseguretat**, com ara **eines anti-phishing** i **motors de risc** per a processos de signatura.",
+      ],
+    },
+    {
+      id: "snowfactory",
+      title: "Desenvolupadora de programari",
+      period: "desembre 2020 – abril 2021",
+      org: "Snowfactory",
+      place: "Barcelona, Espanya",
+      bullets: [
+        "Vaig desenvolupar **eines d'automatització de processos de negoci (BPA)** per a un distribuïdor líder de material esportiu, millorant l'eficiència entre departaments.",
+        "Vaig crear **fluxos d'automatització financera** que van reduir la feina manual i millorar la precisió de processos recurrents.",
+        "Vaig implementar **solucions robustes de gestió d'estoc i dades** per a un **control d'inventari** fiable per part dels equips de logística.",
+        "Vaig dissenyar i desenvolupar pipelines ETL per **agilitzar la integració de dades** i facilitar informes de qualitat.",
+        "Vaig crear una **aplicació web per consultar l'estoc i fer comandes en temps real**, millorant l'experiència d'equips interns i socis.",
+      ],
+    },
+  ],
+  softSkills: [
+    { title: "Comunicació clara i empàtica", text: "Alinea perfils tècnics i no tècnics amb claredat i escolta activa." },
+    { title: "Treball en equip", text: "Valora l'èxit compartit, l'intercanvi de coneixement i la resolució conjunta de problemes." },
+    { title: "Mediació i resolució de conflictes", text: "Afronta els reptes amb serenitat i un diàleg orientat a solucions." },
+    { title: "Adaptabilitat i mentalitat de creixement", text: "Acull les noves tecnologies i els canvis amb curiositat." },
+    { title: "Responsabilitat i fiabilitat", text: "Es responsabilitza dels resultats mentre dona suport a l'equip." },
+  ],
+  languages: ["Anglès, castellà, català: C2", "Alemany: B2 (continuant cap al C1)", "Italià: B2"],
+  certifications: [
+    "Flutter Development Bootcamp with Dart | Udemy",
+    "Curs de Python | Codecademy",
+    "Resolució de conflictes i mediació | INS Maria Rúbies",
+  ],
+  education: [
+    { degree: "Tècnic Superior en Desenvolupament d'Aplicacions Multiplataforma", school: "Professional School Salesians de Sarrià, Espanya", detail: "Finalitzat: 2020" },
+    { degree: "Grau en Llengua i Literatura Espanyoles", school: "Universidad de Lleida, Espanya", detail: "Finalitzat: 2017" },
+  ],
+  quote: {
+    text: "La Samantha va demostrar una gran flexibilitat treballant amb un stack tecnològic completament nou. Tant si completava tiquets, aportava idees o assumia nous reptes, la Samantha sempre va actuar com a part de l'equip i va ser un plaer treballar amb ella.",
+    author: "Brian Brennan, Staff Software Engineer @ EF Education First",
+  },
+  tpo: {
+    headline: "Technical Product Owner | Enginyera de programari",
+    about: [
+      "Enginyera de programari amb més de 5 anys d'experiència en sistemes backend i full-stack (C#/.NET, TypeScript), en transició cap a un rol de Technical Product Owner on la direcció de producte i la profunditat tècnica van de la mà.",
+      "Sòlida experiència en **modernització de sistemes heretats (de VB.NET a C#), disseny d'API, pipelines ETL** i **arquitectures orientades a esdeveniments.**",
+      "Capacitat demostrada per convertir **requisits de negoci i operatius complexos en prioritats clares i solucions escalables i mantenibles, juntament amb els equips de producte, negoci i enginyeria.**",
+      "Em desenvolupo molt bé en **equips multiculturals** amb responsabilitat compartida i diàleg obert.",
+      "Experiència en **desenvolupament segur de sistemes**, processos intensius en dades i integracions entre sistemes en entorns cloud.",
+      "**Idiomes:** anglès, castellà i català (fluids), italià (B2), alemany (B2, continuant cap al C1)",
+    ],
+    skills: [
+      { label: "Pràctiques d'enginyeria", items: "modernització de sistemes heretats, desenvolupament segur, depuració i optimització del rendiment, refactorització i mantenibilitat del codi, anàlisi de requisits, metodologies àgils" },
+    ],
+    bullets: [
+      { job: "ntt-data", index: 1, text: "**Vaig recollir els requisits dels stakeholders del banc i vaig construir una plataforma integral de propostes d'inversió** en C# i JavaScript, connectant **objectius de negoci i execució tècnica**." },
+    ],
+  },
+};
