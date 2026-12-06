@@ -5,10 +5,9 @@ import { documents, profile, type Document, type Focus } from "@/content";
 import { useFocus } from "./focus";
 import { trackCvDownload, trackEvent } from "@/lib/analytics";
 import { asset } from "@/lib/asset";
-import parse from "html-react-parser";
-import { marked } from "marked";
-import { HTML_LANG, tr, type Language } from "@/lib/i18n";
+import { tr, type Language } from "@/lib/i18n";
 import { useOsLanguage } from "./os-i18n";
+import LensOverlay from "./lens-overlay";
 
 export const CV_LABEL = "CV.pdf";
 export const cvDownloadName = (language: Language) => `CV ${profile.fullName} ${language.toUpperCase()}.pdf`;
@@ -41,11 +40,11 @@ type Labels = {
 };
 
 const LABELS: Record<Language, Labels> = {
-  en: { download: "Download", loading: "Loading…", failed: "The preview could not load.", page: "Page", showTranslation: "Show translation", showOriginal: "Show original", unofficial: "Unofficial translation by Sam. The original is the signed document." },
-  de: { download: "Herunterladen", loading: "Wird geladen…", failed: "Die Vorschau konnte nicht geladen werden.", page: "Seite", showTranslation: "Übersetzung zeigen", showOriginal: "Original zeigen", unofficial: "Inoffizielle Übersetzung von Sam. Massgebend ist das unterschriebene Original." },
-  es: { download: "Descargar", loading: "Cargando…", failed: "No se ha podido cargar la vista previa.", page: "Página", showTranslation: "Ver traducción", showOriginal: "Ver original", unofficial: "Traducción no oficial de Sam. El documento válido es el original firmado." },
-  ca: { download: "Baixar", loading: "Carregant…", failed: "No s'ha pogut carregar la previsualització.", page: "Pàgina", showTranslation: "Veure la traducció", showOriginal: "Veure l'original", unofficial: "Traducció no oficial de la Sam. El document vàlid és l'original signat." },
-  it: { download: "Scarica", loading: "Caricamento…", failed: "Impossibile caricare l'anteprima.", page: "Pagina", showTranslation: "Mostra traduzione", showOriginal: "Mostra originale", unofficial: "Traduzione non ufficiale di Sam. Fa fede l'originale firmato." },
+  en: { download: "Download", loading: "Loading…", failed: "The preview could not load.", page: "Page", showTranslation: "Show translation", showOriginal: "Show original", unofficial: "Translated by Sam · unofficial" },
+  de: { download: "Herunterladen", loading: "Wird geladen…", failed: "Die Vorschau konnte nicht geladen werden.", page: "Seite", showTranslation: "Übersetzung zeigen", showOriginal: "Original zeigen", unofficial: "Übersetzt von Sam · inoffiziell" },
+  es: { download: "Descargar", loading: "Cargando…", failed: "No se ha podido cargar la vista previa.", page: "Página", showTranslation: "Ver traducción", showOriginal: "Ver original", unofficial: "Traducido por Sam · no oficial" },
+  ca: { download: "Baixar", loading: "Carregant…", failed: "No s'ha pogut carregar la previsualització.", page: "Pàgina", showTranslation: "Veure la traducció", showOriginal: "Veure l'original", unofficial: "Traduït per la Sam · no oficial" },
+  it: { download: "Scarica", loading: "Caricamento…", failed: "Impossibile caricare l'anteprima.", page: "Pagina", showTranslation: "Mostra traduzione", showOriginal: "Mostra originale", unofficial: "Tradotto da Sam · non ufficiale" },
 };
 
 // Renders every page of a PDF to canvases with pdf.js, so documents look the same
@@ -66,6 +65,8 @@ function PdfPages({ src, labels, fallback }: { src: string; labels: Labels; fall
         import.meta.url,
       ).toString();
       const pdf = await pdfjs.getDocument(src).promise;
+      // A cancelled run must not clear what a newer run already drew.
+      if (cancelled) return;
       const width = container.clientWidth || 800;
       const ratio = window.devicePixelRatio || 1;
       container.replaceChildren();
@@ -135,7 +136,8 @@ export default function PreviewDocument({ doc }: { doc: PreviewDoc }) {
 function DocumentView({ document, labels, language }: { document: Document; labels: Labels; language: Language }) {
   const [showTranslation, setShowTranslation] = useState(false);
   const src = asset(document.file);
-  const translation = document.language !== language ? document.translation?.[language] : undefined;
+  const translation =
+    document.language !== language && document.overlay?.some((block) => block.text[language]) ? document.overlay : undefined;
   const isTranslated = showTranslation && Boolean(translation);
 
   return (
@@ -157,14 +159,12 @@ function DocumentView({ document, labels, language }: { document: Document; labe
         </span>
       </div>
       <div className="preview-scroll">
-        {isTranslated && translation ? (
-          <article className="preview-translation" lang={HTML_LANG[language]}>
-            <p className="preview-unofficial">{labels.unofficial}</p>
-            {parse(marked.parse(translation, { async: false, breaks: true }))}
-          </article>
-        ) : (
+        <div className="lens-page">
           <PdfPages key={src} src={src} labels={labels} />
-        )}
+          {isTranslated && translation ? (
+            <LensOverlay blocks={translation} language={language} badge={labels.unofficial} />
+          ) : null}
+        </div>
       </div>
     </div>
   );

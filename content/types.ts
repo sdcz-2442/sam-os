@@ -76,8 +76,17 @@ export interface Document {
   file: string;
   // The language the original is written in.
   language: Language;
-  // Optional translations (Markdown), shown on request and marked as unofficial.
-  translation?: Partial<Localized>;
+  // Optional translation laid over the page, shown on request and marked as
+  // unofficial (see components/os/lens-overlay.tsx).
+  overlay?: OverlayBlock[];
+}
+
+export interface OverlayBlock {
+  // [left, top, width, height] as fractions of the page.
+  box: [number, number, number, number];
+  align?: "left" | "right";
+  // Lines starting with "- " render as a list.
+  text: Partial<Localized>;
 }
 
 export interface Hobbies {
