@@ -33,6 +33,7 @@ import WeatherApp from "./weather-app";
 import YouTubeApp from "./youtube";
 import { useYouTubeConnection, YouTubeStartupError } from "./use-youtube-connection";
 import ClaudeApp from "./claude";
+import RemindersApp from "./reminders";
 import InstagramProfile from "./instagram";
 import FacebookFeed from "./facebook";
 import StartupScreen from "./startup-screen";
@@ -126,6 +127,7 @@ const apps = [
     icon: "/os/doc-icons/activity-monitor.svg",
   },
   { id: "freeform", name: "Freeform", icon: "/os/doc-icons/freeform.svg" },
+  { id: "reminders", name: "Reminders", icon: "/os/doc-icons/reminders.svg" },
   { id: "settings", name: "Settings", icon: "/os/doc-icons/settings.svg" },
   { id: "weather", name: "Weather", icon: "/os/doc-icons/weather.svg" },
   { id: "claude", name: "Claude", icon: "/os/doc-icons/claude.svg" },
@@ -158,6 +160,7 @@ const MOBILE_HOME_APP_ORDER: readonly AppId[] = [
   "activity-monitor",
   "settings",
   "freeform",
+  "reminders",
   "claude",
   "instagram",
   "facebook",
@@ -1326,6 +1329,7 @@ const ICON_PLATE: Record<AppId, number> = {
   terminal: 1,
   "activity-monitor": 1,
   freeform: 1,
+  reminders: 1,
   settings: 1,
   instagram: 104 / 128,
   facebook: 104 / 128,
@@ -1688,6 +1692,13 @@ function AppWindow({
     return (
       <WindowShell title={appName("activity-monitor", "Activity Monitor", language)} onClose={onClose} {...stackProps}>
         <ActivityMonitor />
+      </WindowShell>
+    );
+  }
+  if (app === "reminders") {
+    return (
+      <WindowShell title={appName("reminders", "Reminders", language)} onClose={onClose} {...stackProps}>
+        <RemindersApp />
       </WindowShell>
     );
   }
@@ -7115,7 +7126,10 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
     if (!target) {
       // /dev greets with Terminal, /tpo with the professional note.
       if (routeFocus === "dev") addWindow({ kind: "terminal" });
-      if (routeFocus === "tpo") openNotes({ noteId: DEFAULT_NOTE_ID });
+      if (routeFocus === "tpo") {
+        openNotes({ noteId: DEFAULT_NOTE_ID });
+        addWindow({ kind: "app", app: "reminders" });
+      }
       return;
     }
     if (target.kind === "project") openProject(target.slug);
@@ -7157,6 +7171,7 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
     else if (target === "youtube") openYouTube();
     else if (target === "spotify") openSpotify();
     else if (target === "intro") handleOpenIntroMovie();
+    else if (target === "reminders") addWindow({ kind: "app", app: "reminders" });
     return true;
   };
   const handleOpenCv = () => {

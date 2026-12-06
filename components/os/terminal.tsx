@@ -24,6 +24,7 @@ export type TerminalTarget =
   | "youtube"
   | "spotify"
   | "intro"
+  | "reminders"
   | { project: string };
 
 type Line = { id: number; kind: "input" | "output"; content: ReactNode };
@@ -68,6 +69,7 @@ const HELP: Array<[string, string]> = [
   ["git log", "latest public GitHub activity"],
   ["github", "contribution graph"],
   ["lang de|en|es|ca|it", "switch the site language"],
+  ["backlog", "how this site is planned"],
   ...FUN_HELP,
   ["date", "print the date"],
   ["echo <text>", "print text"],
@@ -315,6 +317,10 @@ export default function Terminal({
         return;
       case "echo":
         print(argument);
+        return;
+      case "backlog":
+        onOpen("reminders");
+        print("Opening the backlog in Reminders…");
         return;
       case "clear":
         setLines([]);

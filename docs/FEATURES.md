@@ -99,7 +99,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: todo
 
 ## f-021 · Reminders: this backlog as user stories
-- Status: todo
+- Status: done
 - Acceptance: Reminders lists the tickets of this file with status; Terminal `backlog` opens it.
 
 ## f-022 · Deep links
