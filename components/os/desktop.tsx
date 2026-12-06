@@ -72,6 +72,7 @@ import {
 } from "@/lib/analytics";
 import ProjectDocument from "./project-window";
 import OnRequest from "./on-request";
+import { openMail } from "@/lib/mail";
 import { FocusProvider, useFocus, useRememberedFocus } from "./focus";
 import MoviePlayer, { INTRO_MOVIE } from "./movie-window";
 import Terminal, { type TerminalTarget } from "./terminal";
@@ -1614,7 +1615,7 @@ const MailComposeForm = () => {
       `?subject=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(message)}`;
     trackEvent("contact_email", { language });
-    window.location.href = mailto;
+    openMail(mailto);
   };
 
   return (

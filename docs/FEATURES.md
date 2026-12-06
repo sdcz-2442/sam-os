@@ -172,3 +172,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter, I want Sam's actual CV, developer or TPO, in my language and in the design she sends.
 - Acceptance: CV content from her CV master in five languages, with the TPO changes; the PDF follows her template (green band, round photo, section icons) on at most two A4 pages; Notes and About This Mac read the same data; birth date, address and phone stay off the public site.
+
+## f-039 · Email never leaves the site
+- Status: done
+- Story: As a visitor, I want to write an email without losing the site I am exploring.
+- Acceptance: every mailto (Mail, "available on request", Terminal "hire sam") opens in a small popup or a new tab; the site never navigates away.
