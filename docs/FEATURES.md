@@ -103,7 +103,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: Reminders lists the tickets of this file with status; Terminal `backlog` opens it.
 
 ## f-022 · Deep links
-- Status: todo
+- Status: done
 - Acceptance: `/about`, `/experience`, `/portfolio/<slug>`, `/contact` open their window; the address bar follows the window in front.
 
 ## f-023 · SEO
