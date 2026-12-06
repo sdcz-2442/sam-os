@@ -177,3 +177,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a visitor, I want to write an email without losing the site I am exploring.
 - Acceptance: every mailto (Mail, "available on request", Terminal "hire sam") opens in a small popup or a new tab; the site never navigates away.
+
+## f-040 · The emoji seal everywhere
+- Status: done
+- Story: As a visitor, I want one recognisable seal across SamOS.
+- Acceptance: the Fluent emoji seal is on the wallpaper, the favicon, the Intro.mov cover and the default project cover; the boot screen shows a light version of it; same look on every device.

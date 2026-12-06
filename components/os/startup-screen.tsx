@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { profile } from "@/content";
 import { asset } from "@/lib/asset";
-import SealLogo from "./seal-logo";
 import { DEFAULT_WALLPAPER_SRC } from "./settings-app";
 
 // Set once the boot animation has played; later loads in the same tab session skip it.
@@ -114,7 +113,7 @@ export default function StartupScreen({
     <>
       {!dismissed && (
         <div className="startup-screen" data-finished={finished} role="status" aria-label="Loading desktop">
-          <SealLogo className="startup-logo" />
+          <img className="startup-logo" src={asset("/os/seal/seal-boot.svg")} alt="" />
           <p className="startup-name">{profile.name}OS</p>
           <div className="startup-progress" aria-hidden="true">
             <div style={{ transform: `scaleX(${(canFinish ? 100 : progress) / 100})` }} />
