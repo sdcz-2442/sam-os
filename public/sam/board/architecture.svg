@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="600" fill="#fbfaf7"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1d1d1f">How SamOS is built</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6e6e73"/></marker></defs>
+  <g font-size="16">
+    <rect x="40" y="100" width="250" height="170" rx="14" fill="#e8f1fb" stroke="#0a84ff"/>
+    <text x="60" y="132" font-weight="700" fill="#0a84ff">content/</text>
+    <text x="60" y="160" fill="#1d1d1f">profile, CV in 5 languages</text>
+    <text x="60" y="184" fill="#1d1d1f">projects, letters, places</text>
+    <text x="60" y="208" fill="#1d1d1f">Claude answers, privacy</text>
+    <text x="60" y="240" fill="#6e6e73" font-size="14">typed: a missing language fails</text>
+    <rect x="355" y="100" width="250" height="170" rx="14" fill="#eef7ee" stroke="#34c759"/>
+    <text x="375" y="132" font-weight="700" fill="#248a3d">components/os</text>
+    <text x="375" y="160" fill="#1d1d1f">desktop and iOS home</text>
+    <text x="375" y="184" fill="#1d1d1f">windows, Dock, apps</text>
+    <text x="375" y="208" fill="#1d1d1f">focus: /, /dev, /tpo</text>
+    <text x="375" y="240" fill="#6e6e73" font-size="14">React 19, motion, plain CSS</text>
+    <rect x="670" y="100" width="250" height="170" rx="14" fill="#fff4e5" stroke="#ff9f0a"/>
+    <text x="690" y="132" font-weight="700" fill="#c93400">next build</text>
+    <text x="690" y="160" fill="#1d1d1f">static HTML for every route</text>
+    <text x="690" y="184" fill="#1d1d1f">CV pages printed to PDF</text>
+    <text x="690" y="208" fill="#1d1d1f">sitemap, link preview</text>
+    <text x="690" y="240" fill="#6e6e73" font-size="14">no server at all</text>
+    <path d="M290 185H350" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M605 185H665" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="40" y="360" width="250" height="150" rx="14" fill="#f9eef8" stroke="#af52de"/>
+    <text x="60" y="392" font-weight="700" fill="#8944ab">docs/FEATURES.md</text>
+    <text x="60" y="420" fill="#1d1d1f">the backlog as user stories</text>
+    <text x="60" y="444" fill="#1d1d1f">shown in Reminders</text>
+    <text x="60" y="476" fill="#6e6e73" font-size="14">source of truth for scope</text>
+    <rect x="355" y="360" width="250" height="150" rx="14" fill="#f2f2f7" stroke="#8e8e93"/>
+    <text x="375" y="392" font-weight="700" fill="#1d1d1f">GitHub</text>
+    <text x="375" y="420" fill="#1d1d1f">one ticket, one pull request</text>
+    <text x="375" y="444" fill="#1d1d1f">merge to main deploys</text>
+    <text x="375" y="476" fill="#6e6e73" font-size="14">GitHub Actions</text>
+    <rect x="670" y="360" width="250" height="150" rx="14" fill="#e8f1fb" stroke="#2f6f9f"/>
+    <text x="690" y="392" font-weight="700" fill="#2f6f9f">GitHub Pages</text>
+    <text x="690" y="420" fill="#1d1d1f">the live site</text>
+    <text x="690" y="444" fill="#1d1d1f">cookieless analytics</text>
+    <text x="690" y="476" fill="#6e6e73" font-size="14">free hosting</text>
+    <path d="M290 435H350" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M605 435H665" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M795 270V355" stroke="#6e6e73" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <text x="40" y="560" font-size="14" fill="#6e6e73">Next.js 16 static export · TypeScript · five languages · Lighthouse in Activity Monitor</text>
+</svg>

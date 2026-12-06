@@ -655,9 +655,10 @@
 }
 .ff-card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 8 / 5;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  background: #fbfaf7;
 }
 .ff-card figcaption {
   margin-top: 10px;

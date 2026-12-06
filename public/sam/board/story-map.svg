@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="600" fill="#fbfaf7"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1d1d1f">Story map: a recruiter's visit</text>
+  <g font-size="15" fill="#1d1d1f">
+    <g font-weight="700" fill="#fff">
+      <rect x="40" y="90" width="200" height="54" rx="10" fill="#0a84ff"/><text x="60" y="123">Arrive</text>
+      <rect x="260" y="90" width="200" height="54" rx="10" fill="#0a84ff"/><text x="280" y="123">Get the picture</text>
+      <rect x="480" y="90" width="200" height="54" rx="10" fill="#0a84ff"/><text x="500" y="123">Check the proof</text>
+      <rect x="700" y="90" width="220" height="54" rx="10" fill="#0a84ff"/><text x="720" y="123">Get in touch</text>
+    </g>
+    <rect x="40" y="164" width="200" height="60" rx="8" fill="#fff8d6"/><text x="56" y="190">Site in my language</text><text x="56" y="210" fill="#6e6e73">auto detected</text>
+    <rect x="40" y="236" width="200" height="60" rx="8" fill="#fff8d6"/><text x="56" y="262">Link for my role</text><text x="56" y="282" fill="#6e6e73">/dev or /tpo</text>
+    <rect x="260" y="164" width="200" height="60" rx="8" fill="#fff8d6"/><text x="276" y="190">About in Notes</text><text x="276" y="210" fill="#6e6e73">from the CV</text>
+    <rect x="260" y="236" width="200" height="60" rx="8" fill="#fff8d6"/><text x="276" y="262">Ask Claude</text><text x="276" y="282" fill="#6e6e73">prepared answers</text>
+    <rect x="480" y="164" width="200" height="60" rx="8" fill="#fff8d6"/><text x="496" y="190">CV as PDF</text><text x="496" y="210" fill="#6e6e73">5 languages, 2 pages</text>
+    <rect x="480" y="236" width="200" height="60" rx="8" fill="#fff8d6"/><text x="496" y="262">Reference letters</text><text x="496" y="282" fill="#6e6e73">translated in place</text>
+    <rect x="700" y="164" width="220" height="60" rx="8" fill="#fff8d6"/><text x="716" y="190">Mail in a popup</text><text x="716" y="210" fill="#6e6e73">the site stays open</text>
+    <rect x="700" y="236" width="220" height="60" rx="8" fill="#fff8d6"/><text x="716" y="262">LinkedIn, GitHub</text><text x="716" y="282" fill="#6e6e73">one click</text>
+    <line x1="40" y1="330" x2="920" y2="330" stroke="#8e8e93" stroke-dasharray="6 6"/>
+    <text x="40" y="356" fill="#6e6e73">Later</text>
+    <rect x="40" y="372" width="200" height="60" rx="8" fill="#f2f2f7"/><text x="56" y="406">Intro video</text>
+    <rect x="260" y="372" width="200" height="60" rx="8" fill="#f2f2f7"/><text x="276" y="406">More projects</text>
+    <rect x="480" y="372" width="200" height="60" rx="8" fill="#f2f2f7"/><text x="496" y="406">Live Lighthouse scores</text>
+    <rect x="700" y="372" width="220" height="60" rx="8" fill="#f2f2f7"/><text x="716" y="406">Know when a company returns</text>
+  </g>
+</svg>
