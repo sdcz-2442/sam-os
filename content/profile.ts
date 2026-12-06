@@ -4,16 +4,15 @@ export const profile: Profile = {
   name: "Sam",
   fullName: "Samantha Conus",
   headline: {
-    de: "Full Stack Entwicklerin in Zürich, mit Blick fürs Produkt",
-    en: "Full stack developer in Zurich, with an eye for product",
-    es: "Desarrolladora full stack en Zúrich, con ojo de producto",
-    ca: "Desenvolupadora full stack a Zuric, amb ull de producte",
-    it: "Sviluppatrice full stack a Zurigo, con occhio per il prodotto",
+    de: "Full-Stack Software Engineer in Zürich, mit Blick fürs Produkt",
+    en: "Full-stack software engineer in Zürich, with an eye for product",
+    es: "Ingeniera de software full-stack en Zúrich, con ojo de producto",
+    ca: "Enginyera de programari full-stack a Zuric, amb ull de producte",
+    it: "Full-stack software engineer a Zurigo, con occhio per il prodotto",
   },
   location: "Zürich",
   email: "samanthaconus@gmail.com",
-  // TODO(sam): portrait, square, at least 600x600
-  photo: "/sam/photo.svg",
+  photo: "/sam/photo.webp",
   socials: {
     github: "https://github.com/sdcz-2442",
     linkedin: "https://www.linkedin.com/in/samanthaconus",

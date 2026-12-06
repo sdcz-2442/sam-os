@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import { Carlito } from "next/font/google";
 import { notFound } from "next/navigation";
 import CvDocument from "@/components/cv/cv-document";
 import CvFit from "@/components/cv/cv-fit";
 import { FOCUS_ROUTES, isFocus, profile, type Focus } from "@/content";
 import { isLanguage, LANGUAGES, type Language } from "@/lib/i18n";
 import "@/components/cv/cv.css";
+
+// Same metrics as Calibri, the font of Sam's CV master.
+const carlito = Carlito({ weight: ["400", "700"], style: ["normal", "italic"], subsets: ["latin"], variable: "--font-carlito" });
 
 // One static CV page per language and focus: /cv/de, /cv/dev-de, /cv/tpo-de.
 // The CV window shows it, and the build prints it to PDF (scripts/cv-pdf.mjs).
@@ -31,7 +35,7 @@ export default async function CvPage({ params }: { params: Promise<{ variant: st
   const parsed = parseVariant(variant);
   if (!parsed) notFound();
   return (
-    <div className="cv-root">
+    <div className={`cv-root ${carlito.variable}`}>
       <CvDocument language={parsed.language} focus={parsed.focus} />
       <CvFit />
     </div>
