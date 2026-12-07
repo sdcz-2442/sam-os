@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type R
 import { experiences, focusProfiles, profile, projects } from "@/content";
 import { useFocus } from "./focus";
 import { useLanguageStore } from "@/stores/useLanguageStore";
+import { trackEvent } from "@/lib/analytics";
 import MatrixRain from "./matrix-rain";
 import { FUN_HELP, runFunCommand, SEAL_ART } from "./terminal-fun";
 
@@ -183,6 +184,9 @@ const Neofetch = () => {
   );
 };
 
+// Commands of the switch in run(), for analytics.
+const BUILT_IN_COMMANDS = new Set(["help", "whoami", "neofetch", "ls", "cd", "open", "git", "github", "lang", "date", "echo", "backlog", "clear", "sudo", "rm", "matrix", "exit"]);
+
 export default function Terminal({
   onOpen,
   onExit,
@@ -219,7 +223,9 @@ export default function Terminal({
     const input = raw.trim();
     const [command = "", ...args] = input.split(/\s+/);
     const argument = args.join(" ");
-    switch (command.toLowerCase()) {
+    const name = command.toLowerCase();
+    if (BUILT_IN_COMMANDS.has(name)) trackEvent("terminal_command", { command: name });
+    switch (name) {
       case "":
         return;
       case "help":
@@ -339,7 +345,9 @@ export default function Terminal({
         onExit();
         return;
       default: {
-        const fun = runFunCommand(command.toLowerCase(), args, () => onOpen("mail"));
+        const fun = runFunCommand(name, args, () => onOpen("mail"));
+        // Free text is never sent, only the name of a command that exists.
+        if (name) trackEvent("terminal_command", { command: fun ? name : "unknown" });
         print(fun ?? `zsh: command not found: ${command}`);
       }
     }

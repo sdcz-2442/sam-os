@@ -111,8 +111,9 @@ Status: `todo` · `doing` · `review` · `done`
 - Acceptance: crawlable text per route, metadata, sitemap, robots.txt, Open Graph image. (No hreflang: every page serves all languages on the same address.)
 
 ## f-024 · Privacy friendly analytics
-- Status: todo
+- Status: done
 - Acceptance: cookieless Umami; events for CV, projects, references, contact; per application `?ref=` links; anonymous returning visitor counter.
+- Note: off until `analytics.umamiWebsiteId` is set in `content/profile.ts`; the privacy notice shows the statistics sections only then.
 
 ## f-025 · Content tools
 - Status: done
