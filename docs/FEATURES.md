@@ -192,3 +192,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter, I want to read a letter in my language as if it were written in it, while it stays clear that it is a translation.
 - Acceptance: "Show translation" lays the translated paragraphs over the original page, one block per paragraph, one font size per page, with an "unofficial" badge; signatures stay original.
+
+## f-043 · CV to the template spec
+- Status: done
+- Story: As a recruiter, I want Sam's CV from this site to look exactly like the one she sends, so both read as the same document.
+- Acceptance: header, photo, icons, bullets and spacing placed in points from her template spec; Lucide icons with their licence; a sharper photo; the master spacing where it fits two A4 pages, tighter fallbacks only where a language needs them.

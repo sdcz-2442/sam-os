@@ -4,7 +4,8 @@ import { asset } from "@/lib/asset";
 import { HTML_LANG, type Language } from "@/lib/i18n";
 
 // Sam's CV, built from content/cv in her template: green palette, header band
-// with the round photo, a circle icon per section. Shown in the CV window and
+// with the round photo, a circle icon per section. Sizes and positions follow
+// TEMPLATE_SPEC.md of her CV export, in PDF points. Shown in the CV window and
 // printed to PDF at build time (scripts/cv-pdf.mjs), so both always match.
 
 // "**key phrase** rest" -> key phrase in bold.
@@ -22,32 +23,30 @@ const Rich = ({ text }: { text: string }) => (
 
 const stripProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-type IconName = "about" | "highlights" | "skills" | "work" | "soft" | "languages" | "certifications" | "education" | "quote";
+type IconName =
+  | "about"
+  | "highlights"
+  | "tech-stack"
+  | "work"
+  | "soft-skills"
+  | "languages"
+  | "certifications"
+  | "education"
+  | "quote";
 
-// Simple line icons, drawn here so their licence is clear.
-const ICONS: Record<IconName, ReactNode> = {
-  about: <><circle cx="12" cy="8" r="3.5" /><path d="M5 19c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2" /></>,
-  highlights: <path d="M12 4l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 15.8 7.4 18.3l.9-5.2-3.8-3.6 5.2-.7z" />,
-  skills: <><path d="M9 7l-5 5 5 5" /><path d="M15 7l5 5-5 5" /></>,
-  work: <><rect x="4" y="8" width="16" height="11" rx="2" /><path d="M9 8V6h6v2M4 13h16" /></>,
-  soft: <><circle cx="8.5" cy="9" r="2.8" /><circle cx="15.5" cy="9" r="2.8" /><path d="M3.5 18c.8-2.6 2.8-3.9 5-3.9M20.5 18c-.8-2.6-2.8-3.9-5-3.9M8.5 14.1c1-.4 2.2-.6 3.5-.6s2.5.2 3.5.6" /></>,
-  languages: <><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.4 2.4 2.4 13.6 0 16M12 4c-2.4 2.4-2.4 13.6 0 16" /></>,
-  certifications: <><circle cx="12" cy="9.5" r="4.5" /><path d="M9.5 13.5L8 20l4-2 4 2-1.5-6.5" /></>,
-  education: <><path d="M3 9.5L12 5l9 4.5-9 4.5z" /><path d="M7 11.5v4c1.4 1.3 3 2 5 2s3.6-.7 5-2v-4" /></>,
-  quote: <path d="M6 17c0-4 1-7 4-9M14 17c0-4 1-7 4-9M6 17h3v-3H6zM14 17h3v-3h-3z" />,
-};
-
+// Lucide icons (ISC, public/cv/icons/LICENSE.txt) in the template's colours.
 const Section = ({ icon, title, children }: { icon: IconName; title: string; children: ReactNode }) => (
-  <section className="cv-section">
+  <section className={`cv-section cv-section-${icon}`}>
     <h2>
-      <span className="cv-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24">{ICONS[icon]}</svg>
-      </span>
+      <img className="cv-icon" src={asset(`/cv/icons/${icon}.svg`)} alt="" />
       {title}
     </h2>
     {children}
   </section>
 );
+
+// In the master, these jobs use 1.15 line spacing instead of single.
+const LOOSE_JOBS = new Set(["ef", "ntt-data"]);
 
 const Bullets = ({ lines }: { lines: string[] }) => (
   <ul>
@@ -66,24 +65,23 @@ export default function CvDocument({ language, focus = "balanced" }: { language:
 
   return (
     <article className="cv-sheet" lang={HTML_LANG[language]}>
-      <header className="cv-band">
-        <div className="cv-band-text">
-          <h1>{profile.fullName}</h1>
-          <p className="cv-headline">{cv.headline}</p>
-          <p className="cv-contact">
-            {cv.location} | {cv.permit}
-          </p>
-          <p className="cv-contact">
-            <a href={`mailto:${profile.email}`} target="_blank" rel="noreferrer">{profile.email}</a>
-            {links.map((url) => (
-              <Fragment key={url}>
-                {" | "}
-                <a href={url}>{stripProtocol(url)}</a>
-              </Fragment>
-            ))}
-          </p>
-        </div>
-        <img className="cv-photo" src={asset(profile.photo)} alt="" />
+      <header className="cv-header">
+        <div className="cv-band" />
+        <h1>{profile.fullName}</h1>
+        <p className="cv-headline">{cv.headline}</p>
+        <p className="cv-contact cv-contact-1">
+          <span>{cv.location}</span> | <span>{cv.permit}</span>
+        </p>
+        <p className="cv-contact cv-contact-2">
+          <a href={`mailto:${profile.email}`} target="_blank" rel="noreferrer">{profile.email}</a>
+          {links.map((url) => (
+            <Fragment key={url}>
+              {" | "}
+              <a href={url}>{stripProtocol(url)}</a>
+            </Fragment>
+          ))}
+        </p>
+        <img className="cv-photo" src={asset(profile.cvPhoto)} alt="" />
       </header>
 
       <Section icon="about" title={sections.about}>
@@ -94,7 +92,7 @@ export default function CvDocument({ language, focus = "balanced" }: { language:
         <Bullets lines={cv.highlights} />
       </Section>
 
-      <Section icon="skills" title={sections.skills}>
+      <Section icon="tech-stack" title={sections.skills}>
         <ul>
           {cv.skills.map((group) => (
             <li key={group.label}>
@@ -106,7 +104,7 @@ export default function CvDocument({ language, focus = "balanced" }: { language:
 
       <Section icon="work" title={sections.experience}>
         {cv.jobs.map((job) => (
-          <div key={job.id} className="cv-job">
+          <div key={job.id} className={LOOSE_JOBS.has(job.id) ? "cv-job cv-loose" : "cv-job"}>
             <div className="cv-job-row">
               <strong>{job.title}</strong>
               <strong>{job.period}</strong>
@@ -120,7 +118,7 @@ export default function CvDocument({ language, focus = "balanced" }: { language:
         ))}
       </Section>
 
-      <Section icon="soft" title={sections.softSkills}>
+      <Section icon="soft-skills" title={sections.softSkills}>
         <ul>
           {cv.softSkills.map((skill) => (
             <li key={skill.title}>
