@@ -1,5 +1,15 @@
 /* Sam's CV: her template (green palette, Calibri metrics via Carlito), as an
-   A4 sheet on screen and two clean A4 pages in print. */
+   A4 sheet on screen and two clean A4 pages in print.
+
+   All sizes are PDF points from TEMPLATE_SPEC.md and the layout measurements
+   of her master. The spec gives baselines; CSS places line boxes. For Carlito
+   the baseline sits at  line-height / 2 + 0.3415 x font-size  below the top
+   of a line box, so each margin below is
+     wanted baseline gap  minus  (rest of the line above)  minus  (top of the line below).
+   Body 10.5 on 12.82: 9.996 above the baseline, 2.824 below.
+   Body 10.5 on 14.74 (1.15 spacing): 10.956 above, 3.784 below.
+   Section title 12 on 12.82: 10.508 above, 2.312 below.
+   Quote 9.5 on 13.34: 9.914 above, 3.426 below. */
 html:has(.cv-root),
 html:has(.cv-root) body {
   overflow: auto;
@@ -17,41 +27,61 @@ html:has(.cv-root) body {
 .cv-sheet {
   --cv-text: #274e13;
   --cv-headline: #38761d;
-  --cv-secondary: #3d612a;
   --cv-band: #d9ead3;
+  --cv-line: 12.82pt;
+  --cv-loose: 14.74pt;
   box-sizing: border-box;
-  width: 210mm;
-  min-height: 297mm;
-  padding: 7.5mm 16.9mm 12mm 12.5mm;
+  flex: none;
+  width: 595.28pt;
+  min-height: 841.89pt;
+  /* Text column from 70.87 to 545.08. */
+  padding: 0 50.2pt 54.5pt 70.87pt;
   background: #fff;
   color: var(--cv-text);
   font-family: var(--font-carlito), Calibri, Carlito, "Segoe UI", sans-serif;
   font-size: 10.5pt;
-  line-height: 1.17;
+  line-height: var(--cv-line);
   box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12);
   transform-origin: top center;
 }
 
-.cv-band {
+/* Header: page coordinates, every line placed on its baseline. With
+   line-height 1 the baseline is 0.8415 x font-size below the top. */
+.cv-header {
   position: relative;
-  min-height: 42mm;
-  margin: 0 -10.3mm 4mm -4.7mm;
-  padding: 6.5mm 60mm 4.5mm 9.8mm;
-  border-radius: 6mm;
+  height: 163.5pt;
+  margin: 0 -50.2pt 0 -70.87pt;
+}
+
+.cv-band {
+  position: absolute;
+  top: 44.25pt;
+  left: 22.12pt;
+  width: 554.25pt;
+  height: 119.25pt;
+  border-radius: 19.9pt;
   background: var(--cv-band);
 }
 
-.cv-band h1 {
+.cv-header h1,
+.cv-headline,
+.cv-contact {
+  position: absolute;
+  left: 49.87pt;
   margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cv-header h1 {
+  top: 57.07pt; /* baseline 80.36 */
   font-size: 28pt;
   font-weight: 700;
-  line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
 }
 
 .cv-headline {
-  margin: 2mm 0 2.5mm;
+  top: 94.17pt; /* baseline 103.16 */
   font-size: 11pt;
   font-weight: 700;
   text-transform: uppercase;
@@ -59,118 +89,268 @@ html:has(.cv-root) body {
 }
 
 .cv-contact {
-  margin: 0;
-  font-size: 10.5pt;
-  white-space: nowrap;
-  color: var(--cv-secondary);
+  font-size: 11pt;
 }
 
+.cv-contact-1 {
+  top: 115.61pt; /* baseline 124.6 */
+}
+
+.cv-contact-2 {
+  top: 139.04pt; /* baseline 148.03 */
+}
+
+/* Each item underlined, the separators not. */
+.cv-contact span,
 .cv-contact a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 0.6pt;
+  text-underline-offset: 1.5pt;
 }
 
 .cv-photo {
   position: absolute;
-  top: -3.3mm;
-  right: 14.5mm;
-  width: 40.9mm;
-  height: 42mm;
-  border: 0.9mm solid var(--cv-text);
+  top: 12.93pt;
+  left: 420.31pt;
+  box-sizing: border-box;
+  width: 113.31pt;
+  height: 116.89pt;
+  border: 1.2pt solid var(--cv-text);
   border-radius: 50%;
   object-fit: cover;
   background: #fff;
 }
 
+/* Sections. Margin above a title: gap from the last line before it. */
 .cv-section {
-  margin-top: 2.2mm;
+  margin-top: 13.37pt; /* 26.7 */
+}
+
+.cv-section-about {
+  margin-top: 11.74pt; /* contact line 2 to title: 37.72 */
+}
+
+.cv-section-highlights {
+  margin-top: 6.94pt; /* 20.27 */
+}
+
+.cv-section-tech-stack {
+  margin-top: 11.91pt; /* 26.2 after a 1.15 line */
+}
+
+.cv-section-languages,
+.cv-section-certifications,
+.cv-section-education {
+  margin-top: 10.94pt; /* 24.27 */
+}
+
+.cv-section-quote {
+  margin-top: 12.87pt; /* 26.2 */
 }
 
 .cv-section h2 {
-  display: flex;
-  align-items: center;
-  gap: 2.4mm;
-  margin: 0 0 1mm 0.2mm;
+  position: relative;
+  margin: 0 0 9.09pt; /* title to first line 21.4 */
   font-size: 12pt;
   font-weight: 700;
+  line-height: var(--cv-line);
   text-transform: uppercase;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-thickness: 0.8pt;
+  text-underline-offset: 1.5pt;
   break-after: avoid;
 }
 
+.cv-section-about h2,
+.cv-section-highlights h2,
+.cv-section-work h2 {
+  margin-bottom: 6.89pt; /* 19.2 */
+}
+
+.cv-section-tech-stack h2 {
+  margin-bottom: 10.89pt; /* 23.2 */
+}
+
+.cv-section-quote h2 {
+  margin-bottom: 2.17pt; /* 14.4 */
+}
+
+/* Icon box at x 36.37, its top 17.6 above the title baseline. */
 .cv-icon {
-  display: grid;
-  flex: none;
-  width: 10.2mm;
-  height: 10.2mm;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--cv-band);
+  position: absolute;
+  top: -7.09pt;
+  left: -34.5pt;
+  width: 29.25pt;
+  height: 29.25pt;
 }
 
-.cv-icon svg {
-  width: 6mm;
-  height: 6mm;
-  fill: none;
-  stroke: var(--cv-text);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.cv-section-highlights .cv-icon {
+  top: -4.99pt; /* 15.5 in the master */
 }
 
+/* Bullets: Arial dot, hanging indent, justified with the last line left.
+   Glyph at 67.12, text at 85.12 (work: 73.87 and 91.87). */
 .cv-sheet ul {
   margin: 0;
-  padding-left: 5mm;
-  list-style: disc;
+  padding: 0;
+  list-style: none;
 }
 
 .cv-sheet li {
+  position: relative;
   margin: 0;
+  padding-left: 14.25pt;
   text-align: justify;
 }
 
+.cv-sheet li::before {
+  content: "\25CF";
+  position: absolute;
+  left: -3.75pt;
+  font-family: Arial, sans-serif;
+}
+
+.cv-job li {
+  padding-left: 21pt;
+}
+
+.cv-job li::before {
+  left: 3pt;
+}
+
+.cv-section-highlights li:nth-last-child(-n + 2),
+.cv-loose li {
+  line-height: var(--cv-loose);
+}
+
+/* Jobs: title and dates bold, company and city italic, dates and city flush right. */
 .cv-job {
-  margin-bottom: 1.8mm;
   break-inside: avoid;
+}
+
+.cv-job + .cv-job {
+  margin-top: 16.66pt; /* last bullet to next job title: 29.48 */
+}
+
+.cv-loose + .cv-job {
+  margin-top: 15.7pt;
 }
 
 .cv-job-row {
   display: flex;
   justify-content: space-between;
-  gap: 4mm;
+  gap: 12pt;
 }
 
 .cv-job-sub {
-  margin-bottom: 0.5mm;
+  margin: 1.92pt 0; /* title to company 14.74, company to first bullet 14.74 */
 }
 
+.cv-loose .cv-job-sub {
+  margin: 0 0 0.96pt; /* 12.82 and 14.74 */
+}
+
+/* Education: degree to school 14.74, school to next degree 24.74. */
 .cv-school {
   display: flex;
   flex-direction: column;
-  margin-bottom: 1mm;
+  gap: 1.92pt;
   break-inside: avoid;
 }
 
+.cv-school + .cv-school {
+  margin-top: 11.92pt;
+}
+
+/* Quote: 9.5, justified, not italic; attribution after a hanging dash. */
 .cv-quote {
   margin: 0;
   font-size: 9.5pt;
+  line-height: 13.34pt;
   break-inside: avoid;
 }
 
 .cv-quote p {
-  margin: 0 0 1mm;
-  font-style: italic;
+  margin: 0;
   text-align: justify;
 }
 
 .cv-quote footer {
-  font-weight: 700;
+  position: relative;
+  margin-top: 6pt; /* 19.34 */
+  padding-left: 36pt;
 }
 
+.cv-quote footer::before {
+  content: "-";
+  position: absolute;
+  left: 18pt;
+}
+
+/* Fallbacks for versions that would need a third page. The PDF script tries
+   the master spacing first, then .cv-compact (the spec's simplified values:
+   single spacing everywhere), then .cv-tight, and last .cv-split, which lets a
+   long job continue on page 2 between two bullets. */
+.cv-compact {
+  --cv-loose: var(--cv-line);
+}
+
+.cv-compact .cv-section-tech-stack {
+  margin-top: 13.37pt;
+}
+
+.cv-compact .cv-loose .cv-job-sub {
+  margin: 1.92pt 0;
+}
+
+.cv-compact .cv-loose + .cv-job {
+  margin-top: 16.66pt;
+}
+
+.cv-tight {
+  --cv-line: 12.4pt;
+}
+
+.cv-tight .cv-section:not(.cv-section-about) {
+  margin-top: 9pt;
+}
+
+.cv-tight .cv-section h2 {
+  margin-bottom: 6pt;
+}
+
+.cv-tight .cv-section-quote h2 {
+  margin-bottom: 2pt;
+}
+
+.cv-tight .cv-job + .cv-job,
+.cv-tight .cv-loose + .cv-job {
+  margin-top: 12pt;
+}
+
+.cv-tight .cv-school + .cv-school {
+  margin-top: 8pt;
+}
+
+.cv-split .cv-job {
+  break-inside: auto;
+}
+
+.cv-split .cv-job li {
+  break-inside: avoid;
+}
+
+.cv-split .cv-job-row,
+.cv-split .cv-job-sub,
+.cv-split .cv-job li:first-child {
+  break-after: avoid;
+}
+
+/* Page 2 starts with its first baseline at 63.37; no footer, no numbers. */
 @page {
   size: A4;
-  margin: 9mm 0 9mm;
+  margin: 53.37pt 0 54.5pt;
 }
 
 @page :first {
@@ -190,6 +370,7 @@ html:has(.cv-root) body {
 
   .cv-sheet {
     min-height: 0;
+    padding-bottom: 0;
     box-shadow: none;
     transform: none !important;
     margin: 0 !important;

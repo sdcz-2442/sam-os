@@ -38,6 +38,8 @@ The OS shell is based on [asierbayon/asierbayonOS](https://github.com/asierbayon
 
 The seal is the [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) seal by Microsoft, MIT licensed (see `public/os/seal/LICENSE.txt`).
 
+The CV section icons are [Lucide](https://lucide.dev) icons, ISC licensed (see `public/cv/icons/LICENSE.txt`).
+
 ## 📄 License
 
 Code: [MIT](LICENSE). My personal content (texts in `content/`, photos, CV and documents in `public/sam/`) is not covered by the license and stays mine.

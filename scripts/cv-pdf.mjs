@@ -4,7 +4,7 @@
 //
 // Locally without Chrome the step is skipped with a warning; in CI it fails.
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright-core";
 
@@ -12,6 +12,8 @@ const OUT = "out";
 const LANGUAGES = ["de", "en", "es", "ca", "it"];
 // Balanced CVs ("de") and one per focus ("dev-de", "tpo-de").
 const VARIANTS = [...LANGUAGES, ...["dev", "tpo"].flatMap((focus) => LANGUAGES.map((language) => `${focus}-${language}`))];
+// Spacing levels, see the end of components/cv/cv.css.
+const FITS = ["", "cv-compact", "cv-compact cv-tight", "cv-compact cv-tight cv-split"];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -71,8 +73,27 @@ for (const variant of VARIANTS) {
   await page.goto(`http://127.0.0.1:${port}${BASE_PATH}/cv/${variant}`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const file = join(OUT, "sam", "cv", `cv-${variant}.pdf`);
-  await page.pdf({ path: file, format: "A4", printBackground: true, preferCSSPageSize: true });
-  console.log(`cv-pdf: ${file}`);
+  // Her template keeps the CV to two pages. Try the master spacing first, then
+  // tighter fallbacks (cv.css) until it fits.
+  let pages = 0;
+  let pdf;
+  let fit = "";
+  for (fit of FITS) {
+    await page.evaluate((classes) => {
+      const sheet = document.querySelector(".cv-sheet");
+      sheet?.classList.remove("cv-compact", "cv-tight", "cv-split");
+      if (classes) sheet?.classList.add(...classes.split(" "));
+    }, fit);
+    pdf = await page.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true });
+    pages = (pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) ?? []).length;
+    if (pages <= 2) break;
+  }
+  if (pages > 2) {
+    console.error(`cv-pdf: ${variant} needs ${pages} pages even with the tightest spacing.`);
+    process.exitCode = 1;
+  }
+  writeFileSync(file, pdf);
+  console.log(`cv-pdf: ${file} (${pages} pages${fit ? `, ${fit}` : ""})`);
 }
 await browser.close();
 server.close();

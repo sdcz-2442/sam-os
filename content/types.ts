@@ -10,6 +10,8 @@ export interface Profile {
   location: string;
   email: string;
   photo: string;
+  /** Photo for the CV, slightly taller than wide like the circle in her template. */
+  cvPhoto: string;
   socials: { linkedin?: string; github?: string };
   siteUrl: string;
 }
