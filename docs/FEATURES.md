@@ -96,7 +96,7 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: todo
 
 ## f-020 · Freeform: architecture and product board
-- Status: todo
+- Status: done
 
 ## f-021 · Reminders: this backlog as user stories
 - Status: done

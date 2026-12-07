@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="600" fill="#fbfaf7"/>
+  <text x="40" y="56" font-size="28" font-weight="700" fill="#1d1d1f">Who the site is for</text>
+  <g font-size="16" fill="#1d1d1f">
+    <rect x="40" y="90" width="275" height="430" rx="16" fill="#fff8d6" stroke="#e5c100"/>
+    <text x="64" y="132" font-size="22" font-weight="700">Recruiter</text>
+    <text x="64" y="160" fill="#6e6e73">30 seconds per profile</text>
+    <text x="64" y="208" font-weight="700">Needs</text>
+    <text x="64" y="236">the CV as a PDF, in German</text>
+    <text x="64" y="262">contact in one click</text>
+    <text x="64" y="288">proof: references</text>
+    <text x="64" y="336" font-weight="700">Gets</text>
+    <text x="64" y="364">CV.pdf on the desktop</text>
+    <text x="64" y="390">Mail, References folder</text>
+    <text x="64" y="416">the site in their language</text>
+    <rect x="342" y="90" width="275" height="430" rx="16" fill="#e8f1fb" stroke="#0a84ff"/>
+    <text x="366" y="132" font-size="22" font-weight="700">Engineering lead</text>
+    <text x="366" y="160" fill="#6e6e73">looks for craft</text>
+    <text x="366" y="208" font-weight="700">Needs</text>
+    <text x="366" y="236">real code and decisions</text>
+    <text x="366" y="262">how she works in a team</text>
+    <text x="366" y="288">stack and experience</text>
+    <text x="366" y="336" font-weight="700">Gets</text>
+    <text x="366" y="364">/dev, Terminal, GitHub</text>
+    <text x="366" y="390">this board, Lighthouse</text>
+    <text x="366" y="416">a site built ticket by ticket</text>
+    <rect x="644" y="90" width="275" height="430" rx="16" fill="#eef7ee" stroke="#34c759"/>
+    <text x="668" y="132" font-size="22" font-weight="700">Product lead</text>
+    <text x="668" y="160" fill="#6e6e73">hiring a TPO</text>
+    <text x="668" y="208" font-weight="700">Needs</text>
+    <text x="668" y="236">product thinking</text>
+    <text x="668" y="262">stakeholder work</text>
+    <text x="668" y="288">technical depth</text>
+    <text x="668" y="336" font-weight="700">Gets</text>
+    <text x="668" y="364">/tpo and the TPO CV</text>
+    <text x="668" y="390">the backlog in Reminders</text>
+    <text x="668" y="416">user stories, priorities</text>
+  </g>
+</svg>
