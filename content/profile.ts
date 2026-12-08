@@ -18,8 +18,9 @@ export const profile: Profile = {
     github: "https://github.com/sdcz-2442",
     linkedin: "https://www.linkedin.com/in/samanthaconus",
   },
-  // TODO: final URL once the repo name or the domain is decided
-  siteUrl: "https://sdcz-2442.github.io",
+  // GitHub Pages project site; the repo is sdcz-2442/sam-os. Change this
+  // (and nothing else) if a custom domain comes later (f-030).
+  siteUrl: "https://sdcz-2442.github.io/sam-os",
   analytics: {
     // TODO: website id from Umami Cloud once the domain is set
     umamiWebsiteId: "",

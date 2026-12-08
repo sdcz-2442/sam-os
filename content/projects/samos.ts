@@ -48,5 +48,5 @@ export const samos: Project = {
   tags: ["Next.js", "React", "TypeScript", "CSS", "GitHub Actions"],
   // TODO: screenshot once the site is live
   images: [],
-  links: { code: "https://github.com/sdcz-2442" },
+  links: { code: "https://github.com/sdcz-2442/sam-os" },
 };
