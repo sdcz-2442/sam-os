@@ -1,4 +1,5 @@
 import type { Profile } from "./types";
+import { asset } from "@/lib/asset";
 
 export const profile: Profile = {
   name: "Sam",
@@ -12,8 +13,8 @@ export const profile: Profile = {
   },
   location: "Zürich",
   email: "samanthaconus@gmail.com",
-  photo: "/sam/photo.webp",
-  cvPhoto: "/sam/cv-photo.webp",
+  photo: asset("/sam/photo.webp"),
+  cvPhoto: asset("/sam/cv-photo.webp"),
   socials: {
     github: "https://github.com/sdcz-2442",
     linkedin: "https://www.linkedin.com/in/samanthaconus",

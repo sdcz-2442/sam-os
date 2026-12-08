@@ -13,6 +13,7 @@ import {
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import HomeIndicatorSpacer from "./home-indicator-spacer";
+import { asset } from "@/lib/asset";
 
 type PostComment = {
   user: string;
@@ -39,7 +40,7 @@ type ProfileTab = "posts" | "reels" | "tagged";
 // Lily's account. TODO(sam): Lily's avatar in public/sam/photos/.
 export const USERNAME = "lily.the.dog";
 export const PROFILE_URL = "https://www.instagram.com/";
-const AVATAR_SRC = "/sam/photos/lily-avatar.svg";
+const AVATAR_SRC = asset("/sam/photos/lily-avatar.svg");
 export const THUMB_WIDTH = 480;
 
 // The shared photo library (components/os/photo-library.ts). Social counts stay at zero.

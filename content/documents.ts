@@ -1,4 +1,5 @@
 import type { Document } from "./types";
+import { asset } from "@/lib/asset";
 
 // Reference letters and certificates, shown as PDFs in Finder.
 // Remove private details (birth date, private phone numbers or emails) before
@@ -19,7 +20,7 @@ export const documents: Document[] = [
     issuer: "EF Education First International AG",
     date: "2025",
     folder: "references",
-    file: "/sam/documents/reference-ef.pdf",
+    file: asset("/sam/documents/reference-ef.pdf"),
     language: "en",
     overlay: [
       {
@@ -135,7 +136,7 @@ export const documents: Document[] = [
     issuer: "Brian Brennan, EF Education First",
     date: "2025",
     folder: "references",
-    file: "/sam/documents/reference-ef-engineering-lead.pdf",
+    file: asset("/sam/documents/reference-ef-engineering-lead.pdf"),
     language: "en",
     overlay: [
       {
@@ -188,7 +189,7 @@ export const documents: Document[] = [
     issuer: "Bernardo Santos Madruga, NTT Data",
     date: "2022",
     folder: "references",
-    file: "/sam/documents/reference-ntt-data.pdf",
+    file: asset("/sam/documents/reference-ntt-data.pdf"),
     language: "en",
     overlay: [
       {

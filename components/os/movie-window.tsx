@@ -1,12 +1,13 @@
 "use client";
 
 import { CustomVideo } from "@/components/hoc/CustomVideo";
+import { asset } from "@/lib/asset";
 
 export const INTRO_MOVIE = {
   label: "Intro.mov",
   // TODO(sam): record the intro video (60 to 90 s) and a cover frame.
-  src: "/sam/intro.mp4",
-  poster: "/sam/intro-cover.svg",
+  src: asset("/sam/intro.mp4"),
+  poster: asset("/sam/intro-cover.svg"),
 } as const;
 
 // QuickTime-style player for Intro.mov. CustomVideo owns the analytics events.
