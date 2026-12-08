@@ -189,8 +189,12 @@ html:has(.cv-root) body {
   top: -4.99pt; /* 15.5 in the master */
 }
 
-/* Bullets: Arial dot, hanging indent, justified with the last line left.
-   Glyph at 67.12, text at 85.12 (work: 73.87 and 91.87). */
+/* Bullets: a drawn dot, hanging indent, justified with the last line left.
+   Glyph origin at 67.12, text at 85.12 (work: 73.87 and 91.87), so the
+   origin is always 18pt left of the text. The template uses Arial's U+25CF
+   at 10.5pt, which Linux lacks. Its outline in em/2048: x 178 to 1059,
+   y 137 to 1018, so a 4.517pt dot starting 0.913pt right of the origin
+   and 0.702pt above the baseline (checked against the master PDF). */
 .cv-sheet ul {
   margin: 0;
   padding: 0;
@@ -204,19 +208,21 @@ html:has(.cv-root) body {
   text-align: justify;
 }
 
+/* An empty inline block sits with its bottom margin edge on the baseline,
+   so margin-bottom lifts the dot. The horizontal margins add up to zero:
+   the text keeps its position. */
 .cv-sheet li::before {
-  content: "\25CF";
-  position: absolute;
-  left: -3.75pt;
-  font-family: Arial, sans-serif;
+  content: "";
+  display: inline-block;
+  width: 4.517pt;
+  height: 4.517pt;
+  margin: 0 12.57pt 0.702pt -17.087pt;
+  border-radius: 50%;
+  background: var(--cv-text);
 }
 
 .cv-job li {
   padding-left: 21pt;
-}
-
-.cv-job li::before {
-  left: 3pt;
 }
 
 .cv-section-highlights li:nth-last-child(-n + 2),

@@ -203,3 +203,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As someone working on the site, I want the CV download to work on the dev server, so testing locally shows what visitors get.
 - Acceptance: `npm run dev` copies the last built CV PDFs into `public/sam/cv` (ignored by git) and says when they were built; without a build it explains what to run.
+
+## f-045 · CV bullets without Arial
+- Status: done
+- Story: As Sam, I want the CV PDFs to look the same wherever they are built, so a build on Linux or in CI gives the CV I send.
+- Acceptance: the bullet dot is drawn in CSS with the size and place of Arial's U+25CF at 10.5 pt from the template spec; text positions unchanged; all 15 PDFs still two pages at the same spacing levels.
