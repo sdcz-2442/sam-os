@@ -6,3 +6,5 @@ next-env.d.ts
 .env*.local
 .claude/
 content/backlog.json
+# Copied from out/ for the dev server (scripts/dev-cv-pdfs.mjs)
+public/sam/cv/
