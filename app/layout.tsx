@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Analytics from "@/components/analytics";
 import ConsoleArt from "@/components/os/console-art";
 import { profile } from "@/content";
 import { HTML_LANG, DEFAULT_LANGUAGE, tr } from "@/lib/i18n";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang={HTML_LANG[DEFAULT_LANGUAGE]} suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
         <ConsoleArt />
+        <Analytics />
         {children}
       </body>
     </html>

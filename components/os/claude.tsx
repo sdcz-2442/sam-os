@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useReducedMotion } from "motion/react";
 import { claudeSuggestions } from "@/content";
+import { trackEvent } from "@/lib/analytics";
 import { tr, tx, type Language } from "@/lib/i18n";
 import { classifyPrompt, type ChatIntent } from "./chat-intent";
 import {
@@ -258,6 +259,8 @@ const ClaudeApp = () => {
     matrixLine >= 0 ? (tr(MATRIX_LINES, language)[matrixLine] ?? "").slice(0, matrixLength) : "";
 
   const start = (nextRun: Run) => {
+    // Only the suggestion or the kind of question, never what was typed.
+    trackEvent("claude_question", nextRun.kind === "suggestion" ? { suggestion: nextRun.id } : { intent: nextRun.intent });
     setRun(nextRun);
     setDraft("");
     setAnswerLength(0);

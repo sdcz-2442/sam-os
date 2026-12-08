@@ -14,6 +14,12 @@ export interface Profile {
   cvPhoto: string;
   socials: { linkedin?: string; github?: string };
   siteUrl: string;
+  analytics: {
+    // Umami Cloud website id. Empty: no analytics script at all.
+    umamiWebsiteId: string;
+    // Anonymous visit counter in the browser, described in the privacy notice.
+    returningVisitors: boolean;
+  };
 }
 
 export interface SkillGroup {

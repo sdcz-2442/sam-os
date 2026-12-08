@@ -20,4 +20,9 @@ export const profile: Profile = {
   },
   // TODO: final URL once the repo name or the domain is decided
   siteUrl: "https://sdcz-2442.github.io",
+  analytics: {
+    // TODO: website id from Umami Cloud once the domain is set
+    umamiWebsiteId: "",
+    returningVisitors: true,
+  },
 };
