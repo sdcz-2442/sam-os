@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import HomeIndicatorSpacer from "./home-indicator-spacer";
+import { asset } from "@/lib/asset";
 
 type AgeGateStatus = "asking" | "allowed" | "denied";
 
@@ -62,7 +63,7 @@ const posts: FeedPost[] = [
     time: "3h",
     text: "IS THIS REAL??? 😳😳 My neighbor Dennis showed me this at the BBQ and I have not slept since. Somebody who knows computers PLEASE tell me if this is real or not. Sharing just in case. AMEN 🙏🙏",
     image: {
-      src: "/os/facebook/trumpet-cat.jpg",
+      src: asset("/os/facebook/trumpet-cat.jpg"),
       alt: "A tabby cat standing on its hind legs on a porch, playing a trumpet, while a man walks out of the house behind it",
       width: 336,
       height: 595,
@@ -89,7 +90,7 @@ const posts: FeedPost[] = [
     description:
       "Genuine animal print leather couch set. 2 sofas + matching ottoman. The pattern came like that from the factory. Very rare, you won't find this anywhere else. NO LOWBALLERS, I know what I have. Cash only, pick up only, not helping you load it. Don't ask if it's still available, if the post is up it's available.",
     image: {
-      src: "/os/facebook/animal-print-couch.jpg",
+      src: asset("/os/facebook/animal-print-couch.jpg"),
       alt: "Two black leather sofas and an ottoman with the leather peeled away into a cracked, animal-print-like pattern",
       width: 750,
       height: 712,

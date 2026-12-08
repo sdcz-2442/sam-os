@@ -113,39 +113,40 @@ import {
   type OsLanguage,
 } from "./os-i18n";
 import { HTML_LANG, tr } from "@/lib/i18n";
+import { asset } from "@/lib/asset";
 
 const apps = [
-  { id: "notes", name: "Notes", icon: "/os/doc-icons/notes.png" },
-  { id: "photos", name: "Photos", icon: "/os/doc-icons/photos.png" },
-  { id: "mail", name: "Mail", icon: "/os/doc-icons/mail.png" },
-  { id: "youtube", name: "YouTube", icon: "/os/doc-icons/youtube.svg" },
-  { id: "spotify", name: "Spotify", icon: "/os/doc-icons/spotify.svg" },
-  { id: "terminal", name: "Terminal", icon: "/os/doc-icons/terminal.svg" },
+  { id: "notes", name: "Notes", icon: asset("/os/doc-icons/notes.png") },
+  { id: "photos", name: "Photos", icon: asset("/os/doc-icons/photos.png") },
+  { id: "mail", name: "Mail", icon: asset("/os/doc-icons/mail.png") },
+  { id: "youtube", name: "YouTube", icon: asset("/os/doc-icons/youtube.svg") },
+  { id: "spotify", name: "Spotify", icon: asset("/os/doc-icons/spotify.svg") },
+  { id: "terminal", name: "Terminal", icon: asset("/os/doc-icons/terminal.svg") },
   {
     id: "activity-monitor",
     name: "Activity Monitor",
-    icon: "/os/doc-icons/activity-monitor.svg",
+    icon: asset("/os/doc-icons/activity-monitor.svg"),
   },
-  { id: "freeform", name: "Freeform", icon: "/os/doc-icons/freeform.svg" },
-  { id: "reminders", name: "Reminders", icon: "/os/doc-icons/reminders.svg" },
-  { id: "settings", name: "Settings", icon: "/os/doc-icons/settings.svg" },
-  { id: "weather", name: "Weather", icon: "/os/doc-icons/weather.svg" },
-  { id: "claude", name: "Claude", icon: "/os/doc-icons/claude.svg" },
-  { id: "instagram", name: "Instagram", icon: "/os/doc-icons/instagram.svg" },
-  { id: "facebook", name: "Facebook", icon: "/os/doc-icons/facebook.svg" },
+  { id: "freeform", name: "Freeform", icon: asset("/os/doc-icons/freeform.svg") },
+  { id: "reminders", name: "Reminders", icon: asset("/os/doc-icons/reminders.svg") },
+  { id: "settings", name: "Settings", icon: asset("/os/doc-icons/settings.svg") },
+  { id: "weather", name: "Weather", icon: asset("/os/doc-icons/weather.svg") },
+  { id: "claude", name: "Claude", icon: asset("/os/doc-icons/claude.svg") },
+  { id: "instagram", name: "Instagram", icon: asset("/os/doc-icons/instagram.svg") },
+  { id: "facebook", name: "Facebook", icon: asset("/os/doc-icons/facebook.svg") },
   {
     id: "linkedin",
     name: "LinkedIn",
-    icon: "/os/doc-icons/linkedin.svg",
+    icon: asset("/os/doc-icons/linkedin.svg"),
     href: profile.socials.linkedin ?? "https://www.linkedin.com/",
   },
   {
     id: "github",
     name: "GitHub",
-    icon: "/os/doc-icons/github.svg",
+    icon: asset("/os/doc-icons/github.svg"),
     href: profile.socials.github ?? "https://github.com/",
   },
-  { id: "trash", name: "Trash", icon: "/os/doc-icons/trash.png" },
+  { id: "trash", name: "Trash", icon: asset("/os/doc-icons/trash.png") },
 ] as const;
 
 type DockApp = (typeof apps)[number];
@@ -1763,7 +1764,7 @@ function AppWindow({
   return (
     <WindowShell title={chrome.trash} onClose={onClose} {...stackProps}>
       <div className="empty-trash">
-        <img src="/os/doc-icons/trash.png" alt="" />
+        <img src={asset("/os/doc-icons/trash.png")} alt="" />
         <h2>{chrome.trashEmpty}</h2>
         <p>{chrome.trashHint}</p>
       </div>
@@ -1771,7 +1772,7 @@ function AppWindow({
   );
 }
 
-const PDF_ICON = "/os/doc-icons/pdf.svg";
+const PDF_ICON = asset("/os/doc-icons/pdf.svg");
 const folderTitle = (folder: FolderId, language: OsLanguage) => {
   const chrome = osChrome(language);
   if (folder === "projects") return chrome.projects;
@@ -4558,7 +4559,7 @@ type MemeImage = {
 const memeImages = [
   {
     id: "iq-image",
-    src: "/os/iq-bell-curve.jpg",
+    src: asset("/os/iq-bell-curve.jpg"),
     label: "meme.jpg",
     alt: "IQ score bell curve, with a smiling face at the low end, a crying face at the average, and a hooded face at the high end.",
     ratio: 1024 / 757,
@@ -4566,7 +4567,7 @@ const memeImages = [
   },
   {
     id: "smart-rich-image",
-    src: "/os/so-smart-why-not-rich.jpg",
+    src: asset("/os/so-smart-why-not-rich.jpg"),
     label: "meme 2.jpg",
     alt: "MIT Technology Review headline: “If you’re so smart, why aren’t you rich? Turns out you’re fucking stupid.”",
     ratio: 896 / 829,
@@ -4574,7 +4575,7 @@ const memeImages = [
   },
   {
     id: "sketch-image",
-    src: "/os/sketch.svg",
+    src: asset("/os/sketch.svg"),
     label: "Sketch.png",
     alt: "A blank canvas to draw on with the markup tools.",
     ratio: 1200 / 800,
@@ -5789,7 +5790,7 @@ const MobileHomePages = ({ pages }: { pages: ReactNode[] }) => {
 const DesktopIcon = ({
   id,
   label,
-  icon = "/os/doc-icons/folder.png",
+  icon = asset("/os/doc-icons/folder.png"),
   variant = "folder",
   selected,
   position,
@@ -6672,13 +6673,13 @@ const describeMinimizedWindow = (
     };
   }
   if (content.kind === "settings") {
-    return { id, label: "System Settings", icon: "/os/doc-icons/settings.svg", variant: "paper" };
+    return { id, label: "System Settings", icon: asset("/os/doc-icons/settings.svg"), variant: "paper" };
   }
   if (content.kind === "about-mac") {
     return { id, label: "About This Mac", variant: "paper" };
   }
   if (content.kind === "terminal") {
-    return { id, label: "Terminal", icon: "/os/doc-icons/terminal.svg", variant: "dark" };
+    return { id, label: "Terminal", icon: asset("/os/doc-icons/terminal.svg"), variant: "dark" };
   }
   if (content.kind === "movie") {
     return { id, label: INTRO_MOVIE.label, preview: INTRO_MOVIE.poster, variant: "dark" };
@@ -6696,7 +6697,7 @@ const describeMinimizedWindow = (
     return {
       id,
       label: folderTitle(content.folder, language),
-      icon: "/os/doc-icons/folder.png",
+      icon: asset("/os/doc-icons/folder.png"),
       variant: "paper",
     };
   }
@@ -7564,19 +7565,19 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
             />
             <MobileFolderLauncher
               label={chrome.projects}
-              icon="/os/doc-icons/folder.png"
+              icon={asset("/os/doc-icons/folder.png")}
               onOpen={handleOpenProjectsFolder}
             />
             <MobileFolderLauncher
               label={chrome.certificationsShort}
               launcherKey="certifications-folder"
-              icon="/os/doc-icons/folder.png"
+              icon={asset("/os/doc-icons/folder.png")}
               onOpen={handleOpenCertificationsFolder}
             />
             <MobileFolderLauncher
               label={chrome.references}
               launcherKey="references-folder"
-              icon="/os/doc-icons/folder.png"
+              icon={asset("/os/doc-icons/folder.png")}
               onOpen={handleOpenReferencesFolder}
             />
             <MobileFolderLauncher
@@ -7592,7 +7593,7 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
             <MobileFolderLauncher
               label={chrome.secret}
               launcherKey="folder"
-              icon="/os/doc-icons/folder.png"
+              icon={asset("/os/doc-icons/folder.png")}
               onOpen={handleOpenSecretFolder}
             />
           </Fragment>,

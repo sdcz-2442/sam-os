@@ -213,3 +213,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter, I want links, previews and the sitemap to point to the address I can actually open.
 - Acceptance: the site URL is https://sdcz-2442.github.io/sam-os; the sitemap, canonical link and share image use it; a build with the base path /sam-os loads its assets and CV PDFs from there.
+
+## f-047 · Images and files under the Pages path
+- Status: done
+- Story: As a visitor of the live site, I want every icon, photo, video and document to load, not only the wallpaper.
+- Acceptance: every public file path goes through `asset()` where it is defined (also project and photo files from content/); `asset()` leaves paths that already carry the base path alone; with the base path /sam-os, no request for a site file fails except files that do not exist yet.
