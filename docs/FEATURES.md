@@ -198,3 +198,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter, I want Sam's CV from this site to look exactly like the one she sends, so both read as the same document.
 - Acceptance: header, photo, icons, bullets and spacing placed in points from her template spec; Lucide icons with their licence; a sharper photo; the master spacing where it fits two A4 pages, tighter fallbacks only where a language needs them.
+
+## f-044 · CV download on the dev server
+- Status: done
+- Story: As someone working on the site, I want the CV download to work on the dev server, so testing locally shows what visitors get.
+- Acceptance: `npm run dev` copies the last built CV PDFs into `public/sam/cv` (ignored by git) and says when they were built; without a build it explains what to run.

@@ -1,3 +1,6 @@
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
+import { copyBuiltCvPdfs } from "./scripts/dev-cv-pdfs.mjs";
+
 /** @type {import('next').NextConfig} */
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
 
@@ -10,4 +13,7 @@ const nextConfig = {
   images: { unoptimized: true },
 };
 
-export default nextConfig;
+export default function config(phase) {
+  if (phase === PHASE_DEVELOPMENT_SERVER) copyBuiltCvPdfs();
+  return nextConfig;
+}
