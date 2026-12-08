@@ -208,3 +208,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As Sam, I want the CV PDFs to look the same wherever they are built, so a build on Linux or in CI gives the CV I send.
 - Acceptance: the bullet dot is drawn in CSS with the size and place of Arial's U+25CF at 10.5 pt from the template spec; text positions unchanged; all 15 PDFs still two pages at the same spacing levels.
+
+## f-046 · Site address on GitHub Pages
+- Status: done
+- Story: As a recruiter, I want links, previews and the sitemap to point to the address I can actually open.
+- Acceptance: the site URL is https://sdcz-2442.github.io/sam-os; the sitemap, canonical link and share image use it; a build with the base path /sam-os loads its assets and CV PDFs from there.
