@@ -3,7 +3,16 @@ node_modules
 out/
 tsconfig.tsbuildinfo
 next-env.d.ts
-.env*.local
+# Secrets never belong in the repo: env files, keys, certificates, tokens.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
 .claude/
 content/backlog.json
 # Copied from out/ for the dev server (scripts/dev-cv-pdfs.mjs)
