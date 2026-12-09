@@ -218,3 +218,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a visitor of the live site, I want every icon, photo, video and document to load, not only the wallpaper.
 - Acceptance: every public file path goes through `asset()` where it is defined (also project and photo files from content/); `asset()` leaves paths that already carry the base path alone; with the base path /sam-os, no request for a site file fails except files that do not exist yet.
+
+## f-048 · Keep secrets out of the repo
+- Status: done
+- Story: As Sam, I want no token, key or password ever to reach the public repo, even by mistake.
+- Acceptance: git ignores env files (except `.env.example`), keys, certificates, `.npmrc` and `.netrc`; the deploy uses no secrets at all.
