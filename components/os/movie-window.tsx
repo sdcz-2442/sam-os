@@ -30,7 +30,7 @@ export function IntroVideo(props: IntroVideoProps) {
 export default function MoviePlayer({ onPlay }: { onPlay: () => void }) {
   return (
     <div className="movie-player">
-      <IntroVideo title={INTRO_MOVIE.label} controls playsInline preload="metadata" onPlay={onPlay} />
+      <IntroVideo title={INTRO_MOVIE.label} controls autoPlay playsInline preload="auto" onPlay={onPlay} />
     </div>
   );
 }

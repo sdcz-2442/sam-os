@@ -21,6 +21,7 @@ export const CustomVideo = ({
   onTimeUpdate,
   onEnded,
   onVolumeChange,
+  autoPlay = false,
   ...props
 }: CustomVideoProps) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -29,21 +30,41 @@ export const CustomVideo = ({
   const finalSrc = asset(src);
 
   const trackedMilestones = useRef(new Set<number>());
-  const autoPlay = props.autoPlay ?? false;
+  const startMuted = props.muted ?? false;
 
+  // autoPlay: start as soon as the player is on screen. Players open from a
+  // click, so the browser normally lets them start with sound; if it refuses,
+  // start muted and let the visitor unmute. Videos passed `muted` stay muted.
+  // Leaving the screen pauses the video, coming back resumes it, but only when
+  // it was this observer that paused it.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !autoPlay) return;
 
-    video.muted = true;
-    wasMutedRef.current = true;
+    let started = false;
+    let pausedOffScreen = false;
+
+    const start = () => {
+      started = true;
+      video.muted = startMuted;
+      wasMutedRef.current = startMuted;
+      video.play().catch((error: unknown) => {
+        if (startMuted || (error as DOMException | null)?.name !== "NotAllowedError") return;
+        video.muted = true;
+        wasMutedRef.current = true;
+        video.play().catch(() => {});
+      });
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
+            if (!started) start();
+            else if (pausedOffScreen) video.play().catch(() => {});
+            pausedOffScreen = false;
+          } else if (!video.paused) {
+            pausedOffScreen = true;
             video.pause();
           }
         }
@@ -53,7 +74,7 @@ export const CustomVideo = ({
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, [autoPlay, finalSrc]);
+  }, [autoPlay, finalSrc, startMuted]);
 
   const videoName = useMemo(() => {
     if (title) return title;

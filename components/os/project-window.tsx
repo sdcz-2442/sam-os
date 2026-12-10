@@ -35,6 +35,7 @@ export default function ProjectDocument({ project }: { project: Project }) {
             src={project.video}
             poster={project.images[1] ?? cover}
             controls
+            autoPlay
             playsInline
             muted
             loop
