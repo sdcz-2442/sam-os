@@ -1,4 +1,5 @@
 import { profile } from "@/content";
+import { readStorage, readStorageJson, writeStorage } from "@/lib/storage";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 
 // Cookieless analytics with Umami Cloud (see the privacy notice in content/privacy.ts).
@@ -64,37 +65,26 @@ interface StoredVisits {
 }
 
 const readStoredVisits = (): StoredVisits | null => {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(VISITS_KEY) ?? "null");
-    if (!value || typeof value !== "object") return null;
-    const { count, last, ref } = value as Record<string, unknown>;
-    if (typeof count !== "number" || typeof last !== "string") return null;
-    return { count, last, ref: readRef(typeof ref === "string" ? ref : undefined) };
-  } catch {
-    return null;
-  }
+  const value = readStorageJson(VISITS_KEY);
+  if (!value || typeof value !== "object") return null;
+  const { count, last, ref } = value as Record<string, unknown>;
+  if (typeof count !== "number" || typeof last !== "string") return null;
+  return { count, last, ref: readRef(typeof ref === "string" ? ref : undefined) };
 };
 
 // Counts this visit and returns what Umami gets: visit number, days since the
 // last visit and the remembered ref. Returns isNew false on a reload.
 const countVisit = (urlRef: string | undefined) => {
   const stored = readStoredVisits();
-  let isNew = true;
-  try {
-    isNew = sessionStorage.getItem(SESSION_KEY) !== "1";
-    sessionStorage.setItem(SESSION_KEY, "1");
-  } catch {
-    // Storage blocked: every page load counts as a visit.
-  }
+  // Storage blocked: every page load counts as a visit.
+  const isNew = readStorage(SESSION_KEY, "session") !== "1";
+  writeStorage(SESSION_KEY, "1", "session");
   const today = new Date().toISOString().slice(0, 10);
   const visit = (stored?.count ?? 0) + (isNew ? 1 : 0);
   const gapDays = stored && isNew ? Math.max(0, Math.round((Date.parse(today) - Date.parse(stored.last)) / DAY)) : undefined;
   const ref = urlRef ?? stored?.ref;
-  try {
-    localStorage.setItem(VISITS_KEY, JSON.stringify({ count: visit, last: today, ...(ref ? { ref } : {}) }));
-  } catch {
-    // Storage blocked: nothing is remembered.
-  }
+  // Storage blocked: nothing is remembered.
+  writeStorage(VISITS_KEY, JSON.stringify({ count: visit, last: today, ...(ref ? { ref } : {}) }));
   return { isNew, data: { ref, visit, gap_days: gapDays } };
 };
 

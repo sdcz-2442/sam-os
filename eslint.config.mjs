@@ -10,6 +10,23 @@ const config = [
     },
   },
   {
+    // Blocked storage throws on every access; lib/storage.ts catches that.
+    files: ["**/*.{ts,tsx,js,mjs}"],
+    ignores: ["lib/storage.ts", "scripts/**"],
+    rules: {
+      "no-restricted-globals": [
+        "error",
+        { name: "localStorage", message: "Use readStorage/writeStorage from @/lib/storage." },
+        { name: "sessionStorage", message: "Use readStorage/writeStorage from @/lib/storage." },
+      ],
+      "no-restricted-properties": [
+        "error",
+        { object: "window", property: "localStorage", message: "Use readStorage/writeStorage from @/lib/storage." },
+        { object: "window", property: "sessionStorage", message: "Use readStorage/writeStorage from @/lib/storage." },
+      ],
+    },
+  },
+  {
     // Ported from asierbayonOS. These files read refs in render helpers and sync
     // state in effects on purpose (drag bookkeeping, media handshakes). The rules
     // are relaxed only here; new files keep them on.
