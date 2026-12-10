@@ -1,0 +1,138 @@
+/* Crash screen (components/os/blue-screen.tsx). Self contained: global-error
+   renders it without the root layout, so it brings its own fonts and colours. */
+.bsod {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: auto;
+  background: #1749c6;
+  color: #fff;
+  font-family: var(--font-geist-sans), "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  padding: max(2rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+}
+
+.bsod-inner {
+  width: min(52rem, 100%);
+  margin: 0 auto;
+}
+
+.bsod-face {
+  margin: 0 0 1.5rem;
+  font-size: clamp(5rem, 14vw, 10rem);
+  line-height: 1;
+  font-weight: 300;
+}
+
+.bsod-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.bsod-line,
+.bsod-progress {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 300;
+}
+
+.bsod-progress {
+  font-variant-numeric: tabular-nums;
+}
+
+.bsod-details {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.bsod-details p {
+  margin: 0 0 0.4rem;
+}
+
+.bsod-seal {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  padding: 0.6rem;
+  background: #fff;
+}
+
+.bsod a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.bsod-code {
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  opacity: 0.9;
+}
+
+.bsod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bsod-actions.is-ready {
+  opacity: 1;
+}
+
+.bsod-restart {
+  font: inherit;
+  font-size: 1rem;
+  color: #1749c6;
+  background: #fff;
+  border: 0;
+  padding: 0.6rem 1.4rem;
+  cursor: pointer;
+}
+
+.bsod-restart:focus-visible,
+.bsod a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.bsod-any-key {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* Phones have no keyboard to press. */
+@media (hover: none) and (pointer: coarse) {
+  .bsod-any-key {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .bsod-details {
+    flex-direction: column;
+  }
+
+  .bsod-seal {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsod-actions {
+    transition: none;
+  }
+}
