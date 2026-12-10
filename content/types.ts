@@ -84,8 +84,8 @@ export interface Document {
   file: string;
   // The language the original is written in.
   language: Language;
-  // Optional translation laid over the page, shown on request and marked as
-  // unofficial (see components/os/lens-overlay.tsx).
+  // Optional translation laid over the page, shown first to visitors in another
+  // language and marked as a translation (see components/os/lens-overlay.tsx).
   overlay?: OverlayBlock[];
 }
 
