@@ -209,6 +209,9 @@
 .preview-doc {
   height: 100%;
   min-height: 0;
+  /* As a flex item it would otherwise grow to its toolbar's natural width and
+     push the page past a phone screen; the issuer name shortens instead. */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   background: #e9e9ec;
@@ -226,6 +229,7 @@
   font-weight: 500;
 }
 .preview-toolbar span {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
