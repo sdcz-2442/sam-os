@@ -1,6 +1,7 @@
 "use client";
 
 import { CustomVideo } from "@/components/hoc/CustomVideo";
+import { INTRO_VIDEO_ID, IntroVideo } from "./movie-window";
 
 import {
   useEffect,
@@ -632,17 +633,29 @@ export default function YouTubeApp({
         <section className="yt-watch-primary" aria-label={video.title}>
           {isLocalVideo(video) ? (
             <div className="yt-player yt-local-player">
-              <CustomVideo
-                key={video.videoId}
-                src={video.localSrc ?? ""}
-                poster={video.thumbnail}
-                title={video.title}
-                controls
-                autoPlay
-                playsInline
-                onPlay={onClaimPlayback}
-                onEnded={onReleasePlayback}
-              />
+              {video.videoId === INTRO_VIDEO_ID ? (
+                <IntroVideo
+                  key={video.videoId}
+                  title={video.title}
+                  controls
+                  autoPlay
+                  playsInline
+                  onPlay={onClaimPlayback}
+                  onEnded={onReleasePlayback}
+                />
+              ) : (
+                <CustomVideo
+                  key={video.videoId}
+                  src={video.localSrc ?? ""}
+                  poster={video.thumbnail}
+                  title={video.title}
+                  controls
+                  autoPlay
+                  playsInline
+                  onPlay={onClaimPlayback}
+                  onEnded={onReleasePlayback}
+                />
+              )}
             </div>
           ) : (
           <VideoPlayer

@@ -14,6 +14,7 @@ export { photos, type Photo, type Album } from "./photos";
 export { places, type Place } from "./places";
 export { privacySections, privacyTitle, privacyUpdated, type PrivacySection } from "./privacy";
 export { claudeSuggestions, type ClaudeSuggestion } from "./claude";
+export { intro, INTRO_TIMES, introTimeAt, introVideoSrc, introPosterSrc, type IntroTime, type IntroStep } from "./intro";
 export {
   focusProfiles,
   FOCUS_ROUTES,

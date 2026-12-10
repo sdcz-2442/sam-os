@@ -1,0 +1,19 @@
+{
+  "hash": "cfafe98a5dcc9b9a",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "ca",
+    "it"
+  ],
+  "times": [
+    "morning",
+    "afternoon",
+    "evening",
+    "night"
+  ]
+}

@@ -238,3 +238,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a visitor poking around the menu bar, I want "Window" to do something surprising, so the OS rewards curiosity.
 - Acceptance: "Window" links to /window, which shows the blue screen with stop code WINDOW_NOT_FOUND (404); Restart or any key returns to the desktop; /window is not indexed; crash and 404 render the same `BlueScreen` component, so a change to one changes both.
+
+## f-052 · Intro.mov as a recorded slideshow
+- Status: done
+- Story: As a recruiter, I want a short film that tells me who Sam is, what she has built and how to reach her, so I know in a minute why to call her.
+- Acceptance: a 70 s film of 11 slides (hello with her photo, promise, numbers, journey, projects, toolbox, engineering and product, how she works with Brian's quote, greeting, off the keyboard, contact with "available now"), all text from `content/` in five languages; the greeting slide greets in all five languages for the visitor's time of day (night: "Still up?"); `npm run intro:video` records one MP4 per language and time of day plus a cover per language into `public/sam/intro/` and skips when nothing changed; the desktop Intro.mov, the YouTube upload and the Don't Open folder play the file for the visitor's language and clock; the desktop icon keeps the seal; `/intro/<language>` is not indexed.

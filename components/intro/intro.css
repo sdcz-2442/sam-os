@@ -1,0 +1,473 @@
+/* Intro.mov frames, 1920×1080. Same blues as the wallpaper. */
+.intro-film {
+  --ink: #f4f8fc;
+  --muted: rgba(226, 238, 250, 0.72);
+  --accent: #8fd3ff;
+  --warm: #ffd38a;
+  --line: rgba(143, 211, 255, 0.28);
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0a1a2b;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.intro-film h1,
+.intro-film h2,
+.intro-film p,
+.intro-film ul,
+.intro-film blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+.intro-film ul {
+  list-style: none;
+}
+
+.intro-glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 45% at calc(20% + var(--drift) * 40%) 30%, rgba(47, 111, 159, 0.75), transparent 70%),
+    radial-gradient(35% 40% at calc(85% - var(--drift) * 30%) 75%, rgba(124, 196, 232, 0.35), transparent 70%),
+    radial-gradient(30% 30% at 50% calc(110% - var(--drift) * 40%), rgba(255, 211, 138, 0.12), transparent 70%);
+}
+
+.intro-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 150px 140px;
+}
+
+.intro-photo {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.intro-kicker {
+  margin-bottom: 64px !important;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.intro-section {
+  width: 100%;
+}
+
+/* 1 Hello */
+.intro-hello {
+  display: flex;
+  align-items: center;
+  gap: 110px;
+}
+.intro-hello h1 {
+  font-size: 140px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.intro-hello p {
+  margin-top: 36px !important;
+  max-width: 900px;
+  font-size: 48px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+/* 2 Promise */
+.intro-promise {
+  max-width: 1500px;
+}
+.intro-promise h1 {
+  font-size: 104px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.intro-promise h1 span {
+  display: inline-block;
+  white-space: pre;
+}
+.intro-promise p {
+  margin-top: 56px !important;
+  font-size: 44px;
+  color: var(--accent);
+}
+
+/* 3 Numbers */
+.intro-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+.intro-numbers strong {
+  display: block;
+  font-size: 210px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--warm);
+  font-variant-numeric: tabular-nums;
+}
+.intro-numbers span {
+  display: block;
+  margin-top: 20px;
+  font-size: 40px;
+  color: var(--muted);
+}
+
+/* 4 Journey */
+.intro-journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 36px;
+  padding-top: 60px;
+}
+.intro-journey > .intro-journey-line {
+  position: absolute;
+  top: 13px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--warm));
+  transform-origin: left;
+}
+.intro-journey > div:not(.intro-journey-line) {
+  position: relative;
+}
+.intro-journey i {
+  position: absolute;
+  top: -60px;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0a1a2b;
+  border: 5px solid var(--accent);
+}
+.intro-journey .is-now i {
+  background: var(--warm);
+  border-color: var(--warm);
+}
+.intro-journey b {
+  display: block;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--warm);
+}
+.intro-journey strong {
+  display: block;
+  margin-top: 18px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.intro-journey span {
+  display: block;
+  margin-top: 12px;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+/* 5 Built */
+.intro-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.intro-cards > div {
+  min-height: 420px;
+  padding: 52px 48px;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid var(--line);
+}
+.intro-cards b {
+  font-size: 34px;
+  color: var(--warm);
+}
+.intro-cards strong {
+  display: block;
+  margin-top: 40px;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.intro-cards span {
+  display: block;
+  margin-top: 28px;
+  font-size: 32px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* 6 Toolbox */
+.intro-toolbox > div {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 34px;
+}
+.intro-toolbox strong {
+  flex: none;
+  width: 440px;
+  font-size: 34px;
+  font-weight: 600;
+}
+.intro-toolbox ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.intro-toolbox li {
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 28px;
+  white-space: nowrap;
+  background: rgba(143, 211, 255, 0.12);
+  border: 2px solid var(--line);
+}
+
+/* 7 Two hats */
+.intro-hats {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 160px;
+}
+.intro-hats > div {
+  padding: 56px 60px;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid var(--line);
+}
+.intro-hats strong {
+  font-size: 60px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.intro-hats > div:nth-child(2) strong {
+  color: var(--warm);
+}
+.intro-hats ul {
+  margin-top: 36px !important;
+}
+.intro-hats li {
+  font-size: 38px;
+  line-height: 1.3;
+  padding: 12px 0;
+}
+.intro-hats em {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -60px 0 0 -40px;
+  width: 80px;
+  font-size: 110px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* 8 How she works */
+.intro-work {
+  display: grid;
+  grid-template-columns: 640px 1fr;
+  gap: 100px;
+  align-items: center;
+}
+.intro-work li {
+  padding: 22px 0;
+  font-size: 42px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--line);
+}
+.intro-work blockquote p {
+  font-size: 42px;
+  line-height: 1.38;
+  font-style: italic;
+}
+.intro-work blockquote p::before {
+  content: "“";
+  display: block;
+  height: 90px;
+  font-size: 160px;
+  line-height: 1;
+  color: var(--warm);
+}
+.intro-work cite {
+  display: block;
+  margin-top: 36px;
+  font-size: 30px;
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* 9 Greeting */
+.intro-greeting li {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.intro-greeting li.is-first {
+  font-size: 120px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.intro-greeting small {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.intro-greeting p {
+  margin-top: 56px !important;
+  font-size: 40px;
+  color: var(--warm);
+}
+
+/* 9b Off the keyboard */
+.intro-personal-photos {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+.intro-personal-photos img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 32px;
+}
+.intro-personal h1 {
+  font-size: 92px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.intro-personal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 56px !important;
+}
+.intro-personal li {
+  padding: 16px 34px;
+  border-radius: 999px;
+  font-size: 38px;
+  background: rgba(255, 211, 138, 0.14);
+  border: 2px solid rgba(255, 211, 138, 0.4);
+}
+.intro-personal p {
+  margin-top: 64px !important;
+  font-size: 48px;
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* 10 Let's talk */
+.intro-talk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.intro-talk h1 {
+  margin-top: 48px !important;
+  font-size: 150px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.intro-talk p {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 44px !important;
+  font-size: 40px;
+  color: var(--muted);
+}
+.intro-available {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #0a1a2b;
+  background: #7ee2a8;
+}
+.intro-available::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0a5a2e;
+}
+.intro-talk ul {
+  display: flex;
+  gap: 48px;
+  margin-top: 56px !important;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 32px;
+  color: var(--accent);
+}
+
+/* Slide dots */
+.intro-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.intro-dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.intro-dots i.is-done {
+  background: rgba(143, 211, 255, 0.55);
+}
+.intro-dots i.is-current {
+  width: 48px;
+  background: var(--accent);
+}
+
+/* The page that shows the film for recording and previews. */
+.intro-page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
