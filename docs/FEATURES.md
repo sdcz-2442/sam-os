@@ -243,3 +243,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter, I want a short film that tells me who Sam is, what she has built and how to reach her, so I know in a minute why to call her.
 - Acceptance: a 70 s film of 11 slides (hello with her photo, promise, numbers, journey, projects, toolbox, engineering and product, how she works with Brian's quote, greeting, off the keyboard, contact with "available now"), all text from `content/` in five languages; the greeting slide greets in all five languages for the visitor's time of day (night: "Still up?"); `npm run intro:video` records one MP4 per language and time of day plus a cover per language into `public/sam/intro/` and skips when nothing changed; the desktop Intro.mov, the YouTube upload and the Don't Open folder play the file for the visitor's language and clock; the desktop icon keeps the seal; `/intro/<language>` is not indexed.
+
+## f-053 · Videos play when opened
+- Status: done
+- Story: As a visitor who clicks a video, I want it to start right away, with sound, so I do not have to press play a second time.
+- Acceptance: Intro.mov on the desktop and on the phone, the videos in the YouTube app and project videos start playing as soon as their window opens; they start with sound, and only if the browser refuses sound they start muted with the controls to unmute; project videos stay muted previews; a video scrolled out of view pauses and resumes when it comes back, unless the visitor paused it.
