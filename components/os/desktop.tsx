@@ -6673,7 +6673,7 @@ const describeMinimizedWindow = (
     return { id, label: "Terminal", icon: asset("/os/doc-icons/terminal.svg"), variant: "dark" };
   }
   if (content.kind === "movie") {
-    return { id, label: INTRO_MOVIE.label, preview: INTRO_MOVIE.poster, variant: "dark" };
+    return { id, label: INTRO_MOVIE.label, preview: INTRO_MOVIE.icon, variant: "dark" };
   }
   if (content.kind === "preview") {
     const certificate = content.doc.kind === "certificate" ? findCertificate(content.doc.id) : null;
@@ -7473,7 +7473,7 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
         <DesktopIcon
           id="intro-mov"
           label={INTRO_MOVIE.label}
-          icon={INTRO_MOVIE.poster}
+          icon={INTRO_MOVIE.icon}
           variant="picture"
           selected={selected === "intro-mov"}
           position={positionFor(iconPositions, "intro-mov")}
@@ -7544,7 +7544,7 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
               label={chrome.aboutMe}
               badge
               launcherKey="intro-mov"
-              icon={INTRO_MOVIE.poster}
+              icon={INTRO_MOVIE.icon}
               onOpen={handleOpenIntroMovie}
             />
             <MobileFolderLauncher

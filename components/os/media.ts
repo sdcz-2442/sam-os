@@ -1,6 +1,6 @@
-import { profile, projectCover, projects } from "@/content";
+import { introPosterSrc, introVideoSrc, profile, projectCover, projects } from "@/content";
 import { asset } from "@/lib/asset";
-import { INTRO_MOVIE } from "./movie-window";
+import { INTRO_VIDEO_ID } from "./movie-window";
 
 export type NowPlayingTrack = {
   videoId: string;
@@ -247,13 +247,15 @@ const OWNER_AVATAR = withBasePath(profile.photo);
 export const isLocalVideo = (video: NowPlayingTrack) => Boolean(video.localSrc);
 
 // The owner's "uploads": the intro plus every project demo video shipped in public/.
+// The intro's file depends on language and time of day; youtube.tsx plays it
+// through IntroVideo, localSrc only marks it as a local video.
 const ownerIntro: NowPlayingTrack = {
-  videoId: "local:intro",
+  videoId: INTRO_VIDEO_ID,
   title: `Hi, I am ${profile.name}`,
   artist: OWNER_CHANNEL,
   cover: OWNER_AVATAR,
-  localSrc: withBasePath(INTRO_MOVIE.src),
-  thumbnail: withBasePath(INTRO_MOVIE.poster),
+  localSrc: introVideoSrc("en", "morning"),
+  thumbnail: introPosterSrc("en"),
 };
 
 const ownerProjectDemos: YouTubePlaylist = {

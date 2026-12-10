@@ -5,7 +5,7 @@
   "description": "Sam's portfolio, built as an operating system.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/cv-pdf.mjs",
+    "build": "next build && node scripts/cv-pdf.mjs && node scripts/intro-video.mjs --check",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "predev": "node scripts/backlog.mjs",
@@ -13,7 +13,8 @@
     "pretypecheck": "node scripts/backlog.mjs",
     "todo": "node scripts/todo.mjs",
     "new:project": "node scripts/new-project.mjs",
-    "check:style": "node scripts/check-style.mjs"
+    "check:style": "node scripts/check-style.mjs",
+    "intro:video": "node scripts/intro-video.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -35,6 +36,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
+    "ffmpeg-static": "5.3.0",
     "playwright-core": "1.65.2",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.18",
