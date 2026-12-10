@@ -248,3 +248,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a visitor who clicks a video, I want it to start right away, with sound, so I do not have to press play a second time.
 - Acceptance: Intro.mov on the desktop and on the phone, the videos in the YouTube app and project videos start playing as soon as their window opens; they start with sound, and only if the browser refuses sound they start muted with the controls to unmute; project videos stay muted previews; a video scrolled out of view pauses and resumes when it comes back, unless the visitor paused it.
+
+## f-054 · Letters open translated
+- Status: done
+- Story: As a recruiter, I want a reference letter to open in my language, and to see at a glance that it is a translation of an English original.
+- Acceptance: when the visitor's language differs from the letter's and a translation exists, the letter opens with the translation laid over it; "Show original" switches back; the badge reads "Translated version · Original text in English" in the visitor's language and names the letter's real original language.

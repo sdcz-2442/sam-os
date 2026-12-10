@@ -36,15 +36,21 @@ type Labels = {
   page: string;
   showTranslation: string;
   showOriginal: string;
-  unofficial: string;
+  translated: string;
+  originalIn: Record<Language, string>;
 };
 
 const LABELS: Record<Language, Labels> = {
-  en: { download: "Download", loading: "Loading…", failed: "The preview could not load.", page: "Page", showTranslation: "Show translation", showOriginal: "Show original", unofficial: "Translated by Sam · unofficial" },
-  de: { download: "Herunterladen", loading: "Wird geladen…", failed: "Die Vorschau konnte nicht geladen werden.", page: "Seite", showTranslation: "Übersetzung zeigen", showOriginal: "Original zeigen", unofficial: "Übersetzt von Sam · inoffiziell" },
-  es: { download: "Descargar", loading: "Cargando…", failed: "No se ha podido cargar la vista previa.", page: "Página", showTranslation: "Ver traducción", showOriginal: "Ver original", unofficial: "Traducido por Sam · no oficial" },
-  ca: { download: "Baixar", loading: "Carregant…", failed: "No s'ha pogut carregar la previsualització.", page: "Pàgina", showTranslation: "Veure la traducció", showOriginal: "Veure l'original", unofficial: "Traduït per la Sam · no oficial" },
-  it: { download: "Scarica", loading: "Caricamento…", failed: "Impossibile caricare l'anteprima.", page: "Pagina", showTranslation: "Mostra traduzione", showOriginal: "Mostra originale", unofficial: "Tradotto da Sam · non ufficiale" },
+  en: { download: "Download", loading: "Loading…", failed: "The preview could not load.", page: "Page", showTranslation: "Show translation", showOriginal: "Show original", translated: "Translated version",
+    originalIn: { en: "Original text in English", de: "Original text in German", es: "Original text in Spanish", ca: "Original text in Catalan", it: "Original text in Italian" } },
+  de: { download: "Herunterladen", loading: "Wird geladen…", failed: "Die Vorschau konnte nicht geladen werden.", page: "Seite", showTranslation: "Übersetzung zeigen", showOriginal: "Original zeigen", translated: "Übersetzte Fassung",
+    originalIn: { en: "Originaltext auf Englisch", de: "Originaltext auf Deutsch", es: "Originaltext auf Spanisch", ca: "Originaltext auf Katalanisch", it: "Originaltext auf Italienisch" } },
+  es: { download: "Descargar", loading: "Cargando…", failed: "No se ha podido cargar la vista previa.", page: "Página", showTranslation: "Ver traducción", showOriginal: "Ver original", translated: "Versión traducida",
+    originalIn: { en: "Texto original en inglés", de: "Texto original en alemán", es: "Texto original en español", ca: "Texto original en catalán", it: "Texto original en italiano" } },
+  ca: { download: "Baixar", loading: "Carregant…", failed: "No s'ha pogut carregar la previsualització.", page: "Pàgina", showTranslation: "Veure la traducció", showOriginal: "Veure l'original", translated: "Versió traduïda",
+    originalIn: { en: "Text original en anglès", de: "Text original en alemany", es: "Text original en castellà", ca: "Text original en català", it: "Text original en italià" } },
+  it: { download: "Scarica", loading: "Caricamento…", failed: "Impossibile caricare l'anteprima.", page: "Pagina", showTranslation: "Mostra traduzione", showOriginal: "Mostra originale", translated: "Versione tradotta",
+    originalIn: { en: "Testo originale in inglese", de: "Testo originale in tedesco", es: "Testo originale in spagnolo", ca: "Testo originale in catalano", it: "Testo originale in italiano" } },
 };
 
 // Renders every page of a PDF to canvases with pdf.js, so documents look the same
@@ -131,10 +137,11 @@ export default function PreviewDocument({ doc }: { doc: PreviewDoc }) {
   return <DocumentView key={certificate.id} document={certificate} labels={labels} language={language} />;
 }
 
-// A reference letter or certificate: the original PDF, and our translation on request
-// when the visitor's language differs from the original.
+// A reference letter or certificate: when the visitor's language differs from the
+// original and a translation exists, the translation is shown first, with a badge
+// naming the original language; the toolbar switches to the original.
 function DocumentView({ document, labels, language }: { document: Document; labels: Labels; language: Language }) {
-  const [showTranslation, setShowTranslation] = useState(false);
+  const [showTranslation, setShowTranslation] = useState(true);
   const src = asset(document.file);
   const translation =
     document.language !== language && document.overlay?.some((block) => block.text[language]) ? document.overlay : undefined;
@@ -162,7 +169,7 @@ function DocumentView({ document, labels, language }: { document: Document; labe
         <div className="lens-page">
           <PdfPages key={src} src={src} labels={labels} />
           {isTranslated && translation ? (
-            <LensOverlay blocks={translation} language={language} badge={labels.unofficial} />
+            <LensOverlay blocks={translation} language={language} badge={`${labels.translated} · ${labels.originalIn[document.language]}`} />
           ) : null}
         </div>
       </div>
