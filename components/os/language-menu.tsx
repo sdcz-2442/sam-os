@@ -12,7 +12,7 @@ export default function LanguageMenu() {
   const language = useOsLanguage();
   const setLanguage = useLanguageStore((state) => state.setLanguage);
   const [isOpen, setIsOpen] = useState(false);
-  // The store reads sessionStorage, which the static HTML cannot know about.
+  // The store reads localStorage, which the static HTML cannot know about.
   const isHydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
   const rootRef = useRef<HTMLDivElement>(null);
 

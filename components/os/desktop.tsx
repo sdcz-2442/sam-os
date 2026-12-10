@@ -114,6 +114,7 @@ import {
 } from "./os-i18n";
 import { HTML_LANG, tr } from "@/lib/i18n";
 import { asset } from "@/lib/asset";
+import { readStorage, readStorageJson, writeStorage } from "@/lib/storage";
 
 const apps = [
   { id: "notes", name: "Notes", icon: asset("/os/doc-icons/notes.png") },
@@ -3538,7 +3539,7 @@ const subscribeNever = () => () => {};
 const LanguageTile = ({ className, compact = false }: { className: string; compact?: boolean }) => {
   const storedLanguage = useOsLanguage();
   const setLanguage = useLanguageStore((state) => state.setLanguage);
-  // sessionStorage is unknown to the static HTML; render the default until hydrated.
+  // localStorage is unknown to the static HTML; render the default until hydrated.
   const isHydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
   const language = isHydrated ? storedLanguage : "de";
   const { code, title } = languageOption(language);
@@ -4526,25 +4527,21 @@ const createDefaultDesktopPositions = (
 
 
 const readDesktopPositions = (fallback: Record<string, IconPosition>) => {
-  try {
-    const raw = localStorage.getItem(DESKTOP_POSITIONS_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Record<string, Partial<IconPosition>>;
-    const next: Record<string, IconPosition> = { ...fallback };
-    for (const id of Object.keys(fallback)) {
-      const value = parsed[id];
-      if (!value) continue;
-      if (typeof value.x !== "number" || typeof value.y !== "number") continue;
-      if (!Number.isFinite(value.x) || !Number.isFinite(value.y)) continue;
-      next[id] = {
-        x: clamp(value.x, 0, 92),
-        y: clamp(value.y, 0, 88),
-      };
-    }
-    return next;
-  } catch {
-    return null;
+  const parsed = readStorageJson(DESKTOP_POSITIONS_KEY);
+  if (!parsed || typeof parsed !== "object") return null;
+  const saved = parsed as Record<string, Partial<IconPosition> | null | undefined>;
+  const next: Record<string, IconPosition> = { ...fallback };
+  for (const id of Object.keys(fallback)) {
+    const value = saved[id];
+    if (!value || typeof value !== "object") continue;
+    if (typeof value.x !== "number" || typeof value.y !== "number") continue;
+    if (!Number.isFinite(value.x) || !Number.isFinite(value.y)) continue;
+    next[id] = {
+      x: clamp(value.x, 0, 92),
+      y: clamp(value.y, 0, 88),
+    };
   }
+  return next;
 };
 
 type MemeImage = {
@@ -4903,24 +4900,16 @@ const isSavedMark = (value: unknown): value is Mark => {
 };
 
 const readSavedMarks = (storageKey: string): Mark[] => {
-  try {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) {
-      return [];
-    }
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
-    const seen = new Set<number>();
-    return parsed.filter(isSavedMark).filter((mark) => {
-      if (seen.has(mark.id)) return false;
-      seen.add(mark.id);
-      return true;
-    });
-  } catch {
+  const parsed = readStorageJson(storageKey);
+  if (!Array.isArray(parsed)) {
     return [];
   }
+  const seen = new Set<number>();
+  return parsed.filter(isSavedMark).filter((mark) => {
+    if (seen.has(mark.id)) return false;
+    seen.add(mark.id);
+    return true;
+  });
 };
 
 const withoutEmptyText = (marks: Mark[]) =>
@@ -5469,7 +5458,8 @@ const ImageWindow = ({
   };
   const handleSave = () => {
     const nextMarks = withoutEmptyText(marks);
-    localStorage.setItem(meme.markupStorageKey, JSON.stringify(nextMarks));
+    // Kept for this visit even when storage is blocked.
+    writeStorage(meme.markupStorageKey, JSON.stringify(nextMarks));
     setSavedMarks(nextMarks);
     onClose();
   };
@@ -6889,20 +6879,13 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
   }, [osLanguage]);
   const [wallpaper, setWallpaper] = useState<WallpaperId>("default");
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(WALLPAPER_STORAGE_KEY);
-      if (isWallpaperId(stored)) setWallpaper(stored);
-    } catch {
-      // Storage can be blocked; keep the default wallpaper.
-    }
+    const stored = readStorage(WALLPAPER_STORAGE_KEY);
+    if (isWallpaperId(stored)) setWallpaper(stored);
   }, []);
   const handleWallpaperChange = (id: WallpaperId) => {
     setWallpaper(id);
-    try {
-      localStorage.setItem(WALLPAPER_STORAGE_KEY, id);
-    } catch {
-      // Ignore: the choice still applies for this visit.
-    }
+    // The choice still applies for this visit when storage is blocked.
+    writeStorage(WALLPAPER_STORAGE_KEY, id);
   };
   const wallpaperCss = WALLPAPERS.find((option) => option.id === wallpaper)?.css;
   const [selected, setSelected] = useState<string | null>(null);
@@ -7092,21 +7075,18 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
         : defaultDesktopPositions;
     const stored = readDesktopPositions(fallback);
     const hasSquareLayout =
-      localStorage.getItem(SPOTIFY_WIDGET_LAYOUT_KEY) === SPOTIFY_WIDGET_LAYOUT;
+      readStorage(SPOTIFY_WIDGET_LAYOUT_KEY) === SPOTIFY_WIDGET_LAYOUT;
     if (stored && !hasSquareLayout) {
       stored["spotify-widget"] = fallback["spotify-widget"];
     }
-    localStorage.setItem(SPOTIFY_WIDGET_LAYOUT_KEY, SPOTIFY_WIDGET_LAYOUT);
+    writeStorage(SPOTIFY_WIDGET_LAYOUT_KEY, SPOTIFY_WIDGET_LAYOUT);
     setSavedIconPositions(stored);
     setIconPositionsReady(true);
   }, []);
 
   useEffect(() => {
     if (!savedIconPositions) return;
-    localStorage.setItem(
-      DESKTOP_POSITIONS_KEY,
-      JSON.stringify(savedIconPositions),
-    );
+    writeStorage(DESKTOP_POSITIONS_KEY, JSON.stringify(savedIconPositions));
   }, [savedIconPositions]);
 
   const handleOpenProjectsFolder = () => {

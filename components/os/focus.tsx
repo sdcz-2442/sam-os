@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { isFocus, type Focus } from "@/content";
+import { readStorage, writeStorage } from "@/lib/storage";
 
 // The active focus (balanced, dev or tpo) for every window of the desktop.
 const FocusContext = createContext<Focus>("balanced");
@@ -15,12 +16,8 @@ export const useFocus = () => useContext(FocusContext);
 const STORAGE_KEY = "samos-focus";
 const subscribeNever = () => () => {};
 const readStored = (): Focus | null => {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    return isFocus(value) ? value : null;
-  } catch {
-    return null;
-  }
+  const value = readStorage(STORAGE_KEY);
+  return isFocus(value) ? value : null;
 };
 
 // /dev and /tpo set the focus and remember it, so a visitor who comes back
@@ -30,11 +27,8 @@ export const useRememberedFocus = (routeFocus?: Focus): Focus => {
   const stored = useSyncExternalStore(subscribeNever, readStored, () => null);
   useEffect(() => {
     if (!routeFocus) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, routeFocus);
-    } catch {
-      // Storage blocked: the route still shows the right focus.
-    }
+    // Storage blocked: the route still shows the right focus.
+    writeStorage(STORAGE_KEY, routeFocus);
   }, [routeFocus]);
   return routeFocus ?? stored ?? "balanced";
 };

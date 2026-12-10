@@ -228,3 +228,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As Sam, I want to see which parts of the site recruiters open, so I know which applications led to a visit.
 - Acceptance: `analytics.umamiWebsiteId` holds the Umami Cloud website id; the live site loads the Umami script once and sends a page view and the f-024 events; localhost sends nothing; the privacy notice shows its statistics sections.
+
+## f-050 · Survive blocked storage, blue screen on crash
+- Status: done
+- Story: As a visitor whose browser blocks site data, I want SamOS to open anyway; and if something does break, I want a screen that tells me what happened and lets me restart.
+- Acceptance: with localStorage and sessionStorage throwing, the desktop loads and simply forgets settings; all storage goes through `lib/storage.ts` and eslint forbids the globals elsewhere; a render error shows a SamOS blue screen in the visitor's language with a stop code from the error, a mail link to Sam and Restart (button or any key; a second restart reloads the page); layout errors get the same screen through `global-error`.

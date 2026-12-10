@@ -3,20 +3,15 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { profile } from "@/content";
 import { asset } from "@/lib/asset";
+import { readStorage, writeStorage } from "@/lib/storage";
 import { DEFAULT_WALLPAPER_SRC } from "./settings-app";
 
 // Set once the boot animation has played; later loads in the same tab session skip it.
 const BOOTED_KEY = "samos-booted";
 
 const subscribeNever = () => () => {};
-const readBooted = () => {
-  try {
-    return sessionStorage.getItem(BOOTED_KEY) === "1";
-  } catch {
-    // Storage can be blocked; booting again is harmless.
-    return false;
-  }
-};
+// Storage can be blocked; booting again is harmless.
+const readBooted = () => readStorage(BOOTED_KEY, "session") === "1";
 
 // This component stays mounted around the desktop. App launches never restart it.
 export default function StartupScreen({
@@ -38,11 +33,7 @@ export default function StartupScreen({
 
   useEffect(() => {
     if (!dismissed) return;
-    try {
-      sessionStorage.setItem(BOOTED_KEY, "1");
-    } catch {
-      // Ignore: see above.
-    }
+    writeStorage(BOOTED_KEY, "1", "session");
   }, [dismissed]);
 
   useEffect(() => {
