@@ -253,3 +253,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter, I want a reference letter to open in my language, and to see at a glance that it is a translation of an English original.
 - Acceptance: when the visitor's language differs from the letter's and a translation exists, the letter opens with the translation laid over it; "Show original" switches back; the badge reads "Translated version · Original text in English" in the visitor's language and names the letter's real original language.
+
+## f-055 · Letters fit on a phone
+- Status: done
+- Story: As a recruiter on my phone, I want to see the whole letter and its buttons, not a page cut off at the right edge.
+- Acceptance: on a 390 px wide phone, reference letters, certificates and the CV preview are no wider than the screen; the issuer name in the toolbar shortens with an ellipsis so the buttons stay visible; the desktop looks as before.
