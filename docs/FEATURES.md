@@ -223,3 +223,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As Sam, I want no token, key or password ever to reach the public repo, even by mistake.
 - Acceptance: git ignores env files (except `.env.example`), keys, certificates, `.npmrc` and `.netrc`; the deploy uses no secrets at all.
+
+## f-049 · Turn on analytics
+- Status: done
+- Story: As Sam, I want to see which parts of the site recruiters open, so I know which applications led to a visit.
+- Acceptance: `analytics.umamiWebsiteId` holds the Umami Cloud website id; the live site loads the Umami script once and sends a page view and the f-024 events; localhost sends nothing; the privacy notice shows its statistics sections.

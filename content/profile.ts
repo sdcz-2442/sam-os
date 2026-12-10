@@ -23,8 +23,8 @@ export const profile: Profile = {
   // (and nothing else) if a custom domain comes later (f-030).
   siteUrl: "https://sdcz-2442.github.io/sam-os",
   analytics: {
-    // TODO: website id from Umami Cloud once the domain is set
-    umamiWebsiteId: "",
+    // Umami Cloud website for sdcz-2442.github.io (public id, not a secret).
+    umamiWebsiteId: "1a611bab-25fe-4172-af93-8b0b5fbaa24e",
     returningVisitors: true,
   },
 };
