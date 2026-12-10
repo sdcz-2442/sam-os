@@ -1,6 +1,6 @@
 "use client";
 
-import BlueScreen from "@/components/os/blue-screen";
+import { CrashScreen } from "@/components/os/blue-screen";
 import { DEFAULT_LANGUAGE, HTML_LANG } from "@/lib/i18n";
 
 // Errors in the root layout itself. This replaces the whole document, so it
@@ -10,7 +10,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
     <html lang={HTML_LANG[DEFAULT_LANGUAGE]}>
       <body style={{ margin: 0 }}>
         <title>SamOS</title>
-        <BlueScreen error={error} retry={retry} />
+        <CrashScreen error={error} retry={retry} />
       </body>
     </html>
   );
