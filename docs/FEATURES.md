@@ -233,3 +233,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a visitor whose browser blocks site data, I want SamOS to open anyway; and if something does break, I want a screen that tells me what happened and lets me restart.
 - Acceptance: with localStorage and sessionStorage throwing, the desktop loads and simply forgets settings; all storage goes through `lib/storage.ts` and eslint forbids the globals elsewhere; a render error shows a SamOS blue screen in the visitor's language with a stop code from the error, a mail link to Sam and Restart (button or any key; a second restart reloads the page); layout errors get the same screen through `global-error`.
+
+## f-051 · Window menu crashes into a 404
+- Status: done
+- Story: As a visitor poking around the menu bar, I want "Window" to do something surprising, so the OS rewards curiosity.
+- Acceptance: "Window" links to /window, which shows the blue screen with stop code WINDOW_NOT_FOUND (404); Restart or any key returns to the desktop; /window is not indexed; crash and 404 render the same `BlueScreen` component, so a change to one changes both.

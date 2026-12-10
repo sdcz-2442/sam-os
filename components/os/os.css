@@ -108,6 +108,10 @@ body {
 .menu-bar b {
   font-weight: 650;
 }
+.menu-bar-link {
+  color: inherit;
+  text-decoration: none;
+}
 .menu-mark {
   width: 12px;
   height: 12px;

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { useRouter } from "next/navigation";
 import { profile } from "@/content";
 import { asset } from "@/lib/asset";
 import { HTML_LANG, tx, type Language } from "@/lib/i18n";
@@ -9,8 +10,10 @@ import { openMail } from "@/lib/mail";
 import { useOsLanguage } from "./os-i18n";
 import "./blue-screen.css";
 
-// Shown by app/error.tsx and app/global-error.tsx when something throws while
-// rendering: a crashed OS gets a blue screen instead of a blank page.
+// The one SamOS blue screen. Real crashes (app/error.tsx, app/global-error.tsx
+// through CrashScreen) and the fake 404 behind the Window menu (app/window)
+// all render this component, so they always look the same. Change the look
+// here, never in a copy.
 
 const COLLECT_MS = 2400;
 
@@ -78,24 +81,23 @@ const digestOf = (error: unknown) => {
 // Keys that should keep their usual job instead of restarting.
 const IGNORED_KEYS = new Set(["Tab", "Shift", "Control", "Alt", "Meta", "CapsLock", "Escape"]);
 
-// A first restart only renders the crashed part again; if that crashes too,
-// the next restart reloads the page.
-let restarts = 0;
-
-export default function BlueScreen({ error, retry }: { error: unknown; retry: () => void }) {
+export default function BlueScreen({
+  code,
+  detail,
+  onRestart,
+}: {
+  // Shown as "Stop code: CODE (detail)" and used in the mail subject.
+  code: string;
+  detail?: string;
+  onRestart: () => void;
+}) {
   const language = useOsLanguage();
   const text = copy(language);
   const reduceMotion = useReducedMotion();
   const [progress, setProgress] = useState(0);
   const shown = reduceMotion ? 100 : progress;
   const done = shown >= 100;
-  const code = stopCode(error);
-  const digest = digestOf(error);
   const restartRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -114,14 +116,9 @@ export default function BlueScreen({ error, retry }: { error: unknown; retry: ()
     document.documentElement.lang = HTML_LANG[language];
   }, [language]);
 
-  const restart = () => {
-    restarts += 1;
-    if (restarts > 1) window.location.reload();
-    else retry();
-  };
-  const restartRefCallback = useRef(restart);
+  const restartRefCallback = useRef(onRestart);
   useEffect(() => {
-    restartRefCallback.current = restart;
+    restartRefCallback.current = onRestart;
   });
 
   useEffect(() => {
@@ -172,13 +169,13 @@ export default function BlueScreen({ error, retry }: { error: unknown; retry: ()
             </p>
             <p className="bsod-code">
               {text.stopCode}: {code}
-              {digest ? ` (${digest})` : null}
+              {detail ? ` (${detail})` : null}
             </p>
           </div>
         </div>
 
         <div className={`bsod-actions${done ? " is-ready" : ""}`}>
-          <button ref={restartRef} type="button" className="bsod-restart" onClick={restart} disabled={!done}>
+          <button ref={restartRef} type="button" className="bsod-restart" onClick={onRestart} disabled={!done}>
             {text.restart}
           </button>
           <span className="bsod-any-key">{text.anyKey}</span>
@@ -186,4 +183,27 @@ export default function BlueScreen({ error, retry }: { error: unknown; retry: ()
       </div>
     </main>
   );
+}
+
+// A first restart only renders the crashed part again; if that crashes too,
+// the next restart reloads the page.
+let restarts = 0;
+
+// For error boundaries: stop code from the error, restart through retry().
+export function CrashScreen({ error, retry }: { error: unknown; retry: () => void }) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+  const restart = () => {
+    restarts += 1;
+    if (restarts > 1) window.location.reload();
+    else retry();
+  };
+  return <BlueScreen code={stopCode(error)} detail={digestOf(error)} onRestart={restart} />;
+}
+
+// The Window menu's joke: a 404 dressed as a crash. Restart goes to the desktop.
+export function WindowNotFoundScreen() {
+  const router = useRouter();
+  return <BlueScreen code="WINDOW_NOT_FOUND" detail="404" onRestart={() => router.push("/")} />;
 }

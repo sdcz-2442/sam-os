@@ -113,6 +113,7 @@ import {
   type OsLanguage,
 } from "./os-i18n";
 import { HTML_LANG, tr } from "@/lib/i18n";
+import Link from "next/link";
 import { asset } from "@/lib/asset";
 import { readStorage, readStorageJson, writeStorage } from "@/lib/storage";
 
@@ -7354,7 +7355,10 @@ export default function Home({ open, focus: routeFocus }: { open?: DeepLinkTarge
           <span>{chrome.file}</span>
           <span>{chrome.edit}</span>
           <span>{chrome.view}</span>
-          <span>{chrome.window}</span>
+          {/* A joke: the Window menu "crashes" into the 404 blue screen (app/window). */}
+          <Link href="/window" className="menu-bar-link" prefetch={false}>
+            {chrome.window}
+          </Link>
           <span>{chrome.help}</span>
         </div>
         <div>
