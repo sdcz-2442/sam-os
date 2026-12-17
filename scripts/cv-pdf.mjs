@@ -5,6 +5,7 @@
 // Locally without Chrome the step is skipped with a warning; in CI it fails.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { PDFDocument } from "pdf-lib";
 import { chromium } from "playwright-core";
 import { serveStatic } from "./static-server.mjs";
 
@@ -19,6 +20,16 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 if (!existsSync(join(OUT, "cv"))) {
   console.error("cv-pdf: out/cv is missing. Run next build first.");
   process.exit(1);
+}
+
+// Language, author and title in the PDF itself, so screen readers and
+// applicant tracking systems read the CV in the right language.
+async function withMetadata(pdf, { lang, author, title }) {
+  const doc = await PDFDocument.load(pdf);
+  doc.setLanguage(lang);
+  doc.setAuthor(author);
+  doc.setTitle(title);
+  return Buffer.from(await doc.save({ updateFieldAppearances: false }));
 }
 
 const server = await serveStatic(OUT, BASE_PATH);
@@ -63,7 +74,12 @@ for (const variant of VARIANTS) {
     console.error(`cv-pdf: ${variant} needs ${pages} pages even with the tightest spacing.`);
     process.exitCode = 1;
   }
-  writeFileSync(file, pdf);
+  const meta = await page.evaluate(() => ({
+    lang: document.querySelector(".cv-sheet")?.getAttribute("lang") ?? document.documentElement.lang,
+    author: document.querySelector(".cv-sheet h1")?.textContent?.trim() ?? "",
+    title: document.title,
+  }));
+  writeFileSync(file, await withMetadata(pdf, meta));
   console.log(`cv-pdf: ${file} (${pages} pages${fit ? `, ${fit}` : ""})`);
 }
 await browser.close();

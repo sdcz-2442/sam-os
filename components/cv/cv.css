@@ -208,6 +208,11 @@ html:has(.cv-root) body {
   text-align: justify;
 }
 
+/* See SkillGroup.left in content/cv/types.ts. */
+.cv-sheet li.cv-left {
+  text-align: left;
+}
+
 /* An empty inline block sits with its bottom margin edge on the baseline,
    so margin-bottom lifts the dot. The horizontal margins add up to zero:
    the text keeps its position. */
@@ -228,6 +233,15 @@ html:has(.cv-root) body {
 .cv-section-highlights li:nth-last-child(-n + 2),
 .cv-loose li {
   line-height: var(--cv-loose);
+}
+
+/* Chrome paints positioned boxes after the others, and the PDF stores text
+   in paint order. Every block with text is positioned like the titles and
+   bullets, so PDF text follows the reading order (job rows, schools, quote). */
+.cv-job-row,
+.cv-school,
+.cv-quote {
+  position: relative;
 }
 
 /* Jobs: title and dates bold, company and city italic, dates and city flush right. */

@@ -12,6 +12,14 @@ export interface CvJob {
   bullets: string[];
 }
 
+export interface SkillGroup {
+  label: string;
+  items: string;
+  // Left aligned instead of justified: a justified line with very wide word
+  // gaps comes out of the PDF in the wrong word order (CV readers, ATS).
+  left?: boolean;
+}
+
 export interface CvData {
   // Public contact line. Birth date, address and phone stay off the site.
   location: string;
@@ -30,7 +38,7 @@ export interface CvData {
   };
   about: string[];
   highlights: string[];
-  skills: { label: string; items: string }[];
+  skills: SkillGroup[];
   jobs: CvJob[];
   softSkills: { title: string; text: string }[];
   languages: string[];
@@ -42,7 +50,7 @@ export interface CvData {
     headline: string;
     about: string[];
     // Replaces the skill group with the same label.
-    skills: { label: string; items: string }[];
+    skills: SkillGroup[];
     // Replaces single bullets: job id and bullet index.
     bullets: { job: string; index: number; text: string }[];
   };
