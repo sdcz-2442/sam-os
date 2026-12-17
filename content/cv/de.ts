@@ -123,7 +123,7 @@ export const cvDe: CvData = {
       "**Sprachen:** Englisch, Spanisch & Katalanisch (fliessend), Italienisch (B2), Deutsch (B2, Weiterbildung auf C1)",
     ],
     skills: [
-      { label: "Engineering-Praktiken", items: "Modernisierung von Legacy-Systemen, sichere Entwicklungspraktiken, Debugging & Performance-Optimierung, Code-Refactoring & Wartbarkeit, Anforderungsanalyse, agile Entwicklungsmethoden" },
+      { label: "Engineering-Praktiken", items: "Modernisierung von Legacy-Systemen, sichere Entwicklungspraktiken, Debugging & Performance-Optimierung, Code-Refactoring & Wartbarkeit, Anforderungsanalyse, agile Entwicklungsmethoden", left: true },
     ],
     bullets: [
       { job: "ntt-data", index: 1, text: "**Erhebung der Anforderungen bei den Stakeholdern der Bank und Aufbau einer durchgängigen Plattform für Anlagevorschläge** in C# und JavaScript, die **Geschäftsziele und technische Umsetzung** verbindet." },

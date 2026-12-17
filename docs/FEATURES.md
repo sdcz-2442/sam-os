@@ -258,3 +258,8 @@ Status: `todo` · `doing` · `review` · `done`
 - Status: done
 - Story: As a recruiter on my phone, I want to see the whole letter and its buttons, not a page cut off at the right edge.
 - Acceptance: on a 390 px wide phone, reference letters, certificates and the CV preview are no wider than the screen; the issuer name in the toolbar shortens with an ellipsis so the buttons stay visible; the desktop looks as before.
+
+## f-056 · CV PDFs that machines read in order
+- Status: done
+- Story: As a recruiter whose applicant tracking system reads the CV PDF, I want the text to come out in reading order and in the right language, so Sam's profile is parsed correctly.
+- Acceptance: in every language and focus, text extracted from the PDF starts with her name; each job title, company, dates and city sit right before their own bullets, education under its heading, the quote at the end; no bullet characters in the text; no justified line falls apart into single words; the PDF carries its language, author and title; the pages look as before (only one TPO DE skills line is left aligned), stay at two, and the links still work.

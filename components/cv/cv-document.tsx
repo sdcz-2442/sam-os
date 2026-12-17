@@ -95,7 +95,7 @@ export default function CvDocument({ language, focus = "balanced" }: { language:
       <Section icon="tech-stack" title={sections.skills}>
         <ul>
           {cv.skills.map((group) => (
-            <li key={group.label}>
+            <li key={group.label} className={group.left ? "cv-left" : undefined}>
               <strong>{group.label}:</strong> {group.items}
             </li>
           ))}
